@@ -41,3 +41,24 @@ npx morfeo animatica mi-video --looks plastilina,juguete   # rápido, para elegi
 - **Por escena**: `{say: '…', look: 'pixel'}` cambia el look solo en esa escena (un arranque retro, un recuerdo).
   Los de baja resolución (`pixel`, `ps2`) se ven mejor así, en momentos puntuales, que en todo el video.
 - `Lienzo3D look="pixel"` lo fija en un componente propio.
+
+## Rápido o detallado
+
+<figure><img src="/img/niveles-3.jpg" alt="El mismo cuadro en los cuatro niveles" loading="lazy" style="width:60%;border-radius:12px"><figcaption>El mismo video en los cuatro niveles, con lo que tardó cada uno (un video de 9 s en una Mac M4)</figcaption></figure>
+
+El mismo guion se puede renderizar más rápido o con más detalle:
+
+| Nivel | Qué hace | Tiempo (medido, 9 s de video) |
+|---|---|---|
+| `rapido` | 720×1280, sin sombras ni postproceso. Sale como "<título> (rápido).mp4" | 20 s |
+| `normal` | Lo de siempre | 34 s |
+| `detallado` | Sombras de contacto (oclusión ambiental), sombras más definidas, bordes más suaves y desenfoque de fondo más fino | 89 s |
+| `cine` | Lo de detallado + desenfoque de movimiento real (4 pasadas desfasadas un cuarto de cuadro, mezcladas) | 7 min 39 s |
+
+```bash
+npx morfeo render mi-video --nivel detallado
+npx morfeo render mi-video --niveles        # los cuatro + un video comparativo en columnas
+```
+
+En el video: `nivel: 'detallado'`. Para todos: `render: {nivel: 'detallado'}` en el config. Lo que cambia es el mundo
+3D; los textos y capas 2D salen igual (en `rapido`, a menor tamaño).

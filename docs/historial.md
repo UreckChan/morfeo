@@ -15,6 +15,12 @@ npm install morfeo@latest
 <Versiones enlaces="misma" />
 </div>
 
+## 3.1.0 {#v3-1-0}
+
+<p class="fecha-version">1 de diciembre de 2026</p>
+
+- **Niveles de render**: el mismo guion en `rapido` (720p, sin sombras ni efectos, para probar), `normal`, `detallado` (sombras de contacto, sombras más definidas, bordes más suaves) o `cine` (además, desenfoque de movimiento real). `--niveles` saca los cuatro y un video comparativo en columnas con lo que tardó cada uno. [Ver la guía](/guia/looks#rapido-o-detallado).
+
 ## 3.0.4 {#v3-0-4}
 
 <p class="fecha-version">27 de noviembre de 2026</p>
