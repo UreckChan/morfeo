@@ -10,6 +10,13 @@ export type Version = {
 
 export const VERSIONES: Version[] = [
 	{
+		v: '3.3.1',
+		fecha: '2026-12-01',
+		titulo: 'Sin avisos de seguridad',
+		resumen: 'instalar y doctor ponen versiones parchadas de lo que Remotion trae con avisos; bienvenida animada, leyenda de apoyo y créditos.',
+		tipo: 'arreglo',
+	},
+	{
 		v: '3.3.0',
 		fecha: '2026-12-01',
 		titulo: 'Que se vea pasar',

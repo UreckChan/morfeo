@@ -15,6 +15,14 @@ npm install morfeo@latest
 <Versiones enlaces="misma" />
 </div>
 
+## 3.3.1 {#v3-3-1}
+
+<p class="fecha-version">1 de diciembre de 2026</p>
+
+- **Sin avisos de `npm audit`**: tres dependencias de Remotion (`ws`, `cross-spawn` y `terser`) venían en versiones con avisos de seguridad. `npx morfeo instalar` y `npx morfeo doctor` ponen las versiones parchadas en tu proyecto y reinstalan; los proyectos nuevos ya nacen así.
+- **Bienvenida animada** al instalar, y al terminar cada video o instalación una leyenda: Morfeo es gratis y puedes [apoyarlo](https://buymeacoffee.com/ureck).
+- **Créditos**: `npx morfeo creditos` y la [página de créditos](/creditos) con el software y los recursos libres que usa, cada uno con su licencia.
+
 ## 3.3.0 {#v3-3-0}
 
 <p class="fecha-version">1 de diciembre de 2026</p>

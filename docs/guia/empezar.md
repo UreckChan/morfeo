@@ -29,7 +29,9 @@ Abre la carpeta con tu IA y escribe **«Configúrame»**: instala lo que falte y
 npx morfeo instalar
 ```
 
-Deja todo en `~/.morfeo` y lo comparten todos tus proyectos:
+Deja todo en `~/.morfeo` y lo comparten todos tus proyectos. Si lo corres dentro de tu proyecto, también le pone
+las versiones parchadas de tres dependencias de Remotion que `npm audit` marca (`ws`, `cross-spawn` y `terser`);
+`npx morfeo doctor` hace lo mismo. Los proyectos de `npx morfeo nuevo` ya nacen con ellas.
 
 | Paso | Tamaño | Qué hace |
 |---|---|---|

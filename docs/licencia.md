@@ -18,4 +18,6 @@ Morfeo usa software y recursos con sus propias licencias, que también debes cum
 
 Morfeo se entrega "tal cual", sin garantía de ningún tipo.
 
+Lista completa con enlaces en [Créditos](/creditos).
+
 Texto completo en [LICENSE](https://github.com/UreckChan/morfeo/blob/main/LICENSE).

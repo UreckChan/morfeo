@@ -130,6 +130,7 @@ export default defineConfig({
 					{text: 'Uso desde código', link: '/referencia/api'},
 					{text: 'Historial de versiones', link: '/historial'},
 					{text: 'Licencia', link: '/licencia'},
+					{text: 'Créditos', link: '/creditos'},
 				],
 			},
 		],
