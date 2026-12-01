@@ -81,6 +81,10 @@ Para que una imagen se convierta en otra, con un fundido, un barrido o un círcu
 | `seguir` | `usuario`, `texto`, `pulsar` (segundos): tarjeta con botón que pasa a "Siguiendo" |
 | `ventana` | `diametro`, `src` o `capas`, `borde` (`metal`, `ninguno` o un color), `remaches`, `zoom` (`[inicio, fin]`), `fondo`: escotilla o lupa circular |
 | `marca` | `tam`: tu avatar |
+| `app` | `pantalla` (`menu`, `pago`, `chat`, `notificacion`, `panel`, `qr`, `lista`), `titulo`, `items`, `toque: {en, item}` (un dedo toca esa opción en esa palabra): una app de verdad en el celular |
+| `puntos` | `etiqueta`, `inicial`, `cambios: [{en, valor}]`: contador tipo «AURA +500» que sube o baja en cada palabra |
+| `numero3d` | `valor`, `estilo` (`oro`, `plata`, `neon`, `fuego`), `pie`: cifra gigante con relieve que entra con golpe |
+| `casillas` | `total`, `llenas`, `columnas`: cuadrícula que se enciende casilla por casilla («ganó 73 de 82») |
 
 ### Ventana circular
 

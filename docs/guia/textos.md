@@ -40,6 +40,10 @@ letra), `glitch`, `comic`, `precio`, `recuadro`, `degradado` y `subrayado`. Todo
 `rotuloColor2`, `rotuloY`, `rotuloTam` y `rotuloFuente`; `tarjeta`, `etiqueta`, `periodico` y `cine` llevan segunda
 línea con `rotuloPie`.
 
+Desde 3.3 también: `kicker` (etiqueta chica «• ASÍ» con `rotuloPie` y título grande arriba a la izquierda, como en
+las reseñas de tecnología) y `onomatopeya` («¡PLAF!», «¡POP!»: letras que caen una tras otra, líneas de acción, golpe
+de cámara y sonido). Cada rótulo trae su sonido (un sello golpea, una máquina teclea).
+
 **Rótulos propios**: un componente de React que recibe `{texto, t, pie, color, color2, fuente, fuenteTexto, tam, y,
 mayusculas, claro}`:
 

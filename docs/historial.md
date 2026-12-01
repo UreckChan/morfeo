@@ -15,11 +15,17 @@ npm install morfeo@latest
 <Versiones enlaces="misma" />
 </div>
 
-## 3.1.0 {#v3-1-0}
+## 3.3.0 {#v3-3-0}
 
 <p class="fecha-version">1 de diciembre de 2026</p>
 
-- **Niveles de render**: el mismo guion en `rapido` (720p, sin sombras ni efectos, para probar), `normal`, `detallado` (sombras de contacto, sombras más definidas, bordes más suaves) o `cine` (además, desenfoque de movimiento real). `--niveles` saca los cuatro y un video comparativo en columnas con lo que tardó cada uno. [Ver la guía](/guia/looks#rapido-o-detallado).
+- **Que se vea pasar** ([guía](/guia/en-accion)): cuando la voz dice «gol», «canasta», «triple» o «jonrón», sale la jugada completa y el balón llega en esa palabra (red que se infla, aro que vibra, portera que se lanza, celebración, toma de la jugada y su sonido). 11 jugadas en 5 canchas y las tuyas en el config.
+- **Lugares de trabajo con gente trabajando**: restaurante, supermercado, obra, hospital, fábrica, barbería y gimnasio. El verbo de la voz («prepara», «cobra», «revisa», «empaca»…) pone a la persona a hacerlo y lleva la cámara a ese puesto. 21 oficios con su herramienta.
+- **Piezas de los ejemplos**: calles vistas desde arriba con semáforos y glorieta, mapa del mundo en relieve con columnas por dato (países, estados de México y ciudades) y rutas, edificio o ciudad subterránea en corte, set de programa de TV, pila de dinero que se duplica y mano con rayos X.
+- **Personajes**: estilo `comic` (cabeza enorme, ojos grandes, rubor), ropa como otra capa (tela, dobladillo, cuello, cinturón, tenis con volumen) y animales con pelo, cuerpo de una pieza, patas con rodilla y garras, y una ballena propia. Un animal protagonista se encuadra según su tamaño.
+- **Rápido o detallado**: niveles de render `rapido` (720p, para probar), `normal`, `detallado` (más contraste, color, reflejos y sombras suaves) y `cine` (además, desenfoque de movimiento real). `--niveles` saca los cuatro y un comparativo en columnas con lo que tardó cada uno. [Ver la guía](/guia/looks#rapido-o-detallado).
+- **Estilos** `halo`, `tech`, `leyenda` y `estante` (con sus lugares: vitrina y estante con placa y mascota), rótulos `kicker` y `onomatopeya`, capas `app` (menú, pago, chat, notificación…), `puntos`, `numero3d` y `casillas`, y fórmulas `estante`, `puntaje`, `producto` y `leyenda`.
+- **Sonido por lo que pasa**: pasos, patada, red, ovación, silbato, un objeto que aparece o se abre, el toque en una app y el golpe de cada rótulo, con tono que varía y bajo la voz. Tus sonidos y a qué suena cada cosa en el config.
 
 ## 3.0.4 {#v3-0-4}
 

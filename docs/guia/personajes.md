@@ -22,6 +22,7 @@ ambiente: {nombre: 'oficina', persona: {estilo: 'bloques'}}
 | `bloques` | Cuerpo y cabeza de cubo, tipo juguete de bloques. |
 | `chibi` | Cabeza enorme, cuerpo chico. |
 | `estilizado` | Alto y delgado, más realista. |
+| `comic` | Caricatura 3D: cabeza enorme, ojos grandes y mejillas rosadas (para historias tipo cómic con `onomatopeya`). |
 | `clasico` | El cuerpo de las versiones 2.x, igualito. |
 
 Además: `altura` (0.6 a 1.5), `cuerpo` (`delgado`, `normal`, `robusto`, `atletico`) y `edad` (`bebe`, `nino`,
@@ -174,6 +175,19 @@ persona: {especie: 'gato', cabeza: 'sombrero', collar: 'dije', espalda: 'capa'}
 perro, gato, caballo, unicornio, vaca, cerdo, oveja, conejo, oso, panda, león, tigre, zorro, lobo, elefante, jirafa,
 cebra, ratón, cocodrilo, tortuga, rana, dinosaurio, dragón, mono, pingüino, gallina, pato, águila, loro, pez, tiburón,
 delfín y ballena. Caminan, corren, se sientan y saltan. Los de tierra pueden llevar alas; los peces nadan con sus aletas y las aves ya traen sus alas.
+
+Desde 3.3 tienen pelo, escamas o piel con relieve, cuerpo de una pieza (grupa, cintura y pecho), patas con rodilla
+y garras; la ballena es propia (vientre con pliegues, aletas largas, cola que sube y baja y su chorro). Cuando un
+animal es el protagonista, la cámara lo encuadra según su tamaño: un ratón de cerca, una ballena de lejos.
+
+## Oficios en acción
+
+`actividad` pone a la persona a trabajar en bucle con su herramienta: `picar` (cuchillo), `revolver`, `cocinar`
+(sartén), `servir`, `llevar` (charola), `cobrar`, `atender`, `comer`, `beber`, `teclear`, `martillar`, `reparar`,
+`revisar` (libreta), `barrer` (escoba), `empacar` (caja), `cargar`, `ensenar`, `explicar`, `cortar` (tijeras),
+`trotar` y `pesas`. Sentada sigue sentada (solo mueve los brazos). Ver [Que se vea pasar](/guia/en-accion).
+
+La ropa es otra capa sobre el cuerpo: tela con textura, dobladillo, cuello, cinturón, puños y tenis con volumen.
 
 ## Lo que no existe, se agrega
 

@@ -1,0 +1,102 @@
+---
+description: 'Que se vea pasar lo que dice la voz: jugadas de deporte que caen en la palabra (gol, canasta, jonrón), lugares de trabajo con gente trabajando (restaurante, súper, obra, hospital, fábrica, barbería, gimnasio) y piezas como calles desde arriba, mapa 3D con datos, edificio en corte y programa de TV.'
+---
+
+# Que se vea pasar
+
+Cuando la voz dice "gol", se tiene que ver el gol. Cuando dice "el chef prepara la comida", se tiene que ver al chef
+cocinando. Morfeo lo pone solo: lee lo que dice cada escena y arma la acción para que caiga justo en esa palabra.
+
+## Jugadas de deporte
+
+En una cancha, si la escena dice una palabra de jugada, sale la jugada completa: la jugadora corre, patea o tira, el
+balón vuela y **llega en esa palabra**, la red se infla o el aro vibra, la portera se lanza, las compañeras corren y
+hay celebración. La cámara toma la jugada de lado o desde atrás del arco y suena con pasos, patada, red y ovación.
+
+```js
+{say: 'Y en el último minuto… ¡gol!', ambiente: 'cancha-futbol'}           // sale sola con "gol"
+{say: 'Y una era México.', ambiente: {nombre: 'cancha-futbol', rama: 'femenil', persona: jugadora},
+ jugada: {tipo: 'gol', en: 'México'}}                                       // a mano, en la palabra que quieras
+{say: 'Ese gol cambió todo.', jugada: false}                               // apagarla
+```
+
+| Cancha | Jugadas |
+|---|---|
+| `cancha-futbol` | `gol`, `penal`, `cabezazo`, `atajada` |
+| `cancha-basquet` | `canasta`, `triple`, `clavada` |
+| `cancha-voleibol` | `remate` |
+| `cancha-tenis` | `ace` |
+| `cancha-beisbol` | `jonron`, `ponche` |
+
+Quien tira lleva el look de la persona del ambiente (uniforme, número, pelo); así cada jugadora sale con su selección.
+Las jugadas son datos: en `morfeo.config.mjs` puedes cambiar una de fábrica (con su nombre) o crear la tuya. Cada
+una dice de dónde sale quien tira (`desde`, [x, z]), dónde tira (`tiro`), a dónde llega el balón (`destino`, [x, y, z]),
+qué tan alto vuela (`altura`), la acción (`patear`, `tirar`, `clavar`, `rematar`, `saque`, `batear`, `cabecear`), la
+reacción (`red`, `aro`, `manos`), portero, compañeros y la toma de cámara:
+
+```js
+jugadas: {
+	globito: {cancha: 'cancha-futbol', desde: [3, -8], tiro: [1, -12], destino: [0.5, 2.2, -16.35], altura: 3,
+		carrera: 1, accion: 'patear', reaccion: 'red', portero: {pos: [0, -14.5], lanza: 0.8}, celebra: 'gol',
+		camara: {pos: [9, 4, -6], mirar: [0, 1.4, -13], fov: 40}},
+},
+```
+
+## Lugares de trabajo
+
+Para videos de empresa o de "cómo funciona": lugares con la gente **trabajando**, cada quien en su puesto y en bucle
+(nadie se queda parado). El verbo de la voz pone a la persona a hacerlo y lleva la cámara a ese puesto.
+
+| Ambiente | Quién trabaja | Planos (estaciones) |
+|---|---|---|
+| `restaurante` | chef que pica y revuelve, mesero que va y viene con la charola, cajero, comensales | `general`, `cocina`, `pase`, `mesas`, `caja` |
+| `supermercado` | cajera con banda que avanza, quien repone, cliente con carrito, quien barre | `general`, `pasillo`, `anaquel`, `caja` |
+| `obra` | obreros que martillan y cargan, revolvedora que gira, muro que sube | `general`, `muro`, `revolvedora`, `supervisor` |
+| `hospital` | doctora que revisa, enfermera en la computadora, monitor con pulso | `general`, `cama`, `monitor`, `estacion` |
+| `fabrica` | banda con cajas, brazo robot, operarios que empacan y revisan | `general`, `banda`, `robot`, `bodega` |
+| `barberia` | barbero que corta con tijeras, cliente en el sillón, espejos | `general`, `silla`, `espejo` |
+| `gimnasio` | gente corriendo en caminadoras, pesas, entrenador | `general`, `caminadoras`, `pesas` |
+
+```js
+{say: 'El chef prepara la comida.', ambiente: 'restaurante'}    // "prepara" → cocina, y la toma de la cocina
+{say: 'Y en la caja te cobra.', ambiente: 'restaurante'}        // "cobra" → caja
+{say: 'La doctora revisa al paciente.', ambiente: 'auto'}       // con 'auto', el lugar sale de lo que se dice
+```
+
+Verbos que entiende: prepara, cocina, pica, revuelve, sirve, lleva, atiende, cobra, come, toma, escribe, programa,
+construye, repara, revisa, opera, barre, limpia, empaca, envía, carga, enseña, explica, recorta, peina, entrena,
+corre y levanta. También a mano: `actividad: 'servir'` en la escena o en la persona.
+
+`opciones.trabajadores: false` deja el lugar vacío; `opciones.trabajadores: [{actividad: 'cobrar', pos: [x, 0, z], rot: 90}]`
+pone a tu gente. Actividades propias en el config (`actividades: {soldar: {accion: 'martillar', sostiene: 'martillo'}}`).
+
+## Calles desde arriba, mapa, corte y programa de TV
+
+| Ambiente | Qué es | Opciones |
+|---|---|---|
+| `calles-cenital` | Cruce con semáforos y glorieta vistos desde arriba; los coches pasan con su verde | `ciclo` (segundos del semáforo), `trafico` (`poco`, `mucho`) |
+| `mapa3d` | Mapa del mundo en relieve con columnas que crecen por dato y rutas en arco | `datos`, `rutas`, `resaltar`, `alto`, `grosor`, `colorBajo`, `colorAlto` |
+| `corte` | Edificio o ciudad subterránea en corte: pisos y sótanos que se prenden uno por uno | `pisos`, `sotanos`, `cuartos`, `tipos`, `gente` |
+| `programa` | Set de programa de TV: pantalla gigante con gráfica, mesa curva y dos conductores | `titulo`, `datos`, `acento`, `conductores` |
+
+```js
+{say: 'El país que más juega es…', ambiente: {nombre: 'mapa3d', opciones: {
+	datos: [{lugar: 'mexico', valor: 61}, {lugar: 'brasil', valor: 48}, {lugar: 'japon', valor: 40}],
+	rutas: [['mexico', 'japon']], resaltar: 'mexico'}}, plano: 'general'}
+{say: 'Y por estados…', ambiente: {nombre: 'mapa3d', opciones: {datos: [{lugar: 'jalisco', valor: 30}, {lugar: 'cdmx', valor: 55}]}}, plano: 'mexico'}
+{say: 'Bajamos piso por piso.', ambiente: {nombre: 'corte', opciones: {pisos: 4, sotanos: 18}}, plano: 'recorrido'}
+```
+
+El mapa entiende países, los 32 estados de México y ciudades grandes (o `{lon, lat}`). Tiene planos por región:
+`general`, `mexico`, `america`, `norteamerica`, `sudamerica`, `europa`, `asia`, `africa` y `oceania`.
+
+## Piezas nuevas
+
+- `pila_dinero`: una moneda que se duplica hasta torres de fajos, con billetes cayendo (`ritmo`, `max`).
+- `mano`: mano abierta; con `rayos: true` la piel se vuelve transparente y los huesos brillan; `cerrar: 'bucle'` la
+  abre y la cierra; `resaltar` (un dedo, 0 a 4, o `'muneca'`).
+
+```js
+{say: 'Si ahorras un peso que se duplica cada día…', ambiente: 'estudio', objeto: 'pila_dinero'}
+{say: 'Así se ven los huesos de tu mano.', ambiente: 'estudio', objeto: {forma: 'mano', opciones: {rayos: true}}}
+```

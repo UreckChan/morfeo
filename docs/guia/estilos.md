@@ -1,5 +1,5 @@
 ---
-description: 'Los 16 estilos visuales de Morfeo para Shorts, TikTok y Reels: datos curiosos, documental, ilustrado, 3D, maqueta, corporativo, pizarra, datos y más.'
+description: 'Los 20 estilos visuales de Morfeo para Shorts, TikTok y Reels: datos curiosos, documental, ilustrado, 3D, maqueta, corporativo, pizarra, datos y más.'
 ---
 
 # Estilos
@@ -27,6 +27,10 @@ Se elige por video (`estilo: 'documental'`) o para todo el proyecto en `morfeo.c
 | ![](/img/estilo-corporativo.jpg) | **`corporativo`** | Empresa y reportes: fondo claro con puntos, azul marino, tarjetas blancas, gráficas y KPI |
 | ![](/img/estilo-pizarra.jpg) | **`pizarra`** | Clase en pizarrón blanco: tinta oscura, íconos de plumón, procesos paso a paso |
 | ![](/img/estilo-datos.jpg) | **`datos`** | Tablero de métricas: azul noche con cuadrícula, cifras en verde agua (finanzas, tecnología) |
+| | **`halo`** | Un objeto grande en estudio con halo de luz detrás, letra limpia |
+| | **`tech`** | Reseñas de tecnología: vitrina oscura con acento lima, kicker arriba («• ETIQUETA» + título) |
+| | **`leyenda`** | Historias de juegos y deportes: vitrina con acento dorado, letra Bebas Neue |
+| | **`estante`** | Consejos y colecciones: el objeto en un estante de madera con placa y mascota |
 
 </div>
 

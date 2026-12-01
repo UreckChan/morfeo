@@ -78,3 +78,18 @@ La música baja sola cuando habla la voz. Tu pista se repite si es corta y termi
 es distinta en cada video (tono, tempo y melodía) aunque compartan estilo, y no tiene derechos de autor.
 
 Alias en el config: `musicas: {intro: {archivo: './musica/intro.mp3', volumen: 0.8}}`.
+
+## Efectos por acción
+
+Desde 3.3 los efectos salen de lo que pasa en pantalla: pasos al correr, patada, red y ovación en un gol, silbato
+en un penal, un objeto que aparece o se abre, el toque en una app, las estrellas de una puntuación y el golpe de cada
+rótulo. Cambian un poco de tono cada vez (no suenan repetidos) y bajan cuando habla la voz.
+
+Tus sonidos y a qué suenan las cosas, en `morfeo.config.mjs`:
+
+```js
+sonidos: {campana: './sonidos/campana.wav'},
+eventosSonido: {acciones: {patear: 'campana'}, rotulos: {sello: ['campana', 0.8]}, formas: {moneda: 'campana'}},
+```
+
+`MORFEO_SONIDOS=1 npx morfeo render <id>` lista cada efecto con su segundo.

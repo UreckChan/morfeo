@@ -10,10 +10,10 @@ export type Version = {
 
 export const VERSIONES: Version[] = [
 	{
-		v: '3.1.0',
+		v: '3.3.0',
 		fecha: '2026-12-01',
-		titulo: 'Rápido o detallado',
-		resumen: 'Niveles de render: rápido, normal, detallado y cine (con desenfoque de movimiento), y un comparativo en columnas con lo que tarda cada uno.',
+		titulo: 'Que se vea pasar',
+		resumen: 'Jugadas que caen en la palabra, lugares de trabajo con gente trabajando, mapa 3D con datos, calles desde arriba, edificios en corte, animales con más detalle y niveles de render.',
 		tipo: 'menor',
 	},
 	{
