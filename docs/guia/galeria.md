@@ -1,5 +1,5 @@
 ---
-description: 'Galería de Morfeo: los 16 estilos, los 35 lugares 3D, los 20 fondos 2D, uniformes y equipo, y los tipos de video y formatos que salen de cada render.'
+description: 'Galería de Morfeo: los 20 estilos, los 59 lugares 3D, los 20 fondos 2D, uniformes y equipo, y los tipos de video y formatos que salen de cada render.'
 ---
 
 # Galería
@@ -34,7 +34,7 @@ Detalle de cada uno en [Estilos](/guia/estilos).
 
 ![Los 35 lugares 3D](/img/lugares-3d.jpg)
 
-Los 35 lugares de `ambiente`: cuartos, tiendas, calles, laboratorio, salón, paisajes (isla, montaña, playa, desierto,
+35 de los 59 lugares de `ambiente`: cuartos, tiendas, calles, laboratorio, salón, paisajes (isla, montaña, playa, desierto,
 bosque, nevado, océano, ciudad), cueva, estudio, combi, campamento, recámara, canchas de cinco deportes, auditorio,
 teatro, conferencia, sala de juntas y vlog. Todos de día o de noche, con clima y con gente de fondo
 (`publico: 'vacio' | 'poco' | 'normal' | 'lleno'`). Ver [Ambientes](/guia/ambientes).

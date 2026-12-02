@@ -17,7 +17,7 @@ Morfeo es gratis. Si te ahorra horas de edición, puedes apoyarlo en [buymeacoff
 
 ## Qué hace
 
-- **10 estilos**, y puedes crear los tuyos:
+- **20 estilos**, y puedes crear los tuyos:
   - datos curiosos, tutoriales y documentales;
   - historias de misterio;
   - objetos 3D sobre una mesa;
@@ -29,6 +29,11 @@ Morfeo es gratis. Si te ahorra horas de edición, puedes apoyarlo en [buymeacoff
 - **Objetos 2D y 3D:** escribe `buscar: 'tubería'` y Morfeo trae el objeto de bibliotecas libres (Kenney, Poly Haven,
   Iconify), en 3D low-poly, realista o 2D en 17 estilos, con diccionario temático en español. Además, objetos y piezas
   de construcción hechos en código (tuberías con agua, muros, vigas…).
+- **59 lugares 3D vivos:** cuartos, tiendas, calles, paisajes, canchas, auditorios, restaurante, obra, hospital,
+  fábrica, avión, metro, al volante, mapa en relieve con datos, calles desde arriba, edificios en corte y set de TV.
+  `ambiente: 'auto'` elige el lugar de cada escena por lo que dice la voz.
+- **Que se vea pasar:** cuando la voz dice «gol» sale la jugada y el balón entra en esa palabra; cuando dice «prepara»
+  o «cobra», la persona lo hace; cuando dice qué hay dentro de algo, el objeto se abre y la pieza brilla.
 - **Escenarios ilustrados:** bosque, cuarto, departamento, túnel y pasillo animados.
 - **Voces:**
   - Kokoro, gratis y en tu computadora, con más de 50 voces y mezclas;
@@ -38,10 +43,13 @@ Morfeo es gratis. Si te ahorra horas de edición, puedes apoyarlo en [buymeacoff
 - **Guiones e imágenes con IA:** `npx morfeo guion "tema"` escribe el video completo con Claude, y
   `generar: 'un oso pardo'` dibuja con IA. Todo queda en caché para no pagar dos veces.
 - **Subtítulos:** karaoke, en bloque, palabra por palabra o estilo TikTok. Con Whisper quedan sincronizados con la voz.
+- **Motor propio:** sin Remotion, 0 avisos de `npm audit`, usa la mejor tarjeta gráfica de tu computadora y guarda
+  cada escena: volver a renderizar sin cambios tarda segundos. Niveles `rapido`, `normal`, `detallado`, `cine` y
+  `ultra` (trazado de rayos, como Blender).
 
 ## Empezar
 
-Necesitas Node.js 18 o más nuevo.
+Necesitas Node.js 22 o más nuevo.
 
 ```bash
 npx morfeo nuevo mi-canal
@@ -96,7 +104,8 @@ npx morfeo render cachalote
 | `morfeo nuevo <carpeta>` | Crea un proyecto con videos de ejemplo |
 | `morfeo instalar` / `doctor` | Prepara o revisa la computadora |
 | `morfeo lista` | Videos del proyecto y cuáles ya están hechos |
-| `morfeo render [id...]` | Genera los que faltan (`--todos`, `--gpu`) |
+| `morfeo render [id...]` | Genera los que faltan (`--todos`, `--escenas 3-4`, `--nivel detallado\|ultra`) |
+| `morfeo animatica <id>` / `previa <id>` | Versión chica para revisar tomas, o las dos primeras escenas |
 | `morfeo studio` | Editor en el navegador para ver y ajustar en vivo |
 | `morfeo guion "tema"` | Claude escribe un video (`--estilo serie`, `--imagenes`, `--desde guion.txt`) |
 | `morfeo estilos` | Lista los estilos visuales |
@@ -105,5 +114,6 @@ npx morfeo render cachalote
 ## Licencia
 
 Puedes usar Morfeo gratis para crear videos, incluidos los comerciales, y los videos son tuyos. El código de Morfeo es
-propiedad de Uriel Gómez: no se permite copiarlo, modificarlo ni redistribuirlo. Remotion tiene su propia licencia:
-es gratis para personas y equipos de hasta 3 personas. Detalles en [LICENSE](LICENSE).
+propiedad de Uriel Gómez: no se permite copiarlo, modificarlo ni redistribuirlo. Desde la 4.0 Morfeo renderiza con su
+propio motor: ya no depende de Remotion ni de su licencia. Créditos del software y los recursos libres que usa:
+[morfeo.ureck.dev/creditos](https://morfeo.ureck.dev/creditos). Detalles en [LICENSE](LICENSE).

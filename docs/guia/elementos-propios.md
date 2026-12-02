@@ -4,7 +4,7 @@ description: 'Lugares 3D, objetos, fondos 2D y personajes hechos a la medida del
 
 # Elementos a la medida y biblioteca
 
-Los 35 lugares, los ~250 objetos, los 20 fondos 2D y los 22 personajes que trae Morfeo son **la base, no el límite**.
+Los 59 lugares, los ~250 objetos, los 20 fondos 2D y los 22 personajes que trae Morfeo son **la base, no el límite**.
 Los videos que más retienen tienen un mundo hecho para su tema: el estadio que se construye pieza por pieza, la cárcel
 vista en corte, la glorieta desde arriba, la balanza con los goles de cada jugador. Cuando el tema pide algo que la base
 no tiene, tu IA (Claude Code, Codex u otra) lo **crea** con las piezas del kit, lo revisa y lo **guarda en tu

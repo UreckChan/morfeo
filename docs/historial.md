@@ -15,6 +15,18 @@ npm install morfeo@latest
 <Versiones enlaces="misma" />
 </div>
 
+## 4.1.0 {#v4-1-0}
+
+<p class="fecha-version">2 de diciembre de 2026</p>
+
+- **Caché por escena:** cada escena terminada se guarda; al volver a renderizar solo se dibujan las que cambiaron y se unen al cuadro exacto. Sin cambios, un video de 52 s pasa de 95 s a 2 s; cambiando un rótulo, a 35 s. Empaquetar solo se repite si cambió el código. `MORFEO_SIN_CACHE=1` lo apaga.
+- **Captura más rápida** (12–15 % menos tiempo, misma imagen) y **cambio de lugar al cuadro exacto**: ya no se cuela ningún cuadro del lugar anterior.
+- **Nivel `ultra`: trazado de rayos** como en Blender: luz, sombras suaves, reflejos y rebotes de luz reales. Cada cuadro acumula 32 muestras (`--muestras 8` para probar rápido, más para menos grano). Es lento: ~3–11 s por cuadro en una Mac M4. [Ver la guía](/guia/looks#ultra-trazado-de-rayos).
+- **Dentro de un transporte** ([guía](/guia/en-accion#dentro-de-un-transporte)): cabina de avión con pasajeros y nubes que pasan, vagón de metro con el túnel que corre por las ventanas y vista del conductor al volante con la carretera, el tablero y la aguja. Salen solos con «avión», «metro» o «manejando».
+- **Mapa en relieve**: con `relieve: true`, cada país o estado de México sube a la altura de su dato (antes solo columnas).
+- **Capas `ruleta`** (gira y para en la rebanada que digas, con tic-tic) y **`cancha2d`** (tiros que aparecen uno por uno sobre la cancha de básquet o futbol, zonas que se encienden y el porcentaje).
+- `three` 0.186.
+
 ## 4.0.0 {#v4-0-0}
 
 <p class="fecha-version">1 de diciembre de 2026</p>

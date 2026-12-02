@@ -75,7 +75,7 @@ pone a tu gente. Actividades propias en el config (`actividades: {soldar: {accio
 | Ambiente | Qué es | Opciones |
 |---|---|---|
 | `calles-cenital` | Cruce con semáforos y glorieta vistos desde arriba; los coches pasan con su verde | `ciclo` (segundos del semáforo), `trafico` (`poco`, `mucho`) |
-| `mapa3d` | Mapa del mundo en relieve con columnas que crecen por dato y rutas en arco | `datos`, `rutas`, `resaltar`, `alto`, `grosor`, `colorBajo`, `colorAlto` |
+| `mapa3d` | Mapa del mundo en relieve con columnas que crecen por dato y rutas en arco; con `relieve: true` sube el país o estado entero | `datos`, `rutas`, `resaltar`, `relieve`, `alto`, `altoRelieve`, `grosor`, `colorBajo`, `colorAlto` |
 | `corte` | Edificio o ciudad subterránea en corte: pisos y sótanos que se prenden uno por uno | `pisos`, `sotanos`, `cuartos`, `tipos`, `gente` |
 | `programa` | Set de programa de TV: pantalla gigante con gráfica, mesa curva y dos conductores | `titulo`, `datos`, `acento`, `conductores` |
 
@@ -89,6 +89,48 @@ pone a tu gente. Actividades propias en el config (`actividades: {soldar: {accio
 
 El mapa entiende países, los 32 estados de México y ciudades grandes (o `{lon, lat}`). Tiene planos por región:
 `general`, `mexico`, `america`, `norteamerica`, `sudamerica`, `europa`, `asia`, `africa` y `oceania`.
+
+Con `relieve: true` cada país o estado de México con dato sube entero a su altura (los contornos son de Natural
+Earth, dominio público):
+
+```js
+{say: 'Por estados, la capital gana por mucho.', ambiente: {nombre: 'mapa3d', opciones: {relieve: true,
+	datos: [{lugar: 'cdmx', valor: 55}, {lugar: 'nuevo leon', valor: 41}, {lugar: 'jalisco', valor: 30}]}}, plano: 'mexico'}
+```
+
+## Dentro de un transporte
+
+| Ambiente | Qué es | Planos | Opciones |
+|---|---|---|---|
+| `avion` | Cabina con filas 2+2, ventanillas con nubes que pasan, compartimentos y pasajeros | `general`, `pasillo`, `ventana`, `persona`, `frente` | `ocupado` (0–1), `noche`, `turbulencia`, `asiento`, `cielo` |
+| `metro` | Vagón con bancas, tubos, gente parada y el túnel que corre por las ventanas | `general`, `bancas`, `ventana`, `persona`, `puerta` | `ocupado`, `velocidad`, `color`, `tunel` |
+| `volante` | Vista del conductor: tablero con aguja, volante, carretera y el coche de enfrente | `pov`, `volante`, `tablero`, `persona` | `velocidad`, `kmh`, `giro`, `noche`, `carro`, `colorDelante` |
+
+Con `ambiente: 'auto'` salen solos cuando la voz dice «avión», «vuelo», «metro», «vagón», «manejando» o «carretera».
+La persona va sentada (en el avión, en la fila 2; en el coche, de copiloto) solo si la pides:
+
+```js
+{say: 'Vas en el avión y todos duermen.', ambiente: 'avion', plano: 'general'}
+{say: 'A tu lado nadie dice nada.', ambiente: {nombre: 'avion', persona: {expresion: 'serio'}}, plano: 'persona'}
+{say: 'Vas manejando por la carretera.', ambiente: {nombre: 'volante', opciones: {kmh: 100}}, plano: 'pov'}
+```
+
+Cada uno trae su sonido de fondo (turbinas, rieles, llantas).
+
+## Ruleta y diagrama de cancha
+
+```js
+{say: 'Gira la ruleta y a ver qué te toca.', capas: [{tipo: 'ruleta', opciones: ['Viaje', 'Nada', '$500', 'Auto'], gana: 3, en: 'gira'}]}
+{say: 'De todos sus tiros, estos entraron.', capas: [{tipo: 'cancha2d', deporte: 'basquet', zona: 'triple',
+	tiros: [{x: 0.1, y: 0.1}, {x: 0.5, y: 0.6}, {x: 0.2, y: 0.5, entra: false}]}]}
+```
+
+- `ruleta`: `opciones` (texto o `{texto, color}`), `gana` (número de rebanada, desde 0), `vueltas`, `duracion`, `tam`.
+  Hace tic-tic mientras gira y suena al parar.
+- `cancha2d`: `deporte` (`basquet` o `futbol`), `tiros` con `x`/`y` de 0 a 1 (`y` = 0 es la canasta o portería) y
+  `entra`, `zona` (`triple`, `pintura`, `media`; en futbol `area`, `chica`), `cada` (segundos entre tiros) y
+  `cuenta: false` para quitar el 5/7.
+- Para agujas, velocímetros y manómetros ya está la capa [`medidor`](./capas).
 
 ## Piezas nuevas
 

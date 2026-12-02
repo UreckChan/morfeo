@@ -54,6 +54,7 @@ El mismo guion se puede renderizar más rápido o con más detalle:
 | `normal` | Lo de siempre | 34 s |
 | `detallado` | Sombras de contacto (oclusión ambiental), sombras más definidas, bordes más suaves y desenfoque de fondo más fino | 89 s |
 | `cine` | Lo de detallado + desenfoque de movimiento real (4 pasadas desfasadas un cuarto de cuadro, mezcladas) | 7 min 39 s |
+| `ultra` | Trazado de rayos (como Blender Cycles): luz, sombras suaves, reflejos y rebotes de luz salen de seguir rayos. 32 muestras por cuadro | ~3–11 s por cuadro |
 
 ```bash
 npx morfeo render mi-video --nivel detallado
@@ -62,3 +63,24 @@ npx morfeo render mi-video --niveles        # los cuatro + un video comparativo 
 
 En el video: `nivel: 'detallado'`. Para todos: `render: {nivel: 'detallado'}` en el config. Lo que cambia es el mundo
 3D; los textos y capas 2D salen igual (en `rapido`, a menor tamaño).
+
+### Ultra: trazado de rayos
+
+`ultra` cambia el dibujo normal de WebGL por un trazador de rayos en la tarjeta gráfica
+([three-gpu-pathtracer](https://github.com/gkjohnson/three-gpu-pathtracer), MIT). Cada cuadro se acumula hasta tener
+sus muestras antes de pasar al video: más muestras, menos grano y más tiempo.
+
+```bash
+npx morfeo render mi-video --nivel ultra --muestras 8     # para ver cómo queda (~3 s por cuadro en una M4)
+npx morfeo render mi-video --nivel ultra                  # 32 muestras (~11 s por cuadro)
+```
+
+También `muestras` en el video o `render: {muestras: 64}` en el config. Conviene en videos cortos o en una escena
+(`--escenas 3`): un minuto de video a 30 c/s son 1 800 cuadros. Lo que no entra en el trazado: niebla, partículas y
+líneas sueltas; las etiquetas, textos y capas 2D salen igual que en los otros niveles.
+
+### Volver a renderizar es casi gratis
+
+Cada escena terminada se guarda en `.morfeo/cache-escenas/`. Si cambias el texto, el rótulo o la toma de una escena,
+el siguiente render solo vuelve a dibujar esa escena y sus vecinas, y las une al cuadro exacto con las demás. Sin
+cambios, el video sale en segundos. Se apaga con `MORFEO_SIN_CACHE=1`.

@@ -10,6 +10,13 @@ export type Version = {
 
 export const VERSIONES: Version[] = [
 	{
+		v: '4.1.0',
+		fecha: '2026-12-02',
+		titulo: 'Más rápido y ultra',
+		resumen: 'Caché por escena (volver a renderizar sin cambios: segundos), nivel ultra con trazado de rayos, avión, metro y POV al volante, mapa en relieve por estado, ruleta y diagrama de cancha.',
+		tipo: 'menor',
+	},
+	{
 		v: '4.0.0',
 		fecha: '2026-12-01',
 		titulo: 'Motor propio',
