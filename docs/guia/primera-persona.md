@@ -67,6 +67,7 @@ Si una escena no tiene `quien` y el video no tiene `voice`, Morfeo te dice cuál
 | Lugar | Cómo se ve | Asientos para `gente` |
 |---|---|---|
 | `combi` | Pesero por dentro de noche: calle que pasa, faros, tubo que falla, rosario, retrovisor | `chofer`, `copiloto`, `f1-ventana`, `f1-pasillo`, `f2-ventana`, `f2-pasillo` (tu lugar), `atras-izq`, `atras-centro`, `atras-der` |
+| `carretera` | Manejas de noche: tus faros, niebla, luna, cerros, pinos y el asiento de atrás ([abajo](#la-carretera-de-noche)) | `copiloto`, `atras-izq`, `atras-centro`, `atras-der` |
 | `campamento` | Fogata con troncos, casas de campaña, bosque oscuro, estrellas y luna | `tu`, `der`, `der-lejos`, `frente`, `izq-lejos`, `izq` (todos miran al fuego) |
 | `sala` | La casa con amigos: sillón, tele y la puerta de entrada con la luz del pasillo | `sillon-izq`, `sillon-centro`, `sillon-der` |
 | `recamara` | Solo en tu cama: puerta con luz por debajo, clóset entreabierto, ventana con luna, el celular en el buró | (sin asientos) |
@@ -94,6 +95,21 @@ Todos los lugares sirven **de día o de noche** (`hora: 'mañana'`, `'dia'`, `'a
 - **Cara y gestos:** `expresion` (también `sospecha` y `terror`) y `gesto` (`shh`, `saludar`, `señalar`, `cubrirse`).
 - **Cambios por escena:** `estados: [{escena: 4, expresion: 'terror', gesto: 'cubrirse'}, {escena: 6, ojos: '#FF2A2A', gira: 'tu'}]`.
   `gira: 'tu'` la hace voltear despacio hacia ti; `ojos` los hace brillar.
+- **Alguien que se sube a media historia:** `desde: 6` (aparece en esa escena), `hasta: 12` (desaparece después) o
+  `escenas: [4, 5]`.
+
+## La carretera de noche
+
+```js
+ambiente: {nombre: 'carretera', pov: {sostiene: 'movil', manos: 'ambas'}, opciones: {km: 'KM 33', kmEscena: 9, puertaEscena: 11}}
+```
+
+Vas manejando de noche, solo con tus faros, entre niebla, cerros y pinos. El letrero de `km` pasa una vez, en la
+escena `kmEscena`. Con `puertaEscena`, la puerta de atrás se abre al empezar esa escena y se cierra a los
+`puertaAbierta` segundos. Otras opciones: `faros` (fuerza), `cabina` (luz de adentro), `velocidad`, `luzTecho`.
+
+Tomas: `pov` (con el volante abajo), `camino` (lo que alumbran los faros; ponle `manos: false`), `atras` (volteas al
+asiento de atrás; `manos: false`), `puerta` (quién está afuera), `volante` y `persona` (el copiloto).
 
 ## Figuras en el set
 
@@ -123,8 +139,14 @@ muestra:
 | `foto` | Una sola foto |
 | `ubicacion` | Un mapa con pines (`tu: true` es tu punto azul) |
 | `camara` | Cámara de seguridad: `pasillo`, `escalera`, `estacionamiento` o `caseta`, con `figura` lejos, medio o cerca |
+| `navegacion` | GPS o app de viajes: `instruccion` con `flecha` (`derecha`, `izquierda`, `recto`, `vuelta`, `detente`), `distancia`, `llegada`, `destino`, `ruta` (`normal`, `fuera`, `recalculando`), `pasajero`, `solicitud` y `aviso` |
 
 - `acercar: true` sube el teléfono a tu cara para leerlo.
+- Toda pantalla acepta `bateria: 8`: en 10 % o menos se pinta de roja.
+
+```js
+{say: 'El GPS me sacó del camino.', pantalla: {tipo: 'navegacion', instruccion: 'Gire a la derecha', distancia: '300 m', flecha: 'derecha', ruta: 'fuera', bateria: 6}}
+```
 - `manos: false` lo baja. En la tarjeta de elección se baja solo.
 
 ## Suspenso

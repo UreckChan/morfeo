@@ -10,6 +10,41 @@ export type Version = {
 
 export const VERSIONES: Version[] = [
 	{
+		v: '4.3.5',
+		fecha: '2026-12-02',
+		titulo: 'Juegos de celular',
+		resumen: 'Pokémon GO, Flappy Bird y otros juegos de celular traen su imagen correcta, y su logo entra plano.',
+		tipo: 'arreglo',
+	},
+	{
+		v: '4.3.4',
+		fecha: '2026-12-02',
+		titulo: 'Carretera con cielo',
+		resumen: 'Carretera de noche con luna, estrellas, nubes, cerros, pinos y casas; se quita morfeo studio.',
+		tipo: 'arreglo',
+	},
+	{
+		v: '4.3.3',
+		fecha: '2026-12-02',
+		titulo: 'Manos al volante',
+		resumen: 'La mano y el teléfono ya no atraviesan el volante.',
+		tipo: 'arreglo',
+	},
+	{
+		v: '4.3.2',
+		fecha: '2026-12-02',
+		titulo: 'Volante y puerta',
+		resumen: 'Volante visible al manejar y puerta de atrás que se abre a media escena.',
+		tipo: 'arreglo',
+	},
+	{
+		v: '4.3.1',
+		fecha: '2026-12-02',
+		titulo: 'Carretera de noche y GPS',
+		resumen: 'Manejas de noche con tus faros, pantalla de GPS o app de viajes, batería en el teléfono y gente que se sube a media historia.',
+		tipo: 'arreglo',
+	},
+	{
 		v: '4.3.0',
 		fecha: '2026-12-02',
 		titulo: 'Pósters de películas y series',

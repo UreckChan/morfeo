@@ -106,7 +106,6 @@ npx morfeo render cachalote
 | `morfeo lista` | Videos del proyecto y cuáles ya están hechos |
 | `morfeo render [id...]` | Genera los que faltan (`--todos`, `--escenas 3-4`, `--nivel detallado\|ultra`) |
 | `morfeo animatica <id>` / `previa <id>` | Versión chica para revisar tomas, o las dos primeras escenas |
-| `morfeo studio` | Editor en el navegador para ver y ajustar en vivo |
 | `morfeo guion "tema"` | Claude escribe un video (`--estilo serie`, `--imagenes`, `--desde guion.txt`) |
 | `morfeo estilos` | Lista los estilos visuales |
 | `morfeo recursos buscar "x"` | Busca un objeto 2D/3D (`--3d`, `--realista`, `--2d --variante clay`) |

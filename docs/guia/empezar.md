@@ -65,10 +65,10 @@ npx morfeo render
 Los `.mp4`, sus miniaturas, portadas y el texto del post quedan en `salida/` con el título del video como nombre. Cada video tarda de 30 segundos a 3 minutos, según tu computadora.
 Si tienes tarjeta de video, prueba `npx morfeo render --gpu`.
 
-Para verlos y ajustarlos en vivo:
+Para revisar uno rápido antes del render final, a un tercio del tamaño:
 
 ```bash
-npx morfeo studio
+npx morfeo animatica <id>
 ```
 
 ## Estructura del proyecto

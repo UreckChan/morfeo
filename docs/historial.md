@@ -15,6 +15,44 @@ npm install morfeo@latest
 <Versiones enlaces="misma" />
 </div>
 
+## 4.3.5 {#v4-3-5}
+
+<p class="fecha-version">2 de diciembre de 2026</p>
+
+- **Portadas de juegos de celular** ([guía](/guia/en-accion#portada-del-juego)): `juego: 'Pokémon GO'`, `'Flappy Bird'` o `'Clash Royale'` ya traen su imagen correcta (antes «Pokémon GO» traía la de *Pokémon: Let's Go, Pikachu!*). Como su imagen suele ser el logo, horizontal, entra plano en vez de como caja.
+
+## 4.3.4 {#v4-3-4}
+
+<p class="fecha-version">2 de diciembre de 2026</p>
+
+- **Carretera de noche con cielo**: luna, estrellas, nubes y cerros; niebla que se ve, pinos y casas a los lados.
+- Se quita `morfeo studio` (la vista previa en el navegador). Para revisar un video usa `animatica` o `previa`.
+- Arreglo: algunos videos 3D con letreros salían en negro.
+
+## 4.3.3 {#v4-3-3}
+
+<p class="fecha-version">2 de diciembre de 2026</p>
+
+- Al volante, la mano izquierda agarra el aro y el teléfono va delante: ya no atraviesan el volante.
+
+## 4.3.2 {#v4-3-2}
+
+<p class="fecha-version">2 de diciembre de 2026</p>
+
+- **Volante a la vista al manejar**: rayos, centro y columna, que de noche reflejan la luz del tablero.
+- **Puerta de atrás que se abre** (`puertaEscena`) y toma `puerta` para ver quién está afuera.
+
+## 4.3.1 {#v4-3-1}
+
+<p class="fecha-version">2 de diciembre de 2026</p>
+
+- **Lugar `carretera`** ([guía](/guia/primera-persona#la-carretera-de-noche)): manejas de noche solo con tus faros, con niebla, fantasmas reflejantes, un letrero de kilómetro que pasa una vez y asiento de atrás. Tomas `pov`, `camino`, `atras`, `puerta`.
+- **Pantalla de GPS o app de viajes** (`navegacion`): instrucción con flecha, ruta normal, fuera del camino o recalculando, pasajero, solicitud de viaje y aviso. Toda pantalla del teléfono acepta `bateria` (roja en 10 % o menos).
+- **Gente que se sube a media historia**: `desde`, `hasta` o `escenas` en cada persona sentada.
+- `volante` con modo noche de verdad.
+- Arreglo: lo casi negro ya no sale blanco en los niveles `detallado` y `cine`.
+- El botón de cierre dice «SÍGUEME PARA LA PARTE 2».
+
 ## 4.3.0 {#v4-3-0}
 
 <p class="fecha-version">2 de diciembre de 2026</p>

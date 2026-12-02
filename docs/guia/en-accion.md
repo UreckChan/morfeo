@@ -105,6 +105,7 @@ Earth, dominio público):
 | `avion` | Cabina con filas 2+2, ventanillas con nubes que pasan, compartimentos y pasajeros | `general`, `pasillo`, `ventana`, `persona`, `frente` | `ocupado` (0–1), `noche`, `turbulencia`, `asiento`, `cielo` |
 | `metro` | Vagón con bancas, tubos, gente parada y el túnel que corre por las ventanas | `general`, `bancas`, `ventana`, `persona`, `puerta` | `ocupado`, `velocidad`, `color`, `tunel` |
 | `volante` | Vista del conductor: tablero con aguja, volante, carretera y el coche de enfrente | `pov`, `volante`, `tablero`, `persona` | `velocidad`, `kmh`, `giro`, `noche`, `carro`, `colorDelante` |
+| `carretera` | Manejas de noche solo con tus faros: niebla, luna, cerros y un letrero de kilómetro ([más](./primera-persona#la-carretera-de-noche)) | `pov`, `camino`, `atras`, `puerta`, `volante`, `persona` | `km`, `kmEscena`, `faros`, `cabina`, `velocidad`, `luzTecho`, `puertaEscena`, `puertaAbierta` |
 
 Con `ambiente: 'auto'` salen solos cuando la voz dice «avión», «vuelo», «metro», «vagón», «manejando» o «carretera».
 La persona va sentada (en el avión, en la fila 2; en el coche, de copiloto) solo si la pides:
@@ -133,6 +134,8 @@ Cada uno trae su sonido de fondo (turbinas, rieles, llantas).
   en `.env` (gratis en dev.twitch.tv/console) y Morfeo las toma de IGDB.
 - Si no la encuentra, el video sale igual sin ella. Prueba con el nombre en inglés (`buscar`) o pon tu imagen con `src`.
 - Revisa en la hoja que sea la correcta: cuando un artículo junta varias versiones, trae la portada de una de ellas.
+- Los juegos de celular (`'Pokémon GO'`, `'Flappy Bird'`) no tienen caja: traen su logo o su ícono, y si es horizontal
+  entra plano.
 - Las portadas son de sus editoras. Se usan para comentar el juego, como hacen los canales de videojuegos, pero no
   son libres: Morfeo lo anota en los créditos.
 
