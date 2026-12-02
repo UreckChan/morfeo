@@ -111,7 +111,7 @@ const ETIQUETA = {mayor: 'Grande', menor: 'Nueva', arreglo: 'Arreglos'};
 .actual-chip {
 	border-color: transparent;
 	background: var(--m-amarillo);
-	color: #1a1404;
+	color: #0b0b0f;
 }
 .titulo {
 	font-family: var(--m-display);

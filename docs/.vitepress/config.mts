@@ -15,7 +15,7 @@ export default defineConfig({
 		['link', {rel: 'preconnect', href: 'https://fonts.googleapis.com'}],
 		['link', {rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: ''}],
 		['link', {rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Instrument+Sans:wght@400..700&family=JetBrains+Mono:wght@400;600&display=swap'}],
-		['meta', {name: 'theme-color', content: '#0f0d15'}],
+		['meta', {name: 'theme-color', content: '#0b0b0f'}],
 		['meta', {property: 'og:image', content: `${SITIO}/img/galeria.jpg`}],
 		['meta', {property: 'og:type', content: 'website'}],
 		['meta', {property: 'og:site_name', content: 'Morfeo'}],

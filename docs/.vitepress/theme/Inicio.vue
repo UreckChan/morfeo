@@ -691,7 +691,7 @@ section {
 }
 .w.dicha {
 	background: var(--m-amarillo);
-	color: #17120a;
+	color: #0b0b0f;
 	transform: translateY(-0.03em) scale(1.03);
 }
 .bajada {
@@ -721,13 +721,13 @@ section {
 	transition: transform 0.15s, box-shadow 0.2s, background 0.2s;
 }
 .principal {
-	background: var(--m-acento);
-	color: #fff !important;
+	background: var(--m-relleno);
+	color: var(--m-sobre-relleno) !important;
 	box-shadow: 0 10px 30px -10px color-mix(in srgb, var(--m-acento) 70%, transparent);
 }
 .principal:hover {
 	transform: translateY(-1px);
-	background: var(--m-acento-2);
+	background: var(--m-relleno-2);
 }
 .comando {
 	display: inline-flex;
@@ -906,8 +906,8 @@ section {
 	letter-spacing: 0.08em;
 	padding: 7px 12px;
 	border-radius: 9px;
-	color: #fff;
-	background: var(--m-acento);
+	color: var(--m-sobre-relleno);
+	background: var(--m-relleno);
 	box-shadow: 0 10px 24px -10px rgba(0, 0, 0, 0.5);
 	animation: flotar 5s ease-in-out infinite;
 }
@@ -1026,7 +1026,7 @@ section {
 	padding: 2px 8px;
 	border-radius: 99px;
 	background: var(--m-amarillo);
-	color: #17141f;
+	color: #0b0b0f;
 }
 
 /* nueve looks: el teléfono cambia de look */
@@ -1065,9 +1065,9 @@ section {
 	transform: translateY(-1px);
 }
 .look-boton.activo {
-	background: var(--m-acento);
-	border-color: var(--m-acento);
-	color: #fff;
+	background: var(--m-relleno);
+	border-color: var(--m-relleno);
+	color: var(--m-sobre-relleno);
 }
 .codigo-chico {
 	max-width: 540px;
@@ -1088,7 +1088,7 @@ section {
 	padding: 6px 14px;
 	border-radius: 99px;
 	background: var(--m-amarillo);
-	color: #17141f;
+	color: #0b0b0f;
 	font-family: var(--m-display);
 	font-weight: 800;
 	font-size: 15px;
@@ -1153,8 +1153,8 @@ section {
 	width: 28px;
 	height: 28px;
 	border-radius: 50%;
-	background: var(--m-acento);
-	color: #fff;
+	background: var(--m-relleno);
+	color: var(--m-sobre-relleno);
 	font-family: var(--m-display);
 	font-weight: 800;
 	font-size: 14px;
@@ -1273,7 +1273,7 @@ section {
 	font-size: inherit !important;
 }
 .k {
-	color: #ff7a5c;
+	color: #c6f432;
 }
 .s {
 	color: #ffd166;
@@ -1482,8 +1482,8 @@ section {
 	margin: 0;
 	padding: 10px 16px;
 	border-radius: 16px 16px 4px 16px;
-	background: var(--m-acento);
-	color: #fff;
+	background: var(--m-relleno);
+	color: var(--m-sobre-relleno);
 	font-weight: 600;
 	font-size: 15px;
 	line-height: 1.4;
@@ -1666,7 +1666,7 @@ section {
 	font-weight: 800;
 	font-size: 14px;
 	background: var(--m-amarillo);
-	color: #17120a;
+	color: #0b0b0f;
 }
 .pasos code {
 	display: block;
