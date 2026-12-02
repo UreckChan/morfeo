@@ -10,6 +10,13 @@ export type Version = {
 
 export const VERSIONES: Version[] = [
 	{
+		v: '4.3.0',
+		fecha: '2026-12-02',
+		titulo: 'Pósters de películas y series',
+		resumen: 'Si el guion nombra una película o una serie, su póster aparece en la escena, buscado solo (también con su nombre en español).',
+		tipo: 'menor',
+	},
+	{
 		v: '4.2.0',
 		fecha: '2026-12-02',
 		titulo: 'Portadas de juegos',

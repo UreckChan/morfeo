@@ -136,6 +136,23 @@ Cada uno trae su sonido de fondo (turbinas, rieles, llantas).
 - Las portadas son de sus editoras. Se usan para comentar el juego, como hacen los canales de videojuegos, pero no
   son libres: Morfeo lo anota en los créditos.
 
+## Póster de película o serie
+
+```js
+{say: 'Titanic ganó once premios Óscar.', pelicula: 'Titanic'}
+{say: 'El viaje de Chihiro también ganó.', pelicula: {nombre: 'El viaje de Chihiro', pie: true, y: 1000}}
+{say: 'Stranger Things se estrenó en 2016.', serie: 'Stranger Things'}
+{say: '…', capas: [{tipo: 'portada', pelicula: 'Shrek', estilo: 'caja'}]}
+```
+
+- Funciona igual que la portada del juego (mismas opciones), pero el póster va plano por defecto.
+- De una serie se toma el póster de su primera temporada (el artículo de la serie solo trae el logo).
+- Puedes escribir el nombre en español: Morfeo lo busca en la Wikipedia en español y sigue el enlace a la versión en
+  inglés, que es donde está el póster. Si no lo halla, usa `buscar` con el título en inglés.
+- Viene de Wikipedia (sin clave). Para pósters en alta resolución, pon `TMDB_API_KEY` en `.env` (gratis en
+  themoviedb.org) y Morfeo los toma de TMDB.
+- Los pósters son de sus distribuidoras: se usan para comentar la película o la serie, y Morfeo lo anota en los créditos.
+
 ## Ruleta y diagrama de cancha
 
 ```js

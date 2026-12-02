@@ -15,6 +15,12 @@ npm install morfeo@latest
 <Versiones enlaces="misma" />
 </div>
 
+## 4.3.0 {#v4-3-0}
+
+<p class="fecha-version">2 de diciembre de 2026</p>
+
+- **Pósters de películas y series** ([guía](/guia/en-accion#poster-de-pelicula-o-serie)): `pelicula: 'Titanic'` o `serie: 'Stranger Things'` en la escena, igual que `juego`. El póster entra plano cuando la voz lo nombra; de una serie se toma el de su primera temporada. Acepta el nombre en español ('El viaje de Chihiro', 'Los Simpson'). Viene de Wikipedia sin clave; con una clave gratis de TMDB, en alta resolución.
+
 ## 4.2.0 {#v4-2-0}
 
 <p class="fecha-version">2 de diciembre de 2026</p>
