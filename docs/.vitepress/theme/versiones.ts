@@ -10,6 +10,13 @@ export type Version = {
 
 export const VERSIONES: Version[] = [
 	{
+		v: '4.2.0',
+		fecha: '2026-12-02',
+		titulo: 'Portadas de juegos',
+		resumen: 'Si el guion nombra un juego, su portada aparece en la escena como caja que gira, buscada sola y guardada para la próxima.',
+		tipo: 'menor',
+	},
+	{
 		v: '4.1.0',
 		fecha: '2026-12-02',
 		titulo: 'Más rápido y ultra',

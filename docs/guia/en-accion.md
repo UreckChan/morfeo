@@ -117,6 +117,25 @@ La persona va sentada (en el avión, en la fila 2; en el coche, de copiloto) sol
 
 Cada uno trae su sonido de fondo (turbinas, rieles, llantas).
 
+## Portada del juego
+
+```js
+{say: 'Halo 2 salió a la medianoche.', juego: 'Halo 2'}
+{say: 'Así empezó todo.', juego: {nombre: 'Halo 2', banda: 'XBOX', colorBanda: '#107C10', pie: true, y: 1000}}
+{say: 'Y Pokémon Rojo…', juego: {nombre: 'Pokémon Rojo', buscar: 'Pokemon Red'}}
+{say: '…', capas: [{tipo: 'portada', src: 'mi-portada.jpg', estilo: 'plana'}]}
+```
+
+- La portada se busca sola la primera vez y queda guardada. Entra cuando la voz dice el nombre del juego.
+- `banda` pone una franja arriba (la consola), `pie: true` escribe el título y el año, `estilo: 'plana'` la deja como
+  tarjeta en vez de caja, `ancho` cambia el tamaño (520 por defecto).
+- Viene de Wikipedia (sin clave). Para portadas en alta resolución, pon `TWITCH_CLIENT_ID` y `TWITCH_CLIENT_SECRET`
+  en `.env` (gratis en dev.twitch.tv/console) y Morfeo las toma de IGDB.
+- Si no la encuentra, el video sale igual sin ella. Prueba con el nombre en inglés (`buscar`) o pon tu imagen con `src`.
+- Revisa en la hoja que sea la correcta: cuando un artículo junta varias versiones, trae la portada de una de ellas.
+- Las portadas son de sus editoras. Se usan para comentar el juego, como hacen los canales de videojuegos, pero no
+  son libres: Morfeo lo anota en los créditos.
+
 ## Ruleta y diagrama de cancha
 
 ```js

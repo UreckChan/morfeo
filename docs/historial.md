@@ -15,6 +15,12 @@ npm install morfeo@latest
 <Versiones enlaces="misma" />
 </div>
 
+## 4.2.0 {#v4-2-0}
+
+<p class="fecha-version">2 de diciembre de 2026</p>
+
+- **Portadas de videojuegos** ([guía](/guia/en-accion#portada-del-juego)): pon `juego: 'Halo 2'` en la escena y la caja del juego entra cuando la voz lo nombra: gira, se mece y le cruza un brillo. Morfeo la busca sola (en Wikipedia, sin clave; con una clave gratis de Twitch, en IGDB y en alta resolución) y la guarda para la próxima vez. También como capa `{tipo: 'portada', juego}`, con franja de consola, pie con título y año, o plana.
+
 ## 4.1.0 {#v4-1-0}
 
 <p class="fecha-version">2 de diciembre de 2026</p>
