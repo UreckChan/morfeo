@@ -4,7 +4,7 @@ description: 'Instala Morfeo y crea tu primer proyecto de videos verticales anim
 
 # Instalación
 
-Necesitas **Node.js 18 o más nuevo** ([nodejs.org](https://nodejs.org), versión LTS). Python también, pero el instalador
+Necesitas **Node.js 22 o más nuevo** ([nodejs.org](https://nodejs.org), versión LTS). Python también, pero el instalador
 te ayuda a conseguirlo.
 
 ## 1. Crea tu proyecto
@@ -29,16 +29,16 @@ Abre la carpeta con tu IA y escribe **«Configúrame»**: instala lo que falte y
 npx morfeo instalar
 ```
 
-Deja todo en `~/.morfeo` y lo comparten todos tus proyectos. Si lo corres dentro de tu proyecto, también le pone
-las versiones parchadas de tres dependencias de Remotion que `npm audit` marca (`ws`, `cross-spawn` y `terser`);
-`npx morfeo doctor` hace lo mismo. Los proyectos de `npx morfeo nuevo` ya nacen con ellas.
+Deja todo en `~/.morfeo` y lo comparten todos tus proyectos. También prueba tu tarjeta gráfica (Metal en Mac,
+D3D11 o Vulkan en Windows, Vulkan u OpenGL en Linux) y se queda con la más rápida que dibuje bien; si ninguna
+funciona, dibuja con el procesador. `npx morfeo doctor` muestra cuál usa.
 
 | Paso | Tamaño | Qué hace |
 |---|---|---|
 | Python 3.10–3.13 | — | Lo busca; si falta, ofrece instalarlo (Homebrew en Mac, winget en Windows) |
-| Entorno de voces | ~200 MB | Crea un entorno aislado con Kokoro, numpy y scipy |
+| Entorno de voces | ~230 MB | Crea un entorno aislado con Kokoro, numpy, scipy y ffmpeg |
 | Voces Kokoro | ~340 MB | Más de 50 voces en varios idiomas |
-| Navegador de render | ~100 MB | Chrome Headless, una sola copia para todos tus proyectos |
+| Navegador de render | ~100 MB | Chrome Headless oficial en versión fija, una sola copia para todos tus proyectos |
 | Whisper (opcional) | ~470 MB | Subtítulos sincronizados palabra por palabra. Se compila: en Mac pide `xcode-select --install` y `cmake` (te ofrece instalarlo con Homebrew) |
 
 Opciones: `--si` responde que sí a todo; `--whisper` o `--sin-whisper` deciden Whisper sin preguntar.

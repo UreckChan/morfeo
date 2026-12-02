@@ -22,7 +22,7 @@ console.log(hechos); // [{id, mp4, jpg, segundos}]
 | `render({proyecto, ids, todos, log, alProgreso})` | Genera videos. Devuelve `[{id, mp4, jpg, segundos}]` |
 | `preparar({proyecto, ids})` | Solo voz, música y tiempos (sin video) |
 | `lista({proyecto})` | `[{id, titulo, hecho}]` |
-| `studio({proyecto, puerto})` | Abre Remotion Studio |
+| `studio({proyecto, puerto})` | Abre la vista previa en el navegador |
 | `instalar({si, whisper})` / `doctor()` | Preparar o revisar la computadora |
 | `guionConIA({tema \| texto, estilo, imagenes, duracion, idioma, tono, voz})` | Video escrito por Claude |
 | `guionSinIA(texto, {estilo})` | Una escena por frase |

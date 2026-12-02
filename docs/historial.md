@@ -15,6 +15,20 @@ npm install morfeo@latest
 <Versiones enlaces="misma" />
 </div>
 
+## 4.0.0 {#v4-0-0}
+
+<p class="fecha-version">1 de diciembre de 2026</p>
+
+- **Motor de render propio, sin Remotion.** Cada cuadro lo dibuja Chrome (oficial, versión fija), esbuild empaqueta la animación y FFmpeg codifica.
+  - **0 avisos de `npm audit`** desde el primer `npm install`, y menos de 100 paquetes (antes 281).
+  - **Sin licencia de Remotion:** ya no hace falta, también para empresas.
+- **Más rápido:** hasta 21 % menos tiempo en 2D y 11 % en videos largos; en 3D igual. Empaquetar baja de 3–10 s a menos de medio segundo. El nivel rápido sale en 24 s donde antes tardaba 37.
+- **Mismas imágenes** que antes en todo lo probado (render, previa, animática, `--escenas`, niveles, cine, comparativo, miniatura, portada y clips de video). Al cambiar de lugar ya no se ven un par de cuadros del lugar anterior.
+- **Tu tarjeta gráfica, la que mejor funcione:** `instalar` prueba Metal, D3D11, Vulkan u OpenGL y se queda con la más rápida que dibuje bien; sin GPU usable, el procesador. Cuántas cosas dibuja a la vez depende de la memoria libre.
+- **Whisper** se instala sin Remotion (se compila en Mac y Linux; en Windows viene listo) y da los mismos tiempos por palabra.
+- **Requisito:** Node.js 22 o más nuevo. Al actualizar, `npx morfeo instalar` agrega ffmpeg al entorno de Python y baja el navegador nuevo.
+- `render.motor` desaparece: solo hay un motor.
+
 ## 3.3.1 {#v3-3-1}
 
 <p class="fecha-version">1 de diciembre de 2026</p>

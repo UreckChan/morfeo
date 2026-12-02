@@ -11,7 +11,7 @@ redistribuirlo, sublicenciarlo ni venderlo, ni publicar versiones derivadas.
 
 Morfeo usa software y recursos con sus propias licencias, que también debes cumplir:
 
-- **[Remotion](https://remotion.dev/license):** gratis para personas y empresas de hasta 3 personas. Las empresas más grandes necesitan licencia de Remotion.
+- **Motor de render:** desde la 4.0 es propio de Morfeo (Chromium, esbuild y FFmpeg, con licencias libres): ya no hace falta la licencia de Remotion, también para empresas.
 - **Voces Kokoro:** Apache 2.0. **whisper.cpp**, **Three.js** y **React**: MIT.
 - **Fuentes Anton, Montserrat y JetBrains Mono:** SIL Open Font License 1.1.
 - **ElevenLabs, OpenAI y Anthropic:** si los usas, aplican sus términos y sus cobros.

@@ -10,6 +10,13 @@ export type Version = {
 
 export const VERSIONES: Version[] = [
 	{
+		v: '4.0.0',
+		fecha: '2026-12-01',
+		titulo: 'Motor propio',
+		resumen: 'Sin Remotion: motor de render propio, 0 avisos de npm audit desde el primer install, sin licencia de empresa, más rápido en 2D y la mejor GPU de tu computadora.',
+		tipo: 'mayor',
+	},
+	{
 		v: '3.3.1',
 		fecha: '2026-12-01',
 		titulo: 'Sin avisos de seguridad',

@@ -13,7 +13,9 @@ En tu terminal, `npx morfeo creditos` muestra esta misma lista.
 
 | Pieza | Para qué | Licencia |
 |---|---|---|
-| [Remotion](https://www.remotion.dev/license) | video con React | Licencia Remotion: gratis para personas, organizaciones sin fines de lucro y empresas de hasta 3 personas; las más grandes necesitan licencia de empresa |
+| [Chrome for Testing](https://developer.chrome.com/blog/chrome-for-testing) (Chromium) | navegador que dibuja cada cuadro | BSD |
+| [esbuild](https://esbuild.github.io) | empaqueta la animación | MIT |
+| [FFmpeg](https://ffmpeg.org) (vía imageio-ffmpeg) | codifica el video y lee clips | LGPL/GPL; imageio-ffmpeg: BSD |
 | [three.js](https://threejs.org) | 3D en el navegador | MIT |
 | [React Three Fiber](https://github.com/pmndrs/react-three-fiber) | three.js con React | MIT |
 | [postprocessing](https://github.com/pmndrs/postprocessing) | efectos de imagen (foco, brillo, viñeta) | Zlib |
