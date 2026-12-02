@@ -11,7 +11,7 @@ export default defineConfig({
 	sitemap: {hostname: SITIO},
 	lastUpdated: true,
 	head: [
-		['link', {rel: 'icon', href: '/logo.svg'}],
+		['link', {rel: 'icon', href: '/logo.svg?v=2'}],
 		['link', {rel: 'preconnect', href: 'https://fonts.googleapis.com'}],
 		['link', {rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: ''}],
 		['link', {rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Instrument+Sans:wght@400..700&family=JetBrains+Mono:wght@400;600&display=swap'}],
@@ -67,7 +67,7 @@ export default defineConfig({
 		];
 	},
 	themeConfig: {
-		logo: '/logo.svg',
+		logo: '/logo.svg?v=2',
 		nav: [
 			{text: 'Guía', link: '/guia/empezar'},
 			{text: 'Estilos', link: '/guia/estilos'},
