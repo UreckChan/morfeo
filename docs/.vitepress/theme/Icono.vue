@@ -33,6 +33,13 @@ defineProps<{nombre: string}>();
 			<rect x="3.5" y="5" width="17" height="15" rx="2.5" />
 			<path d="M3.5 10h17M8 3v4M16 3v4M8 14h2M12 14h2M16 14h0.5M8 17h2" />
 		</template>
+		<template v-else-if="nombre === 'escudo'">
+			<path d="M12 3 5 6v5.5c0 4.3 3 7.8 7 9.5 4-1.7 7-5.2 7-9.5V6l-7-3Z" />
+			<path d="m9 12 2 2 4-4" />
+		</template>
+		<template v-else-if="nombre === 'rayo'">
+			<path d="M13 3 5 13.5h6L10 21l8-10.5h-6L13 3Z" />
+		</template>
 		<template v-else-if="nombre === 'lugar'">
 			<path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11Z" />
 			<circle cx="12" cy="10" r="2.4" />

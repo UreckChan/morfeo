@@ -109,6 +109,9 @@ const ESTILOS = [
 	{nombre: 'datos', desc: 'Números grandes que cuentan solos', img: 'estilo-datos'},
 	{nombre: 'linea', desc: 'Blanco sobre negro, íconos que se dibujan', img: 'estilo-linea'},
 	{nombre: 'minimal', desc: 'Oscuro, limpio y directo', img: 'estilo-minimal'},
+	{nombre: 'tech', desc: 'Vitrina oscura: el producto y sus datos', clip: 'estilo-tech'},
+	{nombre: 'leyenda', desc: 'Vitrina dorada con placa: historias de objetos', clip: 'estilo-leyenda'},
+	{nombre: 'estante', desc: 'Estante de madera, placa y mascota', clip: 'estilo-estante'},
 ];
 
 const LUGARES = [
@@ -124,6 +127,16 @@ const LUGARES = [
 	{clip: 'otono', nombre: 'estacion', desc: 'Primavera, otoño o invierno cambian todo el set'},
 ];
 
+// 3.3–4.1: lo que dice la voz pasa en pantalla
+const PASA = [
+	{clip: 'jugada', titulo: 'Dice «gol» y es gol', codigo: "say: '…y es gol', ambiente: 'cancha-futbol'"},
+	{clip: 'restaurante', titulo: 'La gente trabajando', codigo: "ambiente: 'restaurante'"},
+	{clip: 'avion', titulo: 'Dentro del avión', codigo: "ambiente: 'avion'"},
+	{clip: 'volante', titulo: 'Al volante', codigo: "ambiente: 'volante', plano: 'pov'"},
+	{clip: 'metro', titulo: 'En el metro', codigo: "ambiente: 'metro'"},
+	{clip: 'mapa-relieve', titulo: 'El mapa sube por dato', codigo: "ambiente: {nombre: 'mapa3d', opciones: {relieve: true}}"},
+];
+
 const SE_VE = [
 	{clip: 'juego', titulo: 'El juego, en pantalla', codigo: "{tipo: 'juego', juego: 'tetris'}"},
 	{clip: 'documento', titulo: 'La hoja, con su texto', codigo: "{tipo: 'documento', sello: 'Firmado'}"},
@@ -137,8 +150,10 @@ const CAPACIDADES = [
 	{icono: 'subtitulos', titulo: 'Subtítulos al ritmo', texto: 'Karaoke, palabra por palabra o pop. Con Whisper caen justo cuando se dicen.'},
 	{icono: 'musica', titulo: 'Música y efectos', texto: 'Música generada sin derechos y más de 40 efectos grabados (CC0) que suenan solos en cada golpe.'},
 	{icono: 'capas', titulo: 'Motor de capas', texto: 'Texto, contadores, tarjetas, chats, gráficas y mapas que entran en la palabra exacta.'},
+	{icono: 'escudo', titulo: 'Motor propio', texto: 'Sin Remotion: 0 avisos de npm audit, sin licencia de empresa y la mejor tarjeta gráfica de tu computadora (Metal, D3D11, Vulkan u OpenGL).'},
+	{icono: 'rayo', titulo: 'Rápido o ultra', texto: 'Cada escena terminada se guarda: volver a renderizar sin cambios tarda segundos. Niveles rápido, normal, detallado, cine y ultra (trazado de rayos).'},
 	{icono: 'cubo', titulo: '2D y 3D sin dibujar', texto: 'Escribe "tubería", "pac-man" o "bandera de japón": 177 piezas propias y unos 7.000 modelos libres, con créditos.'},
-	{icono: 'lugar', titulo: 'El lugar sigue a la historia', texto: 'Con ambiente auto, si la voz dice isla, cueva o laboratorio, la escena va ahí. 35 lugares con vida de fondo: canchas, teatro, conferencias, de día o de noche.'},
+	{icono: 'lugar', titulo: 'El lugar sigue a la historia', texto: 'Con ambiente auto, si la voz dice isla, cueva o laboratorio, la escena va ahí. 59 lugares con vida de fondo: canchas, restaurante, hospital, avión, metro, de día o de noche.'},
 	{icono: 'clima', titulo: 'Clima y desastres', texto: 'Lluvia, nieve, tormenta; primavera, otoño, invierno; inundación, incendio, sismo o volcán, con su sonido.'},
 	{icono: 'ia', titulo: 'Hecho para tu IA', texto: 'Claude Code o Codex investigan, escriben y renderizan con las guías que trae Morfeo; si el tema pide un lugar que no existe, lo construyen.'},
 	{icono: 'revisar', titulo: 'Revisión de estructura', texto: 'Gancho, ritmo y cierre; que la voz diga el guion; cuadros vacíos, tapados, quietos o con destellos.'},
@@ -170,7 +185,7 @@ const SKILLS = [
 const CIFRAS = [
 	{n: '177', de: 'piezas 3D hechas en código', nota: 'De un grifo a un comecocos'},
 	{n: '7.000', de: 'modelos libres al escribir su nombre', nota: 'Kenney, Quaternius y KayKit, sin derechos'},
-	{n: '35', de: 'lugares con vida de fondo', nota: 'Y los que tu IA haga a la medida'},
+	{n: '59', de: 'lugares con vida de fondo', nota: 'Y los que tu IA haga a la medida'},
 	{n: '20', de: 'fórmulas de historia', nota: 'Mito, test A/B/C, te despiertas en…'},
 ];
 const BUSCA = ['tubería', 'ambulancia', 'pac-man', 'placa madre', 'bandera de japón', 'dinosaurio', 'guitarra', 'tetris', 'cerebro', 'refinería', 'control', 'cable submarino'];
@@ -260,9 +275,9 @@ onBeforeUnmount(() => {
 					</a>
 				</div>
 				<ul class="datos">
-					<li><b>16</b><span>estilos</span></li>
+					<li><b>20</b><span>estilos</span></li>
 					<li><b>9</b><span>looks de render</span></li>
-					<li><b>35</b><span>lugares, y los tuyos</span></li>
+					<li><b>59</b><span>lugares, y los tuyos</span></li>
 					<li><b>5</b><span>guías para tu IA</span></li>
 				</ul>
 				<p class="gratis"><b>Gratis</b>, incluso para uso comercial.</p>
@@ -426,7 +441,7 @@ onBeforeUnmount(() => {
 			<div class="encabezado fila-enc">
 				<div>
 					<p class="ceja">Estilos</p>
-					<h2>Dieciséis estilos, y los tuyos.</h2>
+					<h2>Veinte estilos, y los tuyos.</h2>
 				</div>
 				<a :href="b('/guia/estilos')" class="enlace">Ver todos los estilos <Icono nombre="flecha" /></a>
 			</div>
@@ -450,7 +465,7 @@ onBeforeUnmount(() => {
 					<h2>El lugar sigue a la historia.</h2>
 					<p class="sub-enc">Si la voz dice isla, montaña o laboratorio, la escena va ahí. Con clima, estación o desastre cuando la historia lo pide.</p>
 				</div>
-				<a :href="b('/guia/ambientes')" class="enlace">Ver los 35 lugares <Icono nombre="flecha" /></a>
+				<a :href="b('/guia/ambientes')" class="enlace">Ver los 59 lugares <Icono nombre="flecha" /></a>
 			</div>
 			<div class="tira">
 				<a v-for="l in LUGARES" :key="l.clip" :href="b('/guia/ambientes')" class="tarjeta-estilo">
@@ -459,6 +474,27 @@ onBeforeUnmount(() => {
 					</div>
 					<code class="nombre-estilo">{{ l.nombre }}</code>
 					<span class="desc-estilo">{{ l.desc }}</span>
+				</a>
+			</div>
+		</section>
+
+		<!-- QUE SE VEA PASAR (3.3–4.1) -->
+		<section class="bloque">
+			<div class="encabezado fila-enc">
+				<div>
+					<p class="ceja">En acción</p>
+					<h2>Lo que dice la voz, pasa.</h2>
+					<p class="sub-enc">Cuando dice «gol», el balón entra en esa palabra. Cuando dice «cobra» o «prepara», alguien lo hace. Y la historia puede ir en avión, en metro o al volante.</p>
+				</div>
+				<a :href="b('/guia/en-accion')" class="enlace">Ver la guía <Icono nombre="flecha" /></a>
+			</div>
+			<div class="se-ve seis">
+				<a v-for="s in PASA" :key="s.clip" :href="b('/guia/en-accion')" class="se-ve-tarjeta">
+					<div class="marco">
+						<video :src="b(`/clips/${s.clip}.mp4`)" :poster="b(`/clips/${s.clip}.jpg`)" muted loop playsinline preload="none" />
+					</div>
+					<h3>{{ s.titulo }}</h3>
+					<code>{{ s.codigo }}</code>
 				</a>
 			</div>
 		</section>
@@ -1333,6 +1369,9 @@ section {
 	grid-template-columns: repeat(5, 1fr);
 	gap: 18px;
 }
+.se-ve.seis {
+	grid-template-columns: repeat(6, 1fr);
+}
 .se-ve-tarjeta {
 	text-decoration: none !important;
 	color: inherit !important;
@@ -1368,6 +1407,9 @@ section {
 		margin: 0 -24px;
 		scroll-snap-type: x mandatory;
 	}
+	.se-ve.seis {
+		grid-template-columns: none;
+	}
 	.se-ve-tarjeta {
 		scroll-snap-align: start;
 	}
@@ -1376,7 +1418,7 @@ section {
 /* capacidades */
 .rejilla {
 	display: grid;
-	grid-template-columns: repeat(5, 1fr);
+	grid-template-columns: repeat(4, 1fr);
 	border-top: 1px solid var(--m-linea);
 	border-left: 1px solid var(--m-linea);
 }
