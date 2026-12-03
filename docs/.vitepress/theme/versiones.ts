@@ -10,6 +10,13 @@ export type Version = {
 
 export const VERSIONES: Version[] = [
 	{
+		v: '4.3.7',
+		fecha: '2026-12-02',
+		titulo: 'Doctor al día',
+		resumen: 'doctor aprueba los scripts de instalación en proyectos anteriores: npm 11 deja de avisar.',
+		tipo: 'arreglo',
+	},
+	{
 		v: '4.3.6',
 		fecha: '2026-12-02',
 		titulo: 'Windows a fondo',

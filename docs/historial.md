@@ -15,6 +15,13 @@ npm install morfeo@latest
 <Versiones enlaces="misma" />
 </div>
 
+## 4.3.7 {#v4-3-7}
+
+<p class="fecha-version">2 de diciembre de 2026</p>
+
+- `npx morfeo doctor` aprueba los scripts de instalación de Morfeo y esbuild en los proyectos creados antes de la 4.3.6: npm 11 ya no avisa en cada `npm install`. Si tú pusiste alguno en `false`, lo respeta.
+- `doctor` dice qué parche de seguridad tiene el proyecto (antes nombraba unos que ya no existen).
+
 ## 4.3.6 {#v4-3-6}
 
 <p class="fecha-version">2 de diciembre de 2026</p>
