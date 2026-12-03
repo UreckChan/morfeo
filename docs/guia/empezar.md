@@ -30,8 +30,8 @@ npx morfeo instalar
 ```
 
 Deja todo en `~/.morfeo` y lo comparten todos tus proyectos. También prueba tu tarjeta gráfica (Metal en Mac,
-D3D11 o Vulkan en Windows, Vulkan u OpenGL en Linux) y se queda con la más rápida que dibuje bien; si ninguna
-funciona, dibuja con el procesador. `npx morfeo doctor` muestra cuál usa.
+D3D11, Vulkan u OpenGL en Windows, Vulkan u OpenGL en Linux) y se queda con la más rápida que dibuje bien (el dibujo
+por software no cuenta como tarjeta); si ninguna funciona, dibuja con el procesador, más lento pero sin problema. `npx morfeo doctor` muestra cuál usa.
 
 | Paso | Tamaño | Qué hace |
 |---|---|---|

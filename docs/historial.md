@@ -15,6 +15,18 @@ npm install morfeo@latest
 <Versiones enlaces="misma" />
 </div>
 
+## 4.3.6 {#v4-3-6}
+
+<p class="fecha-version">2 de diciembre de 2026</p>
+
+- **Windows probado a fondo**: instalar, los ejemplos, 3D, caché por escena, animática, revisión y todos los niveles funcionan igual que en Mac.
+- **Sin tarjeta gráfica, mucho más rápido**: el modo por procesador ya no pasa toda la página por gráficos emulados; un video 2D sale en menos de un minuto (antes más de 10).
+- La prueba de la tarjeta gráfica ya no confunde el dibujo por software de Windows con la tarjeta.
+- Whisper se instala bien desde Git Bash (lo que usa Claude Code en Windows).
+- Ya no aparece un archivo `CONOUT$` en el proyecto al instalar desde Git Bash o un editor.
+- `npm audit` vuelve a dar 0 avisos, y los proyectos nuevos no muestran el aviso de `allowScripts` de npm 11.
+- `npx morfeo doctor` sugiere cómo instalar ffmpeg según tu sistema (winget, brew o apt).
+
 ## 4.3.5 {#v4-3-5}
 
 <p class="fecha-version">2 de diciembre de 2026</p>
