@@ -10,6 +10,13 @@ export type Version = {
 
 export const VERSIONES: Version[] = [
 	{
+		v: '4.4.0',
+		fecha: '2026-12-08',
+		titulo: 'Acabado pulido y realista',
+		resumen: 'Cortes y acercamientos con ritmo, mejores subtítulos y sonido, y objetos fotorrealistas sobre una mesa real con fondo desenfocado.',
+		tipo: 'menor',
+	},
+	{
 		v: '4.3.7',
 		fecha: '2026-12-02',
 		titulo: 'Doctor al día',

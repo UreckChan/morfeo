@@ -51,7 +51,7 @@ El mismo guion se puede renderizar más rápido o con más detalle:
 | Nivel | Qué hace | Tiempo (medido, 9 s de video) |
 |---|---|---|
 | `rapido` | 720×1280, sin sombras ni postproceso. Sale como "<título> (rápido).mp4" | 20 s |
-| `normal` | Lo de siempre | 34 s |
+| `normal` | Desde 4.4: sombras suaves, desenfoque de fondo, contraste y color de celular, viñeta | 34 s |
 | `detallado` | Sombras de contacto (oclusión ambiental), sombras más definidas, bordes más suaves y desenfoque de fondo más fino | 89 s |
 | `cine` | Lo de detallado + desenfoque de movimiento real (4 pasadas desfasadas un cuarto de cuadro, mezcladas) | 7 min 39 s |
 | `ultra` | Trazado de rayos (como Blender Cycles): luz, sombras suaves, reflejos y rebotes de luz salen de seguir rayos. 32 muestras por cuadro | ~3–11 s por cuadro |
@@ -63,6 +63,19 @@ npx morfeo render mi-video --niveles        # los cuatro + un video comparativo 
 
 En el video: `nivel: 'detallado'`. Para todos: `render: {nivel: 'detallado'}` en el config. Lo que cambia es el mundo
 3D; los textos y capas 2D salen igual (en `rapido`, a menor tamaño).
+
+### Acabado pulido (4.4)
+
+Desde la 4.4 todos los videos salen con un acabado más cuidado, sin que pidas nada:
+
+- Un cambio de plano cada 2 o 3 segundos y un acercamiento rápido en las palabras clave y en las cifras.
+- En 3D, la cámara se mueve un poco, como en mano.
+- Subtítulos más grandes, de hasta 4 palabras, que no cortan la frase en "el", "de" o "con".
+- Color sin tonos sepia y sin el desenfoque de bordes (tilt-shift).
+- Un whoosh en cada corte, y el volumen parejo a −14 LUFS, el que usan TikTok y YouTube.
+- Menos bandas en los degradados.
+
+Para volver al look de antes, pon `pulido: false` en el video, o `render: {pulido: false}` en el config para todos.
 
 ### Ultra: trazado de rayos
 

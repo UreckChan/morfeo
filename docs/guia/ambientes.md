@@ -167,6 +167,28 @@ no trae capas, el objeto aparece solo. `girar: true` lo hace dar vueltas; `girar
 **`estudio`**: un set para cuando el objeto es el protagonista. Tiene un pedestal que gira, un fondo curvo y luces de
 exhibición. Sus planos son `frente`, `detalle`, `arriba`, `rodear` y `contra`.
 
+### Apariencia realista (4.4)
+
+<figure><img src="/img/realista.jpg" alt="Objetos fotorrealistas sobre una mesa de madera, con el fondo desenfocado" loading="lazy"><figcaption>La apariencia realista: modelos de Poly Haven, mesa de madera y fondo con bokeh</figcaption></figure>
+
+Cuando el objeto es el protagonista, Morfeo lo muestra **fotorrealista**: sobre una mesa de verdad (madera, mármol,
+concreto, tela o tierra), con la luz de una foto de 360° de un lugar real. Esa misma foto queda de fondo, desenfocada
+como en una toma de producto, y cada escena usa otra toma: macro a ras de la mesa, detalle, desde arriba o a contraluz.
+La luz, las texturas y los modelos son de [Poly Haven](https://polyhaven.com) (CC0). Se bajan la primera vez y se
+guardan para los siguientes videos.
+
+```js
+apariencia: 'auto',        // por defecto: realista en las escenas que iban al estudio, estilizada en lo demás
+apariencia: 'realista',    // toda escena con objeto va a la mesa
+apariencia: 'estilizada',  // el estudio de siempre
+fondoRealista: 'bar',      // bar, cafe, estudio, taller, hogar, atardecer, campo, dia, noche
+```
+
+Sin `fondoRealista`, el fondo sale de las palabras del guion; si ninguna coincide, se elige uno distinto para cada
+video. Poly Haven tiene unos 520 modelos. Si el objeto no está entre ellos (un huevo, un Tamagotchi), **esa escena se
+queda en el estudio estilizado**, porque un objeto de juguete sobre una mesa real desentona. Las demás escenas siguen
+en la mesa. Con `pulido: false` todo sale como antes.
+
 **`cueva`**: roca, estalactitas, cristales que brillan, antorchas y la entrada con luz de día al fondo.
 
 ## Filas y letreros

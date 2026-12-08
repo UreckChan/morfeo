@@ -15,6 +15,24 @@ npm install morfeo@latest
 <Versiones enlaces="misma" />
 </div>
 
+## 4.4.0 {#v4-4-0}
+
+<p class="fecha-version">8 de diciembre de 2026</p>
+
+- **Acabado pulido por defecto**:
+  - un cambio de plano cada 2–3 s y acercamientos rápidos en las palabras clave;
+  - en 3D, cámara que se mueve un poco, como en mano;
+  - subtítulos más grandes, que no cortan la frase en un artículo;
+  - color sin sepia y sin tilt-shift;
+  - whoosh en cada corte y volumen parejo a −14 LUFS;
+  - menos bandas en los degradados.
+
+  `pulido: false` lo apaga ([acabado pulido](/guia/looks#acabado-pulido-4-4)).
+- **El nivel `normal` se ve mejor**: sombras suaves, desenfoque de fondo, contraste y viñeta. El de antes se llama `clasico`.
+- **Apariencia realista**: los objetos protagonistas salen fotorrealistas, sobre una mesa real, con la luz de un lugar
+  real y el fondo con bokeh. Todo viene de Poly Haven (CC0). Un objeto que no está en Poly Haven se queda en el estudio
+  estilizado. Se controla con `apariencia` y `fondoRealista` ([apariencia realista](/guia/ambientes#apariencia-realista-4-4)).
+
 ## 4.3.7 {#v4-3-7}
 
 <p class="fecha-version">2 de diciembre de 2026</p>
