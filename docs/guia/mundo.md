@@ -118,10 +118,12 @@ Para "abrir" algo y mostrar lo de adentro, una escena cambia la imagen con un ba
 {say: 'Si lo vieras por dentro, su corazón no para.', modo: 'rayosx', modoEn: 'dentro', modoHasta: 'para+0.4'}
 {say: 'Así que dibujamos el plano de la cueva.', modo: 'plano', modoEn: 'plano'}
 {say: 'Imagina la ciudad entera conectada.', modo: 'holograma'}
+{say: 'Tus ojos mandan la imagen al cerebro.', modo: 'esquema', modoEn: 'imagen'}
 ```
 
 - `rayosx`: cian brillante sobre negro. `plano`: azul de plano con líneas blancas y rejilla. `holograma`: azul
-  translúcido con rejilla y escaneo.
+  translúcido con rejilla y escaneo. `esquema` (4.5): diagrama azul plano con partículas amarillas que fluyen, para
+  explicar un proceso (cómo viaja la luz, la sangre o una señal) en medio de cualquier estilo.
 - Cambia el mundo, el fondo y las capas; el rótulo y los subtítulos se quedan igual. Funciona en 2D, en 3D y con tus componentes.
 - Si la escena siguiente tiene el mismo `modo`, sigue sin volver a barrer. `modoHasta` vuelve a la imagen normal.
 - En los estilos claros (`3d`, `maqueta`, `explicativo`, `infografia`, `minimal`) la imagen se invierte para que el

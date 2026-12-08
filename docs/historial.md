@@ -15,6 +15,21 @@ npm install morfeo@latest
 <Versiones enlaces="misma" />
 </div>
 
+## 4.5.0 {#v4-5-0}
+
+<p class="fecha-version">8 de diciembre de 2026</p>
+
+- **Estilo `juego`** para retos y juegos de celular: rayos de sol que giran, letra gorda con contorno, colores de
+  dulce y todo rebota ([estilos](/guia/estilos)).
+- **Retos para jugar con el video en pausa**: capas `reto` ("encuentra la Q", "¿cuántas hay?", con cuenta atrás y
+  respuesta), `ronda` (cortinilla), `versus` (TÚ contra RIVAL) y `stats` (tarjeta con barras), todas con su sonido
+  ([retos](/guia/en-accion#retos-de-juego-de-celular)).
+- **Modo `esquema`**: diagrama azul plano con partículas amarillas que fluyen, para explicar un proceso en cualquier
+  estilo ([modos](/guia/mundo#rayos-x-plano-y-holograma)).
+- **Fórmulas `rondas` y `tipo`** ("¿qué tipo de gamer eres?").
+- Los estilos `tech`, `leyenda` y `estante` ya cargan su letra (antes salían con la de respaldo), y las letras con
+  número en el nombre, como Baloo 2, ya no caen a una con serifas.
+
 ## 4.4.0 {#v4-4-0}
 
 <p class="fecha-version">8 de diciembre de 2026</p>

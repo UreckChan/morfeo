@@ -38,6 +38,8 @@ npx morfeo nuevo-video mi-serie --look serie         # una base que ya renderiza
 | `ranking` | lista o serie con contador en pantalla ("Día 22 de 32", "#3") | — | 30–60 s |
 | `balanza` | comparar dos cosas sumando pesos categoría por categoría | — | 35–60 s |
 | `rant` | el narrador se queja con gracia y lo demuestra con un diagrama visto desde arriba | — | 30–60 s |
+| `rondas` | reto que se juega con el video en pausa (encuentra la letra, cuenta las figuras), rondas que suben de dificultad y marcador contra un rival. Ver [retos](/guia/en-accion#retos-de-juego-de-celular) | — | 30–55 s |
+| `tipo` | "¿Qué tipo de gamer eres?": cada tipo con su tarjeta de stats; pide comentar cuál eres | — | 30–50 s |
 
 Pon `formula: 'serie'` en el guion y `npx morfeo revisar` te da consejos propios de esa fórmula (por ejemplo, que
 la serie termine con una decisión A/B o que "construiste" tenga suficientes "pero").

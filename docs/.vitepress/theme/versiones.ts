@@ -10,6 +10,13 @@ export type Version = {
 
 export const VERSIONES: Version[] = [
 	{
+		v: '4.5.0',
+		fecha: '2026-12-08',
+		titulo: 'Retos de juego',
+		resumen: 'Estilo juego, retos para jugar en pausa (encuentra, cuenta, rondas, versus, stats) y modo esquema.',
+		tipo: 'menor',
+	},
+	{
 		v: '4.4.0',
 		fecha: '2026-12-08',
 		titulo: 'Acabado pulido y realista',

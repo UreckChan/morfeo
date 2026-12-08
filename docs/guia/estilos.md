@@ -31,6 +31,7 @@ Se elige por video (`estilo: 'documental'`) o para todo el proyecto en `morfeo.c
 | | **`tech`** | Reseñas de tecnología: vitrina oscura con acento lima, kicker arriba («• ETIQUETA» + título) |
 | | **`leyenda`** | Historias de juegos y deportes: vitrina con acento dorado, letra Bebas Neue |
 | | **`estante`** | Consejos y colecciones: el objeto en un estante de madera con placa y mascota |
+| | **`juego`** | Retos y juegos de celular: rayos de sol que giran, letra gorda con contorno, colores de dulce y todo rebota. Va con las capas de [retos](/guia/en-accion#retos-de-juego-de-celular) |
 
 </div>
 

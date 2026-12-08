@@ -171,6 +171,37 @@ Cada uno trae su sonido de fondo (turbinas, rieles, llantas).
   `cuenta: false` para quitar el 5/7.
 - Para agujas, velocímetros y manómetros ya está la capa [`medidor`](./capas).
 
+## Retos de juego de celular
+
+<figure><img src="/img/estilo-juego.jpg" alt="Reto de encontrar la Q, reto de contar estrellas, modo esquema y tarjeta de stats" loading="lazy"><figcaption>Estilo <code>juego</code>: reto «encuentra», reto «cuenta», modo <code>esquema</code> y tarjeta de stats con marcador</figcaption></figure>
+
+Para videos que el espectador juega con el video en pausa (como los de "solo el 3 % lo encuentra"). Se ven mejor con
+`estilo: 'juego'` y la fórmula `rondas`, pero sirven en cualquier estilo:
+
+```js
+{say: 'Ronda uno. Pausa el video y busca la Q. Tres, dos, uno. Aquí estaba.', capas: [
+	{tipo: 'ronda', numero: 1, texto: 'CALENTANDO', en: 0, dura: 1.2},
+	{tipo: 'reto', modo: 'encuentra', base: 'O', distinto: 'Q', en: 1.2, tiempo: 4, revelar: 'Aquí'},
+]}
+{say: '¿Cuántas estrellas hay? Son once.', capas: [{tipo: 'reto', modo: 'cuenta', figura: 'estrella', total: 11, revelar: 'once'}]}
+{say: 'Vamos tú contra mí.', capas: [{tipo: 'versus', unidad: 'pts', en: 'contra', cambios: [{en: 'mí', rival: 1}]}]}
+{say: 'Este es tu perfil.', capas: [{tipo: 'stats', titulo: 'TU PERFIL', stats: [{nombre: 'Reflejos', valor: 82}, {nombre: 'Vista', valor: 91}]}]}
+```
+
+- `reto`: un tablero con la instrucción ("ENCUENTRA LA Q", "¿CUÁNTOS HAY?"), "PAUSA EL VIDEO" y un reloj que cuenta
+  `tiempo` segundos con un tic en cada uno. En `revelar` (palabra o segundos) marca la respuesta y suena "correcto".
+  - `modo: 'encuentra'`: una cuadrícula de `base` con un `distinto` escondido (`columnas`, `filas`, `lugar`; usa
+    letras o números, como O/Q o 6/9).
+  - `modo: 'cuenta'`: `total` figuras (`figura`: `circulo`, `cuadro`, `triangulo` o `estrella`) que se numeran al
+    revelar.
+  - `pide` cambia la instrucción y `textoRevelar` el letrero de la respuesta.
+- `ronda`: una cortinilla a pantalla completa con rayos de sol, "RONDA" y el número que rebota (`texto`, `dura`,
+  `color`, `color2`).
+- `versus`: el marcador TÚ contra RIVAL. `tu` y `rival` llevan `{nombre, valor, color}`; `cambios` suma puntos en su
+  palabra; `unidad`; `menosGana: true` para tiempos (gana el menor).
+- `stats`: la tarjeta con barras que se llenan (`titulo`, `stats: [{nombre, valor, color}]`, `max`, que vale 100 si
+  no lo pones).
+
 ## Piezas nuevas
 
 - `pila_dinero`: una moneda que se duplica hasta torres de fajos, con billetes cayendo (`ritmo`, `max`).
