@@ -80,12 +80,36 @@ Señalan y explican lo que hay en pantalla. Son capas como cualquier otra (`en`,
 | `cursor` | cursor que va a un punto y hace clic |
 | `terminal` | ventana de terminal que escribe líneas |
 
+### Infografía de documental (4.6)
+
+<figure><img src="/img/infografia-46.jpg" alt="Etiqueta pegada al objeto, trayectoria punteada, cronómetro y GUÁRDALO" loading="lazy" style="width:100%;border-radius:12px"><figcaption>Etiqueta pegada al objeto, trayectoria en arco, cronómetro con decimales y el cierre GUÁRDALO</figcaption></figure>
+
+Etiquetas negras chicas con la cifra exacta, como en los videos de ciencia que se guardan:
+
+```js
+// cota fina punteada; con `curva`, la trayectoria en arco (un salto, un tiro) con un punto que la recorre
+{tipo: 'medida', estilo: 'tecnico', de: [180, 1250], a: [900, 1250], curva: 260, texto: '2,5 m', en: 'avientas'}
+// cronómetro que cuenta con decimales: 0,004 s
+{tipo: 'cronometro', estilo: 'etiqueta', a: 0.004, decimales: 3, x: 540, y: 760, en: 'botón'}
+// dato en etiqueta negra (cuenta si trae `de`)
+{tipo: 'dato', estilo: 'etiqueta', valor: 300, de: 0, unidad: 'ms', color: '#E5484D', x: 540, y: 880}
+// etiqueta pegada al objeto 3D de la escena
+{say: 'Pesa apenas 280 gramos.', objeto: {buscar: 'control', etiqueta: '280 g'}}
+```
+
+- `objeto.etiqueta` acepta texto o `{texto, lado, en}`; en la apariencia realista las `etiquetas` del ambiente
+  también salen negras (`estilo: 'tecnico'`).
+- Ponlas lejos de los subtítulos (arriba de ~y 1000 o debajo de ~1450).
+
 ## Texto en dos niveles
 
 - **Subtítulo** chico arriba (tipo `seleccion` en documental, ilustrado, historia y mesa). `claves: ['palabra']` en la
   escena elige la palabra resaltada.
 - **Rótulo**: 2–4 palabras grandes que resumen el momento: `rotulo: '¿CUÁNTO *SUBIÓ*?'`, `rotuloEn: 'palabra'`.
 - **Serie**: `serie: 'MI SERIE · PARTE 5'` en el video pone una pastilla fija arriba.
+- **Cabecera** (4.6): `cabecera: 'El control *más vendido* de la historia'` en el video deja el título-gancho fijo
+  arriba todo el video, con la palabra entre asteriscos en caja de color (`{texto, color, tam, y}` para ajustarla;
+  `cabecera: false` en una escena la quita ahí; no sale en el cierre).
 
 ### Estilos de rótulo
 
@@ -136,6 +160,7 @@ Para "abrir" algo y mostrar lo de adentro, una escena cambia la imagen con un ba
 {type: 'cta', pide: 'comenta', palabra: 'CAJA', say: 'Escribe CAJA si todavía las guardas.'}
 {type: 'cta', pide: 'comparte', a: 'tu amigo gamer', say: 'Mándaselo a tu amigo gamer.'}
 {type: 'cta', pide: 'sabias', si: 'PINZA', no: 'CABLE', say: '¿Ya lo sabías? Comenta tu palabra.'}   // «¿ya lo sabías?»
+{type: 'cta', pide: 'guarda', say: 'Guárdalo para tu próxima compra.'}   // «GUÁRDALO»: datos útiles (`sub`, `aviso`)
 ```
 
 ## Revisar la estructura

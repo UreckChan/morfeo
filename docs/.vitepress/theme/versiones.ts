@@ -10,6 +10,13 @@ export type Version = {
 
 export const VERSIONES: Version[] = [
 	{
+		v: '4.6.0',
+		fecha: '2026-12-08',
+		titulo: 'Infografía y GUÁRDALO',
+		resumen: 'Cotas con trayectoria, cronómetro con decimales, etiquetas negras pegadas al objeto, cabecera-gancho y cierre GUÁRDALO.',
+		tipo: 'menor',
+	},
+	{
 		v: '4.5.0',
 		fecha: '2026-12-08',
 		titulo: 'Retos de juego',

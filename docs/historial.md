@@ -15,6 +15,17 @@ npm install morfeo@latest
 <Versiones enlaces="misma" />
 </div>
 
+## 4.6.0 {#v4-6-0}
+
+<p class="fecha-version">8 de diciembre de 2026</p>
+
+- **Infografía de documental**: cotas finas con la trayectoria punteada en arco, cronómetro que cuenta con
+  decimales (0,004 s) y datos en etiqueta negra chica (`estilo: 'tecnico'` / `'etiqueta'`)
+  ([anotaciones](/guia/mundo#infografia-de-documental-4-6)).
+- **Etiqueta pegada al objeto 3D**: `objeto: {buscar: 'control', etiqueta: '280 g'}`.
+- **Cabecera**: título-gancho fijo arriba con la palabra clave en caja de color.
+- **Cierre «GUÁRDALO»**: `{type: 'cta', pide: 'guarda'}`, con el marcador que se llena; la IA del guion ya lo puede elegir.
+
 ## 4.5.0 {#v4-5-0}
 
 <p class="fecha-version">8 de diciembre de 2026</p>
