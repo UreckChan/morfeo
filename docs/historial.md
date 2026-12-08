@@ -15,6 +15,18 @@ npm install morfeo@latest
 <Versiones enlaces="misma" />
 </div>
 
+## 4.7.0 {#v4-7-0}
+
+<p class="fecha-version">8 de diciembre de 2026</p>
+
+- **El objeto hace lo que dice la voz**: "lo avientas" lo lanza girando, "se cae" lo deja caer y rebotar, "aprietas"
+  lo aprieta, "vibra" lo hace vibrar… 11 acciones, en su palabra y con sonido
+  ([acciones](/guia/ambientes#lo-que-hace-el-objeto-4-7)).
+- **Escena sin el lugar 3D**: `ambiente: false` en una escena la deja en 2D con su fondo, aunque el video tenga lugar.
+- **`revisar` avisa tomas casi vacías** donde lo importante se ve chico.
+- Arreglo: `romper`, `adentro` y las jugadas buscaban su palabra en todo el video; ahora la buscan en su escena (un
+  "cae" de la escena 4 ya no se dispara con el de la escena 1), y sus segundos cuentan desde su escena.
+
 ## 4.6.0 {#v4-6-0}
 
 <p class="fecha-version">8 de diciembre de 2026</p>

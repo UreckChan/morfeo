@@ -10,6 +10,13 @@ export type Version = {
 
 export const VERSIONES: Version[] = [
 	{
+		v: '4.7.0',
+		fecha: '2026-12-08',
+		titulo: 'Objetos que actúan',
+		resumen: 'El objeto hace lo que dice la voz (lanzar, caer, presionar, vibrar…), escenas 2D sin el lugar 3D y aviso de tomas casi vacías.',
+		tipo: 'menor',
+	},
+	{
 		v: '4.6.0',
 		fecha: '2026-12-08',
 		titulo: 'Infografía y GUÁRDALO',

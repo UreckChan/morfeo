@@ -164,6 +164,34 @@ verlo de cerca (plano `objeto`):
 Con `ambiente: 'auto'`, si una escena nombra un objeto que Morfeo tiene hecho (consola, control, cartucho, matraz…) y
 no trae capas, el objeto aparece solo. `girar: true` lo hace dar vueltas; `girar: false` lo deja quieto.
 
+### Lo que hace el objeto (4.7)
+
+<figure><img src="/img/acciones-objeto.jpg" alt="El control sale volando girando cuando la voz dice avientas" loading="lazy" style="width:100%;border-radius:12px"><figcaption>«Lo avientas al aire»: el control sube girando y cae justo en la palabra</figcaption></figure>
+
+El objeto no solo se mece: hace lo que dice la voz, justo en esa palabra, y suena.
+
+| Dices | Acción | Qué hace |
+|---|---|---|
+| avientas, lanzas, arrojas | `lanzar` | sube girando, cae y rebota |
+| cae, se te cae, sueltas | `caer` | entra cayendo desde arriba y rebota |
+| rebota | `rebotar` | rebotes que se apagan |
+| gira, rota | `girar` | una vuelta completa |
+| voltea | `voltear` | se da la vuelta en el aire |
+| desliza, resbala | `deslizar` | entra deslizándose de lado |
+| empuja | `empujar` | se recorre un poco |
+| aprietas, presionas, pulsas | `presionar` | dos apretones, como un botón |
+| vibra, tiembla, sacude | `vibrar` | vibra un segundo |
+| enciende, prende, ilumina | `encender` | se prende una luz cálida sobre él |
+| salta, brinca | `saltar` | salta con aplastado al caer |
+
+```js
+{say: 'Lo avientas al aire y siempre cae de pie.', objeto: 'control'}               // sale solo: lanzar en «avientas»
+{say: 'Mira esto.', objeto: {buscar: 'control', accion: {tipo: 'vibrar', en: 1.2}}} // a mano
+{say: 'Si lo avientas…', objeto: {buscar: 'control', accion: false}}                 // apagada
+```
+
+Con `etiqueta: '280 g'` el objeto lleva además una etiqueta negra pegada.
+
 **`estudio`**: un set para cuando el objeto es el protagonista. Tiene un pedestal que gira, un fondo curvo y luces de
 exhibición. Sus planos son `frente`, `detalle`, `arriba`, `rodear` y `contra`.
 
@@ -237,6 +265,9 @@ scenes: [
 ```
 
 Lo que diga el `ambiente` del video (persona, post…) vale para todos los lugares; cada escena puede cambiarlo.
+
+Una escena con `ambiente: false` (4.7) sale **sin** el lugar 3D: con el fondo y las capas 2D de su estilo, para una
+cifra o un esquema a media historia. La siguiente vuelve al lugar donde iba.
 
 Todo se mueve aunque la escena no haga nada: la tele parpadea y alumbra la pared, el LED cambia de color, llueve en la
 ventana, flota polvo en la luz.

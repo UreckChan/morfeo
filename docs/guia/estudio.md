@@ -78,7 +78,7 @@ npx morfeo hoja mi-video --zona
   [ambiente](./ambientes).
 - **Cuadros** (cuando ya existe el MP4): cuadros casi negros, tapados (la cámara pegada a una pantalla, una pared o un
   objeto), fondos lisos, tramos de más de 3 s en los que nada se mueve, franjas vacías en los bordes (la imagen no llena
-  el cuadro) y destellos blancos en los cortes entre escenas, con la escena y el segundo exactos.
+  el cuadro), tomas casi vacías donde lo importante se ve chico (4.7) y destellos blancos en los cortes entre escenas, con la escena y el segundo exactos.
 
 Tu proyecto trae `gustos.md`: escribe ahí las reglas de estilo de tu canal ("siempre fondo con ambiente", "sin
 emojis") y la IA las sigue en todos los videos. Cómo darle tu esencia: [Tu esencia: gustos y configuración](./esencia).
