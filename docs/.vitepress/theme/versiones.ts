@@ -10,6 +10,13 @@ export type Version = {
 
 export const VERSIONES: Version[] = [
 	{
+		v: '4.8.0',
+		fecha: '2026-12-08',
+		titulo: 'Clonar un estilo',
+		resumen: 'morfeo clonar mide un video y arma un estilo y un guion con su lugar; el estilo aprende con cada video; luz real de cada hora, actores, nivel rebote (luz que rebota con WebGPU), rancho, estadio por capas y roles de familia.',
+		tipo: 'menor',
+	},
+	{
 		v: '4.7.0',
 		fecha: '2026-12-08',
 		titulo: 'Objetos que actúan',

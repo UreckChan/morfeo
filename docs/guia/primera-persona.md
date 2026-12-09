@@ -44,6 +44,12 @@ export default {
 };
 ```
 
+### Sobre el hombro (4.8)
+
+En lugares sin primera persona (la `cocina-rancho`, por ejemplo), `plano: 'quien'` pone la cámara detrás del hombro de
+quien escucha y encuadra la cara de quien habla. Al cambiar de quien habla, cambia el lado: plano y contraplano, como
+en una plática de película.
+
 ## Reparto: una voz por personaje
 
 `reparto` (en el video o en `morfeo.config.mjs` para toda la serie) le da a cada personaje su voz, su nombre arriba del

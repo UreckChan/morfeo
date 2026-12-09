@@ -250,6 +250,84 @@ ambiente: {nombre: 'calle', hora: 'dia'}                       // la calle a med
 - `hora`: un número de 0 a 24 o `'amanecer'`, `'mañana'`, `'dia'`, `'tarde'`, `'atardecer'`, `'noche'`.
 - Adentro no cae la lluvia ni la nieve, pero los relámpagos de una tormenta alumbran el cuarto.
 
+### La luz de cada hora (4.8)
+
+Con `hora` el sol va en su lugar real y el cielo es el de esa hora: amanecer rosado, mediodía limpio, atardecer
+naranja con sombras largas, noche con luna. Adentro, la luz entra por la ventana con el color de la hora y deja un
+parche de sol en el piso, y la ventana muestra el cielo de afuera.
+
+```js
+ambiente: {nombre: 'parque', hora: 6.6}                         // amanecer
+ambiente: {nombre: 'sala', hora: {de: 17, a: 20.5}}             // atardece mientras hablas
+```
+
+`{de, a}` hace correr la hora en todo el video; `en` y `dur` (segundos) la limitan a un tramo.
+
+### Linde del bosque (4.8)
+
+Un lugar a ras de suelo con pinos, edificios o montes al fondo y el cielo en degradado. Es el que arma
+[`morfeo clonar`](./estilos#clonar-el-estilo-de-un-video) cuando el video medido es un exterior.
+
+```js
+ambiente: {nombre: 'linde', hora: 19.4, persona: {especie: 'oso', expresion: 'furioso'},
+	opciones: {fondo: 'pinos', cielo: ['#4A3C7A', '#E59A86'], suelo: '#5E7A2C', siluetas: '#1E3A2A'}}
+```
+
+- `fondo`: `'pinos'`, `'edificios'`, `'montes'` o `'nada'`.
+- `cielo`: `[arriba, horizonte]`.
+- Tomas: `frente`, `cerca`, `lado`, `general` y `suelo`.
+- Un animal con `expresion: 'furioso'` ruge: enseña los colmillos, pega las orejas y embiste con la cabeza.
+
+### Rancho y su cocina (4.8)
+
+Para historias de pueblo: `rancho` (casa de adobe con la ventana encendida, corral, farol que tiembla, pirul, nopales y
+magueyes) y `cocina-rancho` (mesa de madera con tortillas y frijoles, quinqué, fogón, ventana a la noche). En la
+cocina la gente se sienta en `izq`, `der`, `cabecera`, `otra-cabecera` y `frente`.
+
+```js
+{say: '¿Y esa chiva?', ambiente: {nombre: 'rancho', hora: 'noche', figuras: [{animal: 'cabra', color: '#1E1B1A', ojos: '#FFD23F', ancla: 'corral-frente'}]}, plano: 'corral'}
+{say: 'Esa chiva no tiene sombra.', quien: 'abuela', plano: 'quien', ambiente: {nombre: 'cocina-rancho', hora: 'noche', gente: [
+	{asiento: 'izq', quien: 'abuelo', personaje: 'abuelo'}, {asiento: 'der', quien: 'abuela', personaje: 'abuela'}, {asiento: 'frente', quien: 'tomas', personaje: 'niño'},
+]}}
+```
+
+Tomas del rancho: `general`, `corral`, `casa`, `puerta`, `ventana`, `pirul`, `cielo`. De la cocina: `general`, `mesa`,
+`quinque`, `ventana`, `fogon`, `puerta`. Con `ambiente: 'auto'`, «rancho», «corral», «chiva» o «hacienda» llevan al
+rancho, y «tortillas» o «la cocina de mi abuela» a su cocina.
+
+### Estadio por capas (4.8)
+
+`estadio-capas` es la maqueta de un estadio en corte que se arma mientras explicas: sillas sueltas alrededor de la
+cancha, luego gradas escalonadas (cada fila más alta: la isóptica), el marco de concreto con su varilla en el corte,
+el techo en voladizo, el drenaje bajo el pasto y los vomitorios.
+
+```js
+ambiente: {nombre: 'estadio-capas', opciones: {capas: {gradas: 2, vigas: 5, techo: 6, drenaje: 7, vomitorios: 8}, brincan: [4]}}
+```
+
+- `capas`: en qué escena entra cada capa (crece en un segundo). Sin decir: 2, 3, 4, 5 y 6.
+- `brincan`: escenas en que la afición brinca (el gol). `gente: false` la quita.
+- Tomas: `general`, `corte`, `gradas`, `tribuna`, `techo`, `drenaje`, `vomitorio`, `aereo` y `centro`.
+- Anclas para etiquetas: `isoptica`, `varilla`, `vigas`, `techo`, `drenaje`, `vomitorio`, `gradas`, `sillas`.
+
+Las `etiquetas` de cada escena salen solo en su escena, aunque varias escenas compartan el lugar.
+
+### Actores: lo que se mueve cuando lo dice la voz (4.8)
+
+`actores` en una escena pone carros, personas o animales del lugar que arrancan, frenan o cruzan en su palabra:
+
+```js
+{say: 'Vas manejando y de pronto un niño cruza.', ambiente: 'calles-cenital', actores: [
+	{tipo: 'carro', desde: [0.75, 10], hasta: [0.75, -6], en: 'manejando', frena: 'niño', derrapa: true, camara: 'arriba'},
+	{tipo: 'persona', desde: [-2.4, -3], hasta: [0.2, -3], en: 'cruza', edad: 'nino', accion: 'correr'},
+]}
+```
+
+- Puntos `[x, z]` o el nombre de un ancla del lugar; `ruta` para varios puntos.
+- `en`, `frena` y `llega` son una palabra o segundos de la escena.
+- Carro: `derrapa`, `faros`, `direccional: 'izq' | 'der' | 'ambas'`, `color`.
+- `camara: 'arriba' | 'atras' | 'lado'` pone una toma que lo sigue.
+
 ## Cambiar de lugar dentro de un video
 
 Una escena con su propio `ambiente` cambia de lugar ahí, y las siguientes se quedan en él hasta que otra diga otro.

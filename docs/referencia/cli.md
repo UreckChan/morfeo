@@ -25,6 +25,9 @@ npx morfeo <comando> [opciones]
 | `plantilla editar <nombre>` | Guarda una copia y dice qué archivo cambiar; `plantilla deshacer <nombre>` la regresa |
 | `plantilla variante <base> <nueva>` | Otra versión con nombre propio (de noche, en ruinas…); la original no cambia |
 | `skills` | Instala o actualiza las [guías para tu IA](../guia/skills) en `.claude/skills/` (`--lista` solo las muestra) |
+| `clonar <video.mp4>` | Mide un video que te gusta (cortes, color, texto, voz, lugar, hora y protagonista) y lo vuelve un estilo (`estilos/<nombre>.json`), un guion borrador con su ritmo y su lugar, y un reporte. Solo guarda medidas: nada del video original. `--nombre mi-clon`, `--sin-voz`. Ver [Clonar un estilo](../guia/estilos#clonar-el-estilo-de-un-video) |
+| `ajustar <id>` | Qué tanto se parece el video hecho a su estilo (0–100) y el grado de color que lo acercaría; lo guarda para los siguientes videos de ese estilo. También pasa solo al terminar `render` o `animatica`. Ver [Que el estilo aprenda](../guia/estilos#que-el-estilo-aprenda-con-cada-video) |
+| `aprobar <id>` / `rechazar <id>` | Tu voto: aprobar vuelve ese video referencia de su estilo y fija su grado; rechazar deja de usar lo aprendido de él |
 | `estilo` | Abre la página para crear tu estilo (guarda `estilo.json`). `--desde https://tusitio.com` toma los colores y la letra de tu web |
 | `voces` | Las voces gratis; `--elevenlabs` lista las más usadas de su biblioteca en español con su ID (`--acento mexicano`, `--genero mujer`, `--muestras 5` genera una muestra de cada una; `--tono nervioso`, `--edad joven`, `--uso personajes`, `--buscar "texto"`, `--detalle`) |
 | `previa <id>` | Solo el gancho (~8 s) para aprobarlo, con la voz gratis de borrador. `--hasta 5`, `--voz-final` |

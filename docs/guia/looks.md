@@ -54,7 +54,8 @@ El mismo guion se puede renderizar más rápido o con más detalle:
 | `normal` | Desde 4.4: sombras suaves, desenfoque de fondo, contraste y color de celular, viñeta | 34 s |
 | `detallado` | Sombras de contacto (oclusión ambiental), sombras más definidas, bordes más suaves y desenfoque de fondo más fino | 89 s |
 | `cine` | Lo de detallado + desenfoque de movimiento real (4 pasadas desfasadas un cuarto de cuadro, mezcladas) | 7 min 39 s |
-| `ultra` | Trazado de rayos (como Blender Cycles): luz, sombras suaves, reflejos y rebotes de luz salen de seguir rayos. 32 muestras por cuadro | ~3–11 s por cuadro |
+| `ultra` | Trazado de rayos (como Blender Cycles): luz, sombras suaves, reflejos y rebotes de luz salen de seguir rayos. 16 muestras por cuadro y eliminador de ruido | ~2–6 s por cuadro |
+| `rebote` | Desde 4.8: la luz rebota entre superficies (una pared de color tiñe el piso) y sombra de contacto, calculadas en pantalla con WebGPU. Bordes limpios. Casi tan rápido como `normal` | ~0,1 s por cuadro |
 
 ```bash
 npx morfeo render mi-video --nivel detallado
@@ -84,13 +85,31 @@ Para volver al look de antes, pon `pulido: false` en el video, o `render: {pulid
 sus muestras antes de pasar al video: más muestras, menos grano y más tiempo.
 
 ```bash
-npx morfeo render mi-video --nivel ultra --muestras 8     # para ver cómo queda (~3 s por cuadro en una M4)
-npx morfeo render mi-video --nivel ultra                  # 32 muestras (~11 s por cuadro)
+npx morfeo render mi-video --nivel ultra --muestras 8     # para ver cómo queda (~2 s por cuadro en una M4)
+npx morfeo render mi-video --nivel ultra                  # 16 muestras (~2–6 s por cuadro)
 ```
+
+Desde 4.8 trae **eliminador de ruido**: quita los puntos sueltos muy brillantes y suaviza el grano sin borrar las
+orillas. Con él, 16 muestras se ven como 32 sin él, en la mitad del tiempo. Lo transparente (vidrio, rayos X) es lo
+que más grano conserva: ahí sube las muestras. `limpiar: 5` en el video filtra más fuerte; `limpiar: false` lo apaga.
 
 También `muestras` en el video o `render: {muestras: 64}` en el config. Conviene en videos cortos o en una escena
 (`--escenas 3`): un minuto de video a 30 c/s son 1 800 cuadros. Lo que no entra en el trazado: niebla, partículas y
 líneas sueltas; las etiquetas, textos y capas 2D salen igual que en los otros niveles.
+
+### Rebote: luz que rebota, rápido
+
+`rebote` dibuja el mundo 3D con el renderizador nuevo de three.js (WebGPU) y le suma luz rebotada en pantalla
+(SSGI): las paredes y el piso se tiñen con el color de lo que tienen al lado y los rincones y el contacto con el piso
+se oscurecen. No es tan exacto como `ultra` (solo sabe de lo que se ve en el cuadro), pero tarda una fracción de
+segundo por cuadro, no varios segundos.
+
+```bash
+npx morfeo render mi-video --nivel rebote
+```
+
+Lo que no entra en `rebote`: los looks (`look`), el desenfoque de fondo y el trazado de rayos. El cielo es el mismo
+cielo físico de los otros niveles. Probado en Mac (Metal); en Windows y Linux aún sin probar.
 
 ### Volver a renderizar es casi gratis
 

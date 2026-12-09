@@ -67,7 +67,7 @@ persona: {
 persona: {atuendo: 'doctor', pies: 'tenis', lentes: 'redondos'}
 ```
 
-De fábrica hay 56: policía, enfermera, obrero, escolar, payaso, monja, chef, pijama, abrigo, vestido, militar, traje,
+De fábrica hay 58: ranchero, ranchera (sombrero de palma, rebozo), policía, enfermera, obrero, escolar, payaso, monja, chef, pijama, abrigo, vestido, militar, traje,
 deportivo, vaquero, bombero, doctor, sacerdote, repartidor, charro, futbolista, basquetbolista, beisbolista, tenista,
 voleibolista, árbitro, piloto, astronauta, mecánico, científico, programador, maestro, oficinista, ejecutiva, mesero,
 granjero, surfista, skater, rapero, rockero, gamer, pirata, mago, rey, reina, superhéroe, caballero, hada, ángel,
@@ -82,6 +82,23 @@ atuendos: {
 ```
 
 Y guárdala en tu biblioteca para otros proyectos (`npx morfeo plantillas guardar salvavidas`).
+
+### Roles: el abuelo, la abuela, el niño (4.8)
+
+En historias de familia basta con decir el papel. `personaje: 'abuela'` (o `persona: 'abuela'`) ya sale como una
+señora mayor con chongo; `abuelo` con bigote y entradas, `niño` de niño:
+
+```js
+gente: [
+	{asiento: 'izq', quien: 'abuelo', personaje: 'abuelo', atuendo: 'ranchero'},
+	{asiento: 'der', quien: 'abuela', personaje: 'abuela', atuendo: 'ranchera'},
+	{asiento: 'frente', quien: 'tomas', personaje: 'niño', expresion: 'miedo'},
+]
+```
+
+Roles: abuelo, abuela, viejito, viejita, señor, señora, don, doña, papá, mamá, tío, tía, niño, niña, bebé, joven,
+chavo, chava, hermano, hermana, ranchero y ranchera. Lo que pongas aparte manda sobre el rol, y un personaje propio
+con ese nombre (en `personajes3d`) gana al de fábrica.
 
 ## Piel, cara, barba y bigote
 
@@ -174,11 +191,13 @@ persona: {especie: 'gato', cabeza: 'sombrero', collar: 'dije', espalda: 'capa'}
 
 perro, gato, caballo, unicornio, vaca, cerdo, oveja, conejo, oso, panda, león, tigre, zorro, lobo, elefante, jirafa,
 cebra, ratón, cocodrilo, tortuga, rana, dinosaurio, dragón, mono, pingüino, gallina, pato, águila, loro, pez, tiburón,
-delfín y ballena. Caminan, corren, se sientan y saltan. Los de tierra pueden llevar alas; los peces nadan con sus aletas y las aves ya traen sus alas.
+delfín, ballena y cabra (o `chiva`: cuernos curvos, barbilla y pupila de raya). Caminan, corren, se sientan y saltan. Los de tierra pueden llevar alas; los peces nadan con sus aletas y las aves ya traen sus alas.
 
 Desde 3.3 tienen pelo, escamas o piel con relieve, cuerpo de una pieza (grupa, cintura y pecho), patas con rodilla
 y garras; la ballena es propia (vientre con pliegues, aletas largas, cola que sube y baja y su chorro). Cuando un
 animal es el protagonista, la cámara lo encuadra según su tamaño: un ratón de cerca, una ballena de lejos.
+
+En una figura, `ojos: '#FFD23F'` los hace brillar en la oscuridad (4.8): `{animal: 'cabra', color: '#1E1B1A', ojos: '#FFD23F', ancla: 'corral-frente'}`.
 
 ## Oficios en acción
 

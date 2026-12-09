@@ -15,6 +15,38 @@ npm install morfeo@latest
 <Versiones enlaces="misma" />
 </div>
 
+## 4.8.0 {#v4-8-0}
+
+<p class="fecha-version">8 de diciembre de 2026</p>
+
+- **`morfeo clonar`**: mide un video que te gusta (ritmo, color, subtítulos, voz, lugar, hora y protagonista) y lo
+  vuelve un estilo y un guion borrador con su lugar y sus tomas. Solo guarda medidas
+  ([clonar](/guia/estilos#clonar-el-estilo-de-un-video)).
+- **Luz de cada hora**: sol en su lugar real y cielo de esa hora (amanecer rosado, atardecer naranja, noche con luna).
+  Adentro, la luz entra por la ventana con su color. `hora: {de: 17, a: 20.5}` atardece mientras hablas
+  ([hora](/guia/ambientes#la-luz-de-cada-hora-4-8)).
+- **Actores**: carros que arrancan, frenan y derrapan, niños que cruzan, perros que pasan, en la palabra que dice la voz
+  ([actores](/guia/ambientes#actores-lo-que-se-mueve-cuando-lo-dice-la-voz-4-8)).
+- **El estilo aprende con cada video**: al terminar dice qué tanto se parece a su estilo y guarda el grado de color
+  que lo acerca para el siguiente; `aprobar` y `rechazar` lo deciden tú
+  ([aprender](/guia/estilos#que-el-estilo-aprenda-con-cada-video)).
+- **`ultra` con eliminador de ruido**: 16 muestras se ven como 32, en la mitad del tiempo ([ultra](/guia/looks#ultra-trazado-de-rayos)).
+- **Nivel `rebote`**: luz que rebota entre superficies y sombra de contacto con WebGPU, casi tan rápido como `normal` ([rebote](/guia/looks#rebote-luz-que-rebota-rapido)).
+- `--escenas` ya no empieza con un cuadro de la escena anterior.
+- Lugar nuevo **`linde`** (orilla del bosque con pinos, edificios o montes) y animales **furiosos** que rugen.
+- Lugares **`rancho`** y **`cocina-rancho`** para historias de pueblo, y **`estadio-capas`**: un estadio en corte que se
+  arma por capas mientras explicas ([rancho y estadio](/guia/ambientes#rancho-y-su-cocina-4-8)).
+- **Roles**: `personaje: 'abuela'`, `'abuelo'`, `'niño'`… ya salen con su edad y su pelo; atuendos `ranchero` y
+  `ranchera` (sombrero de palma, rebozo) ([roles](/guia/personajes#roles-el-abuelo-la-abuela-el-nino-4-8)).
+- **Cabra** (`chiva`) con cuernos curvos y ojos que brillan en la oscuridad (`ojos` en la figura).
+- **`plano: 'quien'` sobre el hombro** en lugares sin primera persona: plano y contraplano en las pláticas
+  ([sobre el hombro](/guia/primera-persona#sobre-el-hombro-4-8)).
+- Arreglo: las `etiquetas` de varias escenas en el mismo lugar ya no se pierden (solo quedaban las de la primera).
+- `grado` con números y `cadaCorte` (segundos entre cortes) en el video.
+- Por dentro, la carpeta del motor se llama `animacion/` (ya no queda el nombre de Remotion). Los componentes viejos
+  que importan de `'remotion'` siguen funcionando.
+- Arreglo: un animal ya no sale con la corbata o la bufanda del look al azar de las personas.
+
 ## 4.7.0 {#v4-7-0}
 
 <p class="fecha-version">8 de diciembre de 2026</p>

@@ -84,6 +84,48 @@ estilos: {
 estilo: 'mi-marca',
 ```
 
+## Clonar el estilo de un video
+
+¿Viste un video y quieres ese look? Morfeo lo mide y arma un estilo parecido:
+
+```bash
+npx morfeo clonar ~/Descargas/el-video.mp4 --nombre osos
+```
+
+- **Qué mide:** cada cuánto corta, luz, contraste y colores, dónde van los subtítulos, qué tan rápido habla, qué lugar
+  es (exterior, interior, bajo el agua o 2D plano), la hora que pinta el cielo y de qué animal habla.
+- **Qué escribe:**
+  - `estilos/osos.json`: el estilo. Úsalo con `estilo: 'osos'` en cualquier video. Trae el grado de color, cada
+    cuánto corta (`cadaCorte`), dónde van los subtítulos y la velocidad de la voz; cada video puede cambiarlos.
+  - `guiones/osos-borrador.mjs`: un guion con el mismo ritmo, el lugar medido (por ejemplo una linde de pinos al
+    anochecer con sus colores) y las tomas que se parecen. Cambia cada `say` por tu texto.
+  - `salida/estilo-osos.md`: lo que midió y lo que no se puede copiar.
+- **Qué no copia:** nada del video original (ni cuadros, ni voz, ni texto). Solo se guardan números.
+
+```js
+// lo que sale en el borrador de un video de osos al anochecer
+ambiente: {nombre: 'linde', hora: 19.4, persona: {especie: 'oso', expresion: 'furioso'},
+	opciones: {fondo: 'pinos', cielo: ['#3A1E30', '#8F4F54'], suelo: '#859C50', siluetas: '#28423D'}},
+```
+
+## Que el estilo aprenda con cada video
+
+Cada vez que haces un video (render o animática) con un estilo clonado, Morfeo lo compara con el video original y dice
+qué tanto se parece:
+
+```text
+[1/1] osos-01: listo en 30 s
+    parecido a su estilo: 60/100 · el siguiente video arranca con el grado aprendido (color 87 → 98)
+```
+
+- **Aprende solo:** busca el grado de color que más lo habría acercado y lo usa en el siguiente video con ese estilo.
+  No rehace el que ya está hecho.
+- **Tu voto manda:** `npx morfeo aprobar osos-01` vuelve ese video referencia del estilo y fija su grado (ya no cambia
+  solo). `npx morfeo rechazar osos-01` deja de usar lo aprendido de él.
+- **Sirve con cualquier estilo:** si apruebas videos de un estilo que no clonaste, esos videos se vuelven su referencia.
+- `npx morfeo ajustar osos-01` da el puntaje cuando quieras. Lo aprendido vive en `~/.morfeo/aprendido/`.
+- Si un video dice su propio `grado`, ese manda.
+
 ## Qué se puede ajustar
 
 | Clave | Valores |
