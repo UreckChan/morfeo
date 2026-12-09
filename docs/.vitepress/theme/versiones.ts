@@ -10,6 +10,13 @@ export type Version = {
 
 export const VERSIONES: Version[] = [
 	{
+		v: '5.0.0',
+		fecha: '2026-12-09',
+		titulo: 'El mundo de cada consola',
+		resumen: '29 consolas con su forma, su control y su cartucho o disco con la portada del juego; teles, monitores y muebles de la época de la consola, y la portada del juego en las pantallas.',
+		tipo: 'mayor',
+	},
+	{
 		v: '4.9.4',
 		fecha: '2026-12-09',
 		titulo: 'Portadas que llaman la atención',

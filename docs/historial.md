@@ -15,6 +15,32 @@ npm install morfeo@latest
 <Versiones enlaces="misma" />
 </div>
 
+## 5.0.0 {#v5-0-0}
+
+<p class="fecha-version">9 de diciembre de 2026</p>
+
+Cuando el guion habla de una consola, todo lo que la rodea es de esa consola y de su época.
+
+- **Cada consola con su forma**: 20 de sobremesa (PS1, PS2, PS3, PS4, PS5, Xbox, Xbox 360, Xbox One, Xbox Series,
+  NES, Super Nintendo, Nintendo 64, GameCube, Wii, Wii U, Switch, Switch 2, Mega Drive, Atari y Dreamcast) y 9
+  portátiles (Game Boy, Game Boy Advance, DS, 3DS, PSP, Vita, Switch Lite, Steam Deck y la Switch en mano). Antes
+  todas salían como la misma caja blanca.
+- **Su control**: el control cuadrado del NES, el de tres brazos del N64, el morado del GameCube, el Wiimote, los
+  Joy-Con, los DualShock, el DualSense blanco, los de Xbox con las palancas cruzadas… Sale junto a la consola y con
+  `objeto: 'control'` (o `objeto: 'control de N64'`).
+- **Cartuchos y discos con la portada**: con `juego: 'Ocarina of Time'` en la escena, `objeto: 'cartucho'` es el
+  cartucho de esa consola con la portada en la etiqueta, y `objeto: 'disco'` la caja (azul de PS4, verde de Xbox,
+  roja de Switch…) con la portada y el disco impreso enfrente.
+- **La portada en las pantallas**: la tele, el monitor y la laptop muestran la portada del juego de la escena.
+- **La tele de su época**: con una consola retro sale una tele de bulbo (de madera o gris); con PS2, GameCube o Xbox,
+  una de bulbo plateada o una plana gruesa; con las modernas, una delgada. Los monitores también (de bulbo beige en lo
+  retro).
+- **Muebles que cambian**: la silla (de madera en lo retro, de oficina o gamer de colores), el escritorio, el sillón,
+  la mesa de centro (de madera o de vidrio) y los audífonos (de espuma, gamer con micrófono, blancos o de estudio)
+  cambian de un video a otro y con la época. En un cuarto retro no hay tiras LED.
+- **Se ve la que nombra la voz**: si el guion dice "la PS2", esa consola y su mundo siguen en las escenas siguientes
+  hasta que se nombre otra. `consola: 'n64'` en la escena la fija a mano; `consola: false` vuelve a lo genérico.
+
 ## 4.9.4 {#v4-9-4}
 
 <p class="fecha-version">9 de diciembre de 2026</p>
