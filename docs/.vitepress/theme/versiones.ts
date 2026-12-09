@@ -10,6 +10,13 @@ export type Version = {
 
 export const VERSIONES: Version[] = [
 	{
+		v: '4.9.0',
+		fecha: '2026-12-09',
+		titulo: 'Criaturas, colisiones y luces',
+		resumen: 'Hombre lobo, chupacabras y nahual de pie con su propia complexión (y cualquier especie erguida); nada se atraviesa y lo que dice la voz pasa (mesa que vuela, pared rota); luces 3D de verdad por escena e iluminación de cine (terror, contraluz, noir…).',
+		tipo: 'menor',
+	},
+	{
 		v: '4.8.0',
 		fecha: '2026-12-08',
 		titulo: 'Clonar un estilo',

@@ -125,10 +125,29 @@ asiento de atrás; `manos: false`), `puerta` (quién está afuera), `volante` y 
 ambiente: {nombre: 'campamento', figuras: [{monstruo: 'flaco', ancla: 'bosque'}, {animal: 'cuervo', ancla: 'tienda'}]}
 ```
 
-- Monstruos: `flaco`, `sinCara`, `sombra`, `cabezaAnimal`, `chupacabras`, `gateando`.
+- Monstruos: `flaco`, `sinCara`, `sombra`, `cabezaAnimal`, `chupacabras`, `hombreLobo`, `nahual`, `gateando`
+  (`chupacabrasCuatro` es el de cuatro patas de antes).
+- Criaturas de pie (4.9): `{erguido: 'cabra'}` pone la cabeza y el pelaje de cualquier especie en un cuerpo de dos
+  patas, jorobado, con músculo, garras y patas de animal (no es el animal teñido). `color` y `ojos` lo cambian.
 - Animales: `perro`, `cuervo`, `venado`, `rata`, `buho`, `cabra`.
 - Personas: `{persona: {personaje: 'mateo', atuendo: 'policia'}, ancla: 'coche'}`.
 - Dónde: `ancla` del set (más `desplazar`) o `pos`. `mira: 'tu'` te ve.
+- **Nada se atraviesa** (4.9): si una figura cae dentro de una mesa, de la persona o de quien está sentado, se aparta
+  en el piso lo justo. Lo que pones encima de algo (una chiva en la ventana) no choca con eso. `choca: false` la deja
+  donde la pusiste.
+- **Lo que dice la voz, pasa** (4.9): si la narración dice que la criatura movió, aventó o rompió algo, se ve en esa
+  palabra, con su golpe y lo que cae:
+
+  | La voz dice | Qué se ve |
+  |---|---|
+  | "movió / empujó / arrastró la mesa" | el mueble se desliza lejos de ella sin meterse en nadie |
+  | "aventó / tiró / rompió la mesa" | la mesa sale volando, se parte en tablas y cae con lo de encima |
+  | "atravesó / rompió la pared" | la criatura va a la pared y deja un hoyo de su tamaño con grietas y pedazos |
+
+  La escena toma un plano abierto sobre la criatura (si no pides otro). `golpe: false` en la escena lo apaga;
+  `golpe: {tipo: 'avienta', en: 'manotazo'}` lo pide sin que la voz lo diga.
+
+<figure><img src="/img/criaturas-luces.jpg" alt="Hombre lobo a contraluz, en la cocina con luz de terror, chupacabras y nahual con relámpago, cabra de pie con linterna" loading="lazy"><figcaption>4.9: criaturas de pie y luces de verdad por escena</figcaption></figure>
 
 ## Tu teléfono
 
@@ -158,7 +177,11 @@ muestra:
 ## Suspenso
 
 - **Luz** por escena: `luz: 'apagon'`, `'parpadeo'`, `'emergencia'` (roja que late), `'linterna'` (solo un círculo de
-  luz) o `'relampago'`. Cada una suena.
+  luz) o `'relampago'`. Cada una suena. En un lugar 3D (4.9) son luces de verdad: bajan o hacen fallar las del set, la
+  linterna sale de tu mano y proyecta sombras, el relámpago ilumina de lado cada pocos segundos y la emergencia gira roja.
+- **Iluminación** (4.9), en el ambiente o por escena: `iluminacion: 'terror'` (luz de abajo y borde frío de luna),
+  `'dramatica'` (luz dura de un lado), `'contraluz'` (silueta con borde), `'noir'` (un solo foco duro), `'calida'` o
+  `'suave'`. Se arma respecto a lo que mira la cámara, así que cada toma queda bien iluminada.
 - **Música:** `music: 'suspenso'` o `'terror'` (zumbido grave, latido que acelera, cuerdas al final).
 - **Sonidos sin capa:** `sonidos: [{efecto: 'toc', en: 'puerta', veces: 3, cada: 0.35}]` (toques, latidos,
   notificaciones, alarma…).

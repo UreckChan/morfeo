@@ -15,6 +15,20 @@ npm install morfeo@latest
 <Versiones enlaces="misma" />
 </div>
 
+## 4.9.0 {#v4-9-0}
+
+<p class="fecha-version">9 de diciembre de 2026</p>
+
+- **Criaturas de pie**: `hombreLobo`, `chupacabras` (ahora de pie) y `nahual` con su propia complexión: cabeza de animal,
+  cuerpo jorobado con músculo, garras y patas de animal. `{erguido: 'cabra'}` hace lo mismo con cualquier especie
+  ([figuras](/guia/primera-persona#figuras-en-el-set)).
+- **Nada se atraviesa**: figuras y actores se apartan de muebles, de la persona y de quien está sentado.
+- **Coherencia con la voz**: "movió la mesa" la desliza, "aventó la mesa" la parte y la avienta, "atravesó la pared"
+  deja un hoyo del tamaño de la criatura ([figuras](/guia/primera-persona#figuras-en-el-set)).
+- **Luces de verdad por escena**: `luz` (apagón, parpadeo, linterna, relámpago, emergencia) ya mueve las luces 3D en vez
+  de oscurecer el cuadro, e `iluminacion` (terror, dramática, contraluz, noir, cálida, suave) arma luz principal,
+  relleno y borde según la toma ([suspenso](/guia/primera-persona#suspenso)).
+
 ## 4.8.0 {#v4-8-0}
 
 <p class="fecha-version">8 de diciembre de 2026</p>
