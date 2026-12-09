@@ -10,6 +10,13 @@ export type Version = {
 
 export const VERSIONES: Version[] = [
 	{
+		v: '4.9.3',
+		fecha: '2026-12-09',
+		titulo: 'Sentados sin atravesar',
+		resumen: 'Quien está sentado se apoya en su asiento (niños incluidos), el apagón ya no tapa la tele y la tele no cambia de juego por una frase suelta.',
+		tipo: 'arreglo',
+	},
+	{
 		v: '4.9.2',
 		fecha: '2026-12-09',
 		titulo: 'Ventanas y pantallas vivas',

@@ -15,6 +15,17 @@ npm install morfeo@latest
 <Versiones enlaces="misma" />
 </div>
 
+## 4.9.3 {#v4-9-3}
+
+<p class="fecha-version">9 de diciembre de 2026</p>
+
+- **Nadie atraviesa su asiento**: quien está sentado se apoya en la silla, el sillón o la banca que tiene abajo, sea
+  niño o adulto (antes el asiento le cruzaba el cuerpo, sobre todo a los niños).
+- **Apagón que se ve**: con el lugar puesto por escena, `luz: 'apagon'` ya no deja todo en negro; la tele sigue
+  prendida y alumbrando, y por la ventana se ve la ciudad apagada.
+- **El juego correcto en la tele**: frases como "el nivel 157" o "transmitía en vivo" ya no cambian el juego que se
+  estaba mostrando.
+
 ## 4.9.2 {#v4-9-2}
 
 <p class="fecha-version">9 de diciembre de 2026</p>
