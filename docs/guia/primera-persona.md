@@ -142,7 +142,8 @@ ambiente: {nombre: 'campamento', figuras: [{monstruo: 'flaco', ancla: 'bosque'},
   |---|---|
   | "movió / empujó / arrastró la mesa" | el mueble se desliza lejos de ella sin meterse en nadie |
   | "aventó / tiró / rompió la mesa" | la mesa sale volando, se parte en tablas y cae con lo de encima |
-  | "atravesó / rompió la pared" | la criatura va a la pared y deja un hoyo de su tamaño con grietas y pedazos |
+  | "atravesó / rompió la pared" | la criatura va a la pared, mete la mano y deja un hoyo de su tamaño |
+  | "una mano atravesó la pared", "desde afuera" | la criatura está del otro lado: solo entran su brazo y los pedazos |
 
   La escena toma un plano abierto sobre la criatura (si no pides otro). `golpe: false` en la escena lo apaga;
   `golpe: {tipo: 'avienta', en: 'manotazo'}` lo pide sin que la voz lo diga.

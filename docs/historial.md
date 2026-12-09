@@ -15,6 +15,15 @@ npm install morfeo@latest
 <Versiones enlaces="misma" />
 </div>
 
+## 4.9.1 {#v4-9-1}
+
+<p class="fecha-version">9 de diciembre de 2026</p>
+
+- **La mano entra en el hoyo**: al atravesar la pared, la criatura estira el brazo y sus garras pasan por el hoyo.
+- **Del lado correcto**: "una mano atravesó la pared" o "desde afuera" = la criatura está afuera y solo entra su brazo;
+  si ya estaba adentro, rompe la pared para salir y los pedazos caen hacia afuera.
+- El hoyo ya no cae detrás de una ventana o un cuadro.
+
 ## 4.9.0 {#v4-9-0}
 
 <p class="fecha-version">9 de diciembre de 2026</p>

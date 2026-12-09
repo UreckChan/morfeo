@@ -10,6 +10,13 @@ export type Version = {
 
 export const VERSIONES: Version[] = [
 	{
+		v: '4.9.1',
+		fecha: '2026-12-09',
+		titulo: 'La mano entra al hoyo',
+		resumen: 'Al atravesar la pared la criatura mete el brazo por el hoyo, del lado que dice la voz (desde afuera o para salir), y el hoyo ya no queda detrás de una ventana.',
+		tipo: 'arreglo',
+	},
+	{
 		v: '4.9.0',
 		fecha: '2026-12-09',
 		titulo: 'Criaturas, colisiones y luces',
