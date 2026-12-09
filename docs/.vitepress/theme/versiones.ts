@@ -10,6 +10,13 @@ export type Version = {
 
 export const VERSIONES: Version[] = [
 	{
+		v: '4.9.2',
+		fecha: '2026-12-09',
+		titulo: 'Ventanas y pantallas vivas',
+		resumen: 'La ciudad de cada ventana y el programa de cada pantalla cambian por video, y muestran lo que dice la voz: el juego del que hablas, el incendio o el apagón en la ciudad.',
+		tipo: 'arreglo',
+	},
+	{
 		v: '4.9.1',
 		fecha: '2026-12-09',
 		titulo: 'La mano entra al hoyo',

@@ -183,6 +183,14 @@ muestra:
 - **Iluminación** (4.9), en el ambiente o por escena: `iluminacion: 'terror'` (luz de abajo y borde frío de luna),
   `'dramatica'` (luz dura de un lado), `'contraluz'` (silueta con borde), `'noir'` (un solo foco duro), `'calida'` o
   `'suave'`. Se arma respecto a lo que mira la cámara, así que cada toma queda bien iluminada.
+- **Por la ventana** (4.9.2): la ciudad que se ve es distinta en cada video (rascacielos, centro, barrio, puerto o
+  montes, con ventanas que se prenden, nubes y aviones) y muestra lo que dice la voz desde la palabra que lo nombra:
+  "un incendio", "se fue la luz", "fuegos artificiales", "tormenta", "nieve", "un ovni", "una explosión",
+  "helicóptero", "inundación", "un monstruo gigante". Sigue en las escenas siguientes hasta que pase otra cosa.
+  Fíjalo con `ventana: 'apagon'` (o `false`).
+- **En las pantallas** (4.9.2): teles, monitores, laptops y maquinitas muestran cada una su programa (juegos, partido,
+  noticias, código, hoja de cálculo, videollamada…). Si la voz habla de un juego ("jugaba Tetris", "el partido",
+  "Call of Duty", "Mario Kart"), se ve ese tipo de juego. Fíjalo con `programa: 'futbol'` (o `false`).
 - **Música:** `music: 'suspenso'` o `'terror'` (zumbido grave, latido que acelera, cuerdas al final).
 - **Sonidos sin capa:** `sonidos: [{efecto: 'toc', en: 'puerta', veces: 3, cada: 0.35}]` (toques, latidos,
   notificaciones, alarma…).

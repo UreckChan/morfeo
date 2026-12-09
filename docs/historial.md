@@ -15,6 +15,15 @@ npm install morfeo@latest
 <Versiones enlaces="misma" />
 </div>
 
+## 4.9.2 {#v4-9-2}
+
+<p class="fecha-version">9 de diciembre de 2026</p>
+
+- **Ventanas distintas**: la ciudad que se ve por la ventana cambia en cada video y en cada ventana, con luces que se
+  prenden, nubes y aviones; y muestra lo que cuenta la voz (incendio, apagón, fuegos artificiales, tormenta…).
+- **Pantallas con su programa**: teles, monitores, laptops y maquinitas ya no muestran todas lo mismo; si la voz habla
+  de un juego, se ve ese juego.
+
 ## 4.9.1 {#v4-9-1}
 
 <p class="fecha-version">9 de diciembre de 2026</p>
