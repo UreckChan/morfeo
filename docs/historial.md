@@ -15,6 +15,19 @@ npm install morfeo@latest
 <Versiones enlaces="misma" />
 </div>
 
+## 4.9.4 {#v4-9-4}
+
+<p class="fecha-version">9 de diciembre de 2026</p>
+
+- **Portadas que llaman la atención**: `<título> (portada).jpg` ahora pone pocas palabras enormes al centro, con
+  contorno grueso, y la palabra clave en una etiqueta de tu color. El fondo sale con zoom (el personaje se ve más
+  grande) y con más color y contraste. El texto queda dentro del recorte de la cuadrícula de TikTok.
+- **El fondo tiene que ver con el título**: la portada ya no sale siempre de la primera escena; toma la que muestra lo
+  que dice el texto (el juego, la cifra, el objeto). Puedes fijarla con `portadaEscena: 3` o, si ninguna sirve, crear
+  una escena solo para la portada con `portadaFondo: {ambiente: 'arcade', juego: 'Tetris'}` (no sale en el video).
+- Escribe un texto corto para la portada en el guion: `portada: 'GTA 6 vs un juego de *1998*'`. Sin él, se usa el
+  título.
+
 ## 4.9.3 {#v4-9-3}
 
 <p class="fecha-version">9 de diciembre de 2026</p>

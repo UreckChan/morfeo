@@ -10,6 +10,13 @@ export type Version = {
 
 export const VERSIONES: Version[] = [
 	{
+		v: '4.9.4',
+		fecha: '2026-12-09',
+		titulo: 'Portadas que llaman la atención',
+		resumen: 'La portada pone pocas palabras enormes, la palabra clave en una etiqueta de color, y un fondo que sí tiene que ver con el título (o una escena hecha solo para ella).',
+		tipo: 'arreglo',
+	},
+	{
 		v: '4.9.3',
 		fecha: '2026-12-09',
 		titulo: 'Sentados sin atravesar',
