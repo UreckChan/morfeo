@@ -15,6 +15,14 @@ npm install morfeo@latest
 <Versiones enlaces="misma" />
 </div>
 
+## 5.1.1 {#v5-1-1}
+
+<p class="fecha-version">10 de diciembre de 2026</p>
+
+- En los nueve interiores de la 5.1 (oficinas, laboratorios, centro de datos y estudios) el plano de la persona
+  quedaba a menos de dos metros y la cara llenaba el cuadro. Ahora la cámara se aleja y se ve de medio cuerpo.
+- Las sillas de los cubículos y del laboratorio de electrónica daban la espalda a la cámara; ahora miran hacia ella.
+
 ## 5.1.0 {#v5-1-0}
 
 <p class="fecha-version">10 de diciembre de 2026</p>

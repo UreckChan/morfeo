@@ -10,6 +10,13 @@ export type Version = {
 
 export const VERSIONES: Version[] = [
 	{
+		v: '5.1.1',
+		fecha: '2026-12-10',
+		titulo: 'Personas a buena distancia',
+		resumen: 'En los interiores nuevos el plano de la persona ya no queda pegado a la cara, y las sillas de los cubículos y del laboratorio de electrónica miran a la cámara.',
+		tipo: 'arreglo',
+	},
+	{
 		v: '5.1.0',
 		fecha: '2026-12-10',
 		titulo: 'Escenas distintas',
