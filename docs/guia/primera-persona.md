@@ -186,8 +186,10 @@ muestra:
 - **Por la ventana** (4.9.2): la ciudad que se ve es distinta en cada video (rascacielos, centro, barrio, puerto o
   montes, con ventanas que se prenden, nubes y aviones) y muestra lo que dice la voz desde la palabra que lo nombra:
   "un incendio", "se fue la luz", "fuegos artificiales", "tormenta", "nieve", "un ovni", "una explosión",
-  "helicóptero", "inundación", "un monstruo gigante". Sigue en las escenas siguientes hasta que pase otra cosa.
-  Fíjalo con `ventana: 'apagon'` (o `false`).
+  "helicóptero", "inundación", "un monstruo gigante". Los desastres (incendio, explosión, helicóptero, inundación)
+  solo salen si la frase dice dónde pasan ("un incendio **en el edificio**", "una explosión **en la ciudad**"): "el
+  juego explotó en ventas" no prende nada (5.1). Lo que trae la voz dura esa escena y vuelve a la calma en la
+  siguiente, salvo que también lo nombre. Fíjalo para varias escenas con `ventana: 'apagon'` (o `false`).
 - **En las pantallas** (4.9.2): teles, monitores, laptops y maquinitas muestran cada una su programa (juegos, partido,
   noticias, código, hoja de cálculo, videollamada…). Si la voz habla de un juego ("jugaba Tetris", "el partido",
   "Call of Duty", "Mario Kart"), se ve ese tipo de juego. Fíjalo con `programa: 'futbol'` (o `false`).

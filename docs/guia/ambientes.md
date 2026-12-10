@@ -62,6 +62,26 @@ sirve para explicar tráfico, formaciones, recorridos o cómo está acomodado al
 | `parque` | Pasto, camino, árboles, fuente con agua, banca, faroles, columpio, pájaros y nubes | `general`, `persona`, `fuente`, `camino`, `banca`, `arboles`, `columpio`, `cielo` |
 | `barrio` | Calle de día con casas de colores, tiendita con toldo, coches estacionados, uno que pasa, árboles y nubes | `general`, `persona`, `tiendita`, `casas`, `coche`, `calle`, `cielo` |
 
+**Más interiores (5.1)**, para que un video no repita siempre la misma oficina:
+
+| Ambiente | Qué trae | Planos |
+|---|---|---|
+| `oficina-ejecutiva` | Despacho de madera: escritorio grande con lámpara, librero, ventanal, sillón de piel, diplomas y tapete | `general`, `persona`, `escritorio`, `librero`, `ventana`, `sillon`, `diplomas` |
+| `oficina-startup` | Muro de ladrillo con letrero de neón, pizarrón con notas, mesa larga con laptops, puffs, plantas colgantes y ventanal | `general`, `persona`, `mesa`, `neon`, `pizarron`, `ventanal`, `puffs` |
+| `oficina-cubiculos` | Seis cubículos con mamparas, monitores con su programa, reloj, póster de metas, impresora y garrafón | `general`, `persona`, `cubiculo`, `pasillo`, `reloj`, `garrafon`, `impresora` |
+| `laboratorio-quimica` | Isla con matraces de colores, gradilla, mechero encendido, campana de extracción, frascos y tabla periódica | `general`, `persona`, `matraces`, `campana`, `estantes`, `tabla`, `mechero` |
+| `laboratorio-electronica` | Banco con osciloscopio, fuente, placa con chips, cautín, cajoneras, brazo robot y una impresora 3D trabajando | `general`, `persona`, `banco`, `osciloscopio`, `robot`, `cajones`, `impresora` |
+| `centro-datos` | Pasillo entre racks con luces que parpadean, charolas de cables y un tablero de monitoreo | `general`, `persona`, `rack`, `leds`, `tablero`, `cables`, `esquina` |
+| `estudio-grabacion` | Consola de mezcla con niveles que se mueven, cabina con micrófono y foco de "al aire", bocinas, teclado y guitarra | `general`, `persona`, `consola`, `faders`, `cabina`, `teclado`, `guitarra` |
+| `estudio-podcast` | Mesa con dos micrófonos de brazo, paneles hexagonales, aro de neón, cámara en tripié y aro de luz | `general`, `persona`, `microfono`, `mesa`, `neon`, `tripie`, `repisa` |
+| `estudio-tv` | Set de noticias: muro de video, escritorio con franja de color, cámaras de estudio con su foco rojo y parrilla de luces | `general`, `persona`, `pantalla`, `escritorio`, `camaras`, `lateral`, `luces` |
+
+**Lugares con varias versiones**: `oficina` y `laboratorio` son familias. Cada lugar distinto del video toma otra
+versión (la oficina de siempre, la ejecutiva, la startup o la de cubículos; el laboratorio general, el de química o el
+de electrónica), y cada video empieza por una distinta. Si el guion ya pidió una por nombre, las escenas que solo dicen
+`oficina` toman otra. `{nombre: 'oficina', variar: false}` deja la de siempre. Con `ambiente: 'auto'`, "podcast",
+"estudio de grabación", "noticiero" y "servidores" llevan a su estudio o al centro de datos.
+
 **Paisajes generados** (el terreno sale de una función, con agua que ondea, vegetación y cámara de dron que se mueve):
 
 | Ambiente | Qué trae |
@@ -331,7 +351,8 @@ Las `etiquetas` de cada escena salen solo en su escena, aunque varias escenas co
 ## Cambiar de lugar dentro de un video
 
 Una escena con su propio `ambiente` cambia de lugar ahí, y las siguientes se quedan en él hasta que otra diga otro.
-Al llegar a un lugar nuevo la escena abre con el plano `general`, para que se vea dónde estamos:
+La primera vez que se llega a un lugar la escena abre con el plano `general`, para que se vea dónde estamos; al
+regresar, ya no:
 
 ```js
 ambiente: {nombre: 'laboratorio', persona: true},
@@ -352,8 +373,11 @@ ventana, flota polvo en la luz.
 
 ## Cámara
 
-- **Un ángulo por escena**: sin `plano`, cada escena toma el siguiente de la lista sin repetir el anterior. Entre
-  escenas la cámara corta en seco (sin viajar a través de los muebles).
+- **Ninguna toma repetida** (5.1): sin `plano`, cada escena toma un ángulo que ese lugar no ha usado en todo el
+  video (aunque vuelvas a él varias escenas después, con otra hora o sin la persona). Si se acaban los planos del
+  lugar, sale uno nuevo derivado (más cerca, más alto o más bajo, de lado, con otro lente). Los cortes dentro de una
+  escena también van a ángulos que no se han visto. Entre escenas la cámara corta en seco (sin viajar a través de los
+  muebles). `npx morfeo revisar` avisa si escribiste el mismo `plano` del mismo lugar en dos escenas.
 - **Escenas con capas al centro** (contador, checklist, tarjeta…) usan planos abiertos, sin una cara que tape la capa.
 - **Cortes en la palabra clave**: si una escena dura más de 3,5 s, la cámara corta en seco a otro ángulo del mismo set
   en la primera de sus `claves` (en las de más de 7 s sin claves, a la mitad). `cortes: [2.1]` los fija y

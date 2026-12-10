@@ -15,6 +15,24 @@ npm install morfeo@latest
 <Versiones enlaces="misma" />
 </div>
 
+## 5.1.0 {#v5-1-0}
+
+<p class="fecha-version">10 de diciembre de 2026</p>
+
+Todas las escenas de un video se ven distintas.
+
+- **Ninguna toma repetida**: cada escena toma un ángulo que su lugar no ha usado en el video, y los cortes dentro
+  de la escena también. Antes cada escena que cambiaba de lugar volvía al plano general y sin cortes. Si se acaban los
+  planos, sale un ángulo nuevo derivado de uno existente. [Cámara](/guia/ambientes#camara)
+- **Nueve interiores nuevos**: oficina ejecutiva, startup y de cubículos; laboratorio de química y de electrónica;
+  centro de datos; estudio de grabación, de podcast y set de noticias. Cada uno con 7 ángulos.
+  [Ambientes](/guia/ambientes)
+- **Oficinas y laboratorios que cambian**: `oficina` y `laboratorio` toman una versión distinta en cada lugar del
+  video y en cada video.
+- **Ventanas tranquilas**: un incendio o una explosión por la ventana solo sale si la frase dice dónde pasa ("el juego
+  explotó en ventas" ya no prende nada) y vuelve a la calma en la escena siguiente.
+- **`revisar` avisa tomas repetidas**: el mismo `plano` del mismo lugar en dos escenas.
+
 ## 5.0.0 {#v5-0-0}
 
 <p class="fecha-version">9 de diciembre de 2026</p>

@@ -10,6 +10,13 @@ export type Version = {
 
 export const VERSIONES: Version[] = [
 	{
+		v: '5.1.0',
+		fecha: '2026-12-10',
+		titulo: 'Escenas distintas',
+		resumen: 'Ninguna toma se repite en un video; nueve interiores nuevos (oficinas, laboratorios, centro de datos y estudios) y ventanas que solo muestran caos si la voz lo cuenta.',
+		tipo: 'menor',
+	},
+	{
 		v: '5.0.0',
 		fecha: '2026-12-09',
 		titulo: 'El mundo de cada consola',
