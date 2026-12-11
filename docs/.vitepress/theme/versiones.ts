@@ -10,6 +10,13 @@ export type Version = {
 
 export const VERSIONES: Version[] = [
 	{
+		v: '5.1.2',
+		fecha: '2026-12-10',
+		titulo: 'Eleven v4 a tu ritmo',
+		resumen: 'Nueva opción tempo en las voces de ElevenLabs: acelera o frena la grabación sin cambiar el tono. Sirve para Eleven v4, que no acepta speed.',
+		tipo: 'arreglo',
+	},
+	{
 		v: '5.1.1',
 		fecha: '2026-12-10',
 		titulo: 'Personas a buena distancia',

@@ -50,6 +50,20 @@ voice: {proveedor: 'openai', voz: 'nova', instrucciones: 'tono entusiasta'}     
 voice: {proveedor: async (texto) => './audio/frase.wav'}                                   // lo que quieras
 ```
 
+### Eleven v4: emoción por escena
+
+`eleven_v4` es el modelo más expresivo de ElevenLabs. Con `etiquetas` en una escena, la voz actúa la emoción (no la
+lee en voz alta). v4 no acepta `speed`: usa `tempo`, que acelera la grabación sin cambiar el tono.
+
+```js
+voice: {proveedor: 'elevenlabs', voz: 'TU_VOICE_ID', modelo: 'eleven_v4', tempo: 1.15, ajustes: {stability: 0.4}}
+
+{say: 'Nadie sabe quién lo puso ahí.', etiquetas: '[whispers]'}
+```
+
+Etiquetas que funcionan bien en Shorts: `[mysterious]` y `[curious]` en el gancho, `[excited]` en la revelación,
+`[whispers]` en un secreto. Una por escena basta. Cambiar el `tempo` no vuelve a cobrar la voz.
+
 Las claves van en el archivo `.env` de tu proyecto. Cada frase se pide una sola vez y queda en caché (`.morfeo/cache`):
 si no cambias el texto, no se vuelve a pedir ni a cobrar.
 

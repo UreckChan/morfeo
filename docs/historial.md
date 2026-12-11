@@ -15,6 +15,14 @@ npm install morfeo@latest
 <Versiones enlaces="misma" />
 </div>
 
+## 5.1.2 {#v5-1-2}
+
+<p class="fecha-version">10 de diciembre de 2026</p>
+
+- Opción `tempo` en las voces de ElevenLabs (de 0.5 a 2): acelera o frena la grabación sin cambiar el tono. Eleven v4,
+  el modelo más expresivo de ElevenLabs, no acepta `speed`; con `tempo: 1.15` suena al ritmo de siempre.
+- Cambiar el `tempo` no vuelve a cobrar la voz: la grabación original se queda en caché y el tempo se aplica encima.
+
 ## 5.1.1 {#v5-1-1}
 
 <p class="fecha-version">10 de diciembre de 2026</p>
