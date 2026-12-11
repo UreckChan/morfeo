@@ -15,6 +15,20 @@ npm install morfeo@latest
 <Versiones enlaces="misma" />
 </div>
 
+## 5.3.0 {#v5-3-0}
+
+<p class="fecha-version">10 de diciembre de 2026</p>
+
+- Cada lugar sale en varias versiones: el mismo set cambia de paleta, de muro del fondo y de detalles de un video a
+  otro. Los paisajes cambian de tono, de forma del terreno y de vegetación (la montaña, en cinco formas).
+- `opciones.version` (o `variante`) fija una versión. El mismo set en dos sitios distintos del video sale en dos
+  versiones; de día y de noche sigue siendo el mismo.
+- Lugares nuevos: `biblioteca`, `biblioteca-moderna`, `libreria`, `laboratorio-biologia`, `laboratorio-fisica`,
+  `laboratorio-robotica`, `cueva-cristales`, `cueva-hielo`, `mina`, `cueva-lava`, `gruta`, `tienda-abarrotes` y
+  `tienda-electronica`, con sus planos, su sonido de fondo y su ropa.
+- Familias nuevas `biblioteca`, `cueva` y `tienda`; `laboratorio` suma tres. `ambiente: 'auto'` los reconoce por la voz.
+- La cueva ya no sale con la persona de espaldas en su plano.
+
 ## 5.1.2 {#v5-1-2}
 
 <p class="fecha-version">10 de diciembre de 2026</p>

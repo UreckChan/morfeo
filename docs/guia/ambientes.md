@@ -82,12 +82,43 @@ de electrónica), y cada video empieza por una distinta. Si el guion ya pidió u
 `oficina` toman otra. `{nombre: 'oficina', variar: false}` deja la de siempre. Con `ambiente: 'auto'`, "podcast",
 "estudio de grabación", "noticiero" y "servidores" llevan a su estudio o al centro de datos.
 
+**Más lugares (5.3)**:
+
+| Ambiente | Qué trae | Planos |
+|---|---|---|
+| `biblioteca` | Muro de libros en dos pisos con barandal y escalera, ventanales altos, mesas de lectura con lámpara verde, globo terráqueo | `general`, `persona`, `estantes`, `mesa`, `escalera`, `lampara`, `pasillo` |
+| `biblioteca-moderna` | Estantes en arco, gradas de lectura con cojines, mesa blanca con pantallas, puffs y paneles de luz | `general`, `persona`, `estantes`, `gradas`, `mesa`, `pufs` |
+| `libreria` | Tienda de libros: letrero con nombre, mesas de novedades con pilas de libros, mostrador con caja y sillón de lectura | `general`, `persona`, `estantes`, `novedades`, `mostrador`, `letrero`, `sillon` |
+| `laboratorio-biologia` | Cámara de crecimiento con plantas, microscopios, cajas Petri, pecera con peces y un modelo de ADN que gira | `general`, `persona`, `microscopio`, `camara`, `pecera`, `adn` |
+| `laboratorio-fisica` | Mesa óptica con un láser que rebota en espejos, bobina de Tesla con chispas, péndulo de Newton y pizarrón con ecuaciones | `general`, `persona`, `laser`, `tesla`, `pendulo`, `pizarron` |
+| `laboratorio-robotica` | Brazo robot que trabaja, dos robotitos en la zona de pruebas, tablero de herramientas y estante con robots | `general`, `persona`, `brazo`, `robots`, `tablero`, `estante` |
+| `cueva-cristales` | Cueva con cristales gigantes que brillan | los de `cueva` |
+| `cueva-hielo` | Bóveda y estalactitas de hielo, luz azul | los de `cueva` |
+| `mina` | Túnel con vigas, rieles, focos y una carretilla con mineral | los de `cueva` |
+| `cueva-lava` | Río de lava que brilla, rocas al rojo y humo | los de `cueva` |
+| `gruta` | Lago subterráneo turquesa bajo un tragaluz | los de `cueva` |
+| `tienda-abarrotes` | Tiendita: anaqueles con latas y botellas, refri de refrescos, mostrador con báscula y frascos de dulces, toldo | `general`, `persona`, `anaqueles`, `refri`, `mostrador`, `dulces` |
+| `tienda-electronica` | Muro de teles, mesa con celulares y tabletas, exhibidor de audífonos y bocinas, laptops y caja | `general`, `persona`, `teles`, `mesa`, `audio`, `laptops` |
+
+Familias nuevas: `biblioteca` (biblioteca, moderna y librería), `cueva` (las seis cuevas) y `tienda` (la de videojuegos
+y la de electrónica; la de abarrotes sale solo si se pide o la voz dice "tiendita", "abarrotes" o "miscelánea").
+`laboratorio` suma biología, física y robótica. Con `ambiente: 'auto'`, la voz lleva a cada uno ("una mina
+abandonada", "un cenote", "el robot", "el ADN", "compró un iPhone").
+
+**Cada lugar en varias versiones (5.3)**: el mismo set ya no se ve igual en todos los videos. Según el video cambian
+la paleta (pared, madera, telas), el muro del fondo (librero, credenza, cuadros, trofeos, pizarrón, muro verde,
+ladrillo, mapa, archiveros, diplomas, neón) y detalles como el tapete, las plantas o lo que se ve por la ventana. Los
+paisajes cambian de tono (otoño, seco, bruma, nieve…), de forma del terreno (la montaña tiene cinco: picos, lomas,
+cordillera, pico solitario y dos picos con lago) y de cuánta vegetación tienen. Si el mismo set aparece en dos sitios
+distintos del video, cada uno sale en otra versión; si solo cambia la hora o el clima, es el mismo sitio y la conserva.
+Para fijar una: `ambiente: {nombre: 'montana', opciones: {version: 3}}` (`variante` también sirve).
+
 **Paisajes generados** (el terreno sale de una función, con agua que ondea, vegetación y cámara de dron que se mueve):
 
 | Ambiente | Qué trae |
 |---|---|
 | `isla` | Isla con playa, palmeras, árboles, mar y un barco |
-| `montana` | Montaña nevada en la cima, cerros, pinos y pradera |
+| `montana` | Montaña nevada en la cima, cerros, pinos y pradera (5 formas de terreno desde 5.3) |
 | `playa` | Arena que baja al mar, palmeras, olas y velero |
 | `desierto` | Dunas, cactus y un sol grande |
 | `bosque` | Lomas cubiertas de árboles |

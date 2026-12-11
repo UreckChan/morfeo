@@ -10,6 +10,13 @@ export type Version = {
 
 export const VERSIONES: Version[] = [
 	{
+		v: '5.3.0',
+		fecha: '2026-12-10',
+		titulo: 'Cada lugar, muchas versiones',
+		resumen: 'El mismo set cambia de paleta, muro y detalles en cada video; paisajes con otro tono y terreno. Bibliotecas, librería, tres laboratorios, cinco cuevas y dos tiendas nuevas.',
+		tipo: 'menor',
+	},
+	{
 		v: '5.1.2',
 		fecha: '2026-12-10',
 		titulo: 'Eleven v4 a tu ritmo',
