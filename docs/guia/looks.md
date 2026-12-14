@@ -22,7 +22,9 @@ npx morfeo render mi-video --looks comic,pixel,neon        # "<título> (look co
 npx morfeo animatica mi-video --looks plastilina,juguete   # rápido, para elegir
 ```
 
-<figure><img src="/img/looks.jpg" alt="El mismo video en los 9 looks" loading="lazy" style="width:100%;border-radius:12px"><figcaption>El mismo video en los 9 looks (de izquierda a derecha): comic, pixel, ps2, neon, tinta, papel, boceto, plastilina y juguete</figcaption></figure>
+<figure><img src="/img/looks.jpg" alt="El mismo video en los 9 looks" loading="lazy" style="width:100%;border-radius:12px"><figcaption>El mismo video en los 9 looks clásicos (de izquierda a derecha): comic, pixel, ps2, neon, tinta, papel, boceto, plastilina y juguete</figcaption></figure>
+
+<figure><img src="/img/v54-holograma.jpg" alt="Look 3D holograma (5.4): control en vitrina, cuarto gamer y laboratorio" loading="lazy" style="width:100%;border-radius:12px"><figcaption>Nuevo en 5.4 — <code>look: 'holograma'</code>: proyección azul en rejilla 3D con aristas cian emisivas</figcaption></figure>
 
 | `look` | Cómo se ve |
 |---|---|

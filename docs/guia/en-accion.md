@@ -9,6 +9,8 @@ cocinando. Morfeo lo pone solo: lee lo que dice cada escena y arma la acción pa
 
 ## Partidos en vivo y jugadas de deporte
 
+<figure><img src="/img/v55-partidos.jpg" alt="Partidos en vivo en fútbol, básquet, F1 y esports con marcador TV" loading="lazy" style="width:100%;border-radius:12px"><figcaption>Partidos en vivo con <code>partido</code>: acción continua, uniformes por equipo, jugadas y marcador TV en 12 escenarios deportivos</figcaption></figure>
+
 Con `partido` en el video puedes narrar un partido o competencia completa **en cualquier deporte**: Morfeo monta el escenario 3D correspondiente, pone a ambos equipos jugando en vivo con sus uniformes, añade el marcador de transmisión TV (`marcador-partido`) con reloj y avisos animados (`¡GOL!`, `¡TRIPLE! +3`, `¡CLUTCH!`, `¡NOCAUT! KO`…), y dispara cada jugada en la palabra exacta de la voz.
 
 ```js

@@ -19,7 +19,15 @@ npm install morfeo@latest
 
 <p class="fecha-version">14 de diciembre de 2026</p>
 
-Partidos en vivo para cualquier deporte, siete estilos nuevos, personajes más expresivos y voz gratuita estilo storytime.
+Partidos en vivo para cualquier deporte, siete estilos nuevos, personajes más expresivos y voces gratuitas virales.
+
+<figure><img src="/img/v55-partidos.jpg" alt="Partidos en vivo 5.5: fútbol, básquet, F1 y esports con marcador TV" loading="lazy" style="width:100%;border-radius:12px"><figcaption>Partidos en vivo con <code>partido</code> y marcador TV: fútbol, básquet, F1 y esports</figcaption></figure>
+
+<figure><img src="/img/v55-estilos-nuevos.jpg" alt="Nuevos estilos 5.5: deportivo, esports, cultural y roblox" loading="lazy" style="width:100%;border-radius:12px"><figcaption>Nuevos estilos 5.5: <code>deportivo</code>, <code>esports</code>, <code>cultural</code> y <code>roblox</code></figcaption></figure>
+
+<figure><img src="/img/v55-expresiones-ropa.jpg" alt="Expresiones faciales y ropa 3D 5.5: feliz, enojado, sospecha y bloques" loading="lazy" style="width:100%;border-radius:12px"><figcaption>Parpadeo suave, cejas articuladas, dientes apretados y ropa con cierres, costuras y bolsillos</figcaption></figure>
+
+<figure><img src="/img/v55-deportes-cultura.jpg" alt="Escenarios 5.5: ring-box, skatepark, museo y concierto" loading="lazy" style="width:100%;border-radius:12px"><figcaption>Nuevos escenarios 3D: <code>ring-box</code>, <code>skatepark</code>, <code>museo</code> y <code>concierto</code></figcaption></figure>
 
 - **Partidos en vivo en cualquier deporte (`partido`):** narra un partido completo con acción continua, defensores, uniformes por equipo, sombras de contacto y marcador de transmisión TV en vivo (`marcador-partido`) con reloj y avisos animados (`¡GOL!`, `¡TRIPLE! +3`, `¡CLUTCH!`, `¡NOCAUT! KO`…).
   - **7 escenarios deportivos nuevos (12 en total):** `ring-box` (boxeo, MMA, UFC), `cancha-americano` (NFL, rugby), `pista-carreras` (F1 y automovilismo con autos 3D), `skatepark` (skate, BMX y deportes extremos con patineta 3D), `arena-esports` (cabinas RGB, pantalla gigante y trofeo), `alberca-olimpica` (natación y clavados en 6 carriles) y `estadio-arena` (respaldo automático para cualquier otro deporte).
@@ -38,6 +46,8 @@ Partidos en vivo para cualquier deporte, siete estilos nuevos, personajes más e
 
 <p class="fecha-version">14 de diciembre de 2026</p>
 
+<figure><img src="/img/v54-holograma.jpg" alt="Look 3D holograma 5.4 en vitrina, cuarto gamer y laboratorio" loading="lazy" style="width:100%;border-radius:12px"><figcaption>Look 3D <code>holograma</code>: proyección en rejilla azul con aristas cian emisivas</figcaption></figure>
+
 - **Soporte nativo para Antigravity (y cualquier IDE compatible):** `npx morfeo nuevo` y `npx morfeo skills` instalan las 5 guías en `.claude/skills/` y `.agents/skills/` con `.agents/skills.json` y `AGENTS.md`, funcionando igual en Antigravity, Claude Code y Codex. [Skills](/guia/skills)
 - **Nuevo look 3D `holograma` (10 looks):** mundo en rejilla azul 3D con aristas cian encendidas (`look: 'holograma'`). [Looks de render](/guia/looks)
 - **Catálogo visual y variedad:** nuevo comando `npx morfeo catalogo` y aviso automático en `revisar` cuando un video largo se queda en un solo set estático sin variar registros.
@@ -45,6 +55,8 @@ Partidos en vivo para cualquier deporte, siete estilos nuevos, personajes más e
 ## 5.3.0 {#v5-3-0}
 
 <p class="fecha-version">10 de diciembre de 2026</p>
+
+<figure><img src="/img/v53-lugares.jpg" alt="Nuevos lugares 5.3: biblioteca, laboratorio de física, cueva de cristales y tienda de electrónica" loading="lazy" style="width:100%;border-radius:12px"><figcaption>Nuevos lugares 5.3: <code>biblioteca</code>, <code>laboratorio-fisica</code>, <code>cueva-cristales</code> y <code>tienda-electronica</code></figcaption></figure>
 
 - Cada lugar sale en varias versiones: el mismo set cambia de paleta, de muro del fondo y de detalles de un video a
   otro. Los paisajes cambian de tono, de forma del terreno y de vegetación (la montaña, en cinco formas).
@@ -78,6 +90,8 @@ Partidos en vivo para cualquier deporte, siete estilos nuevos, personajes más e
 
 Todas las escenas de un video se ven distintas.
 
+<figure><img src="/img/v51-interiores.jpg" alt="Nueve interiores nuevos 5.1: oficina startup, centro de datos, estudio podcast y estudio TV" loading="lazy" style="width:100%;border-radius:12px"><figcaption>Interiores 5.1: <code>oficina-startup</code>, <code>centro-datos</code>, <code>estudio-podcast</code> y <code>estudio-tv</code></figcaption></figure>
+
 - **Ninguna toma repetida**: cada escena toma un ángulo que su lugar no ha usado en el video, y los cortes dentro
   de la escena también. Antes cada escena que cambiaba de lugar volvía al plano general y sin cortes. Si se acaban los
   planos, sale un ángulo nuevo derivado de uno existente. [Cámara](/guia/ambientes#camara)
@@ -95,6 +109,8 @@ Todas las escenas de un video se ven distintas.
 <p class="fecha-version">9 de diciembre de 2026</p>
 
 Cuando el guion habla de una consola, todo lo que la rodea es de esa consola y de su época.
+
+<figure><img src="/img/v50-consolas.jpg" alt="Consolas 3D reales 5.0: PS5, N64 con tele de bulbo y Switch" loading="lazy" style="width:100%;border-radius:12px"><figcaption>Consolas reales 3D con sus controles y su época: PS5, N64 y Switch</figcaption></figure>
 
 - **Cada consola con su forma**: 20 de sobremesa (PS1, PS2, PS3, PS4, PS5, Xbox, Xbox 360, Xbox One, Xbox Series,
   NES, Super Nintendo, Nintendo 64, GameCube, Wii, Wii U, Switch, Switch 2, Mega Drive, Atari y Dreamcast) y 9
@@ -162,6 +178,8 @@ Cuando el guion habla de una consola, todo lo que la rodea es de esa consola y d
 
 <p class="fecha-version">9 de diciembre de 2026</p>
 
+<figure><img src="/img/criaturas-luces.jpg" alt="Criaturas erguidas y luces 3D por escena en 4.9" loading="lazy" style="width:100%;border-radius:12px"><figcaption>Criaturas de pie, colisiones y luces 3D reales por escena</figcaption></figure>
+
 - **Criaturas de pie**: `hombreLobo`, `chupacabras` (ahora de pie) y `nahual` con su propia complexión: cabeza de animal,
   cuerpo jorobado con músculo, garras y patas de animal. `{erguido: 'cabra'}` hace lo mismo con cualquier especie
   ([figuras](/guia/primera-persona#figuras-en-el-set)).
@@ -208,6 +226,8 @@ Cuando el guion habla de una consola, todo lo que la rodea es de esa consola y d
 
 <p class="fecha-version">8 de diciembre de 2026</p>
 
+<figure><img src="/img/acciones-objeto.jpg" alt="Acciones del objeto 3D sincronizadas con la voz en 4.7" loading="lazy" style="width:100%;border-radius:12px"><figcaption>El objeto 3D se avienta, cae, aprieta o vibra justo en la palabra que dice la voz</figcaption></figure>
+
 - **El objeto hace lo que dice la voz**: "lo avientas" lo lanza girando, "se cae" lo deja caer y rebotar, "aprietas"
   lo aprieta, "vibra" lo hace vibrar… 11 acciones, en su palabra y con sonido
   ([acciones](/guia/ambientes#lo-que-hace-el-objeto-4-7)).
@@ -220,6 +240,8 @@ Cuando el guion habla de una consola, todo lo que la rodea es de esa consola y d
 
 <p class="fecha-version">8 de diciembre de 2026</p>
 
+<figure><img src="/img/infografia-46.jpg" alt="Infografía de documental 4.6 con cotas, cronómetro y etiquetas" loading="lazy" style="width:100%;border-radius:12px"><figcaption>Infografía de documental: cotas en arco, cronómetro con decimales y etiquetas técnicas</figcaption></figure>
+
 - **Infografía de documental**: cotas finas con la trayectoria punteada en arco, cronómetro que cuenta con
   decimales (0,004 s) y datos en etiqueta negra chica (`estilo: 'tecnico'` / `'etiqueta'`)
   ([anotaciones](/guia/mundo#infografia-de-documental-4-6)).
@@ -230,6 +252,8 @@ Cuando el guion habla de una consola, todo lo que la rodea es de esa consola y d
 ## 4.5.0 {#v4-5-0}
 
 <p class="fecha-version">8 de diciembre de 2026</p>
+
+<figure><img src="/img/estilo-juego.jpg" alt="Estilo juego y capas de retos en 4.5" loading="lazy" style="width:100%;border-radius:12px"><figcaption>Estilo <code>juego</code>, capas de retos, modo <code>esquema</code> y tarjetas de stats</figcaption></figure>
 
 - **Estilo `juego`** para retos y juegos de celular: rayos de sol que giran, letra gorda con contorno, colores de
   dulce y todo rebota ([estilos](/guia/estilos)).
@@ -245,6 +269,8 @@ Cuando el guion habla de una consola, todo lo que la rodea es de esa consola y d
 ## 4.4.0 {#v4-4-0}
 
 <p class="fecha-version">8 de diciembre de 2026</p>
+
+<figure><img src="/img/realista.jpg" alt="Acabado pulido y apariencia realista en 4.4" loading="lazy" style="width:100%;border-radius:12px"><figcaption>Acabado pulido por defecto y apariencia <code>realista</code></figcaption></figure>
 
 - **Acabado pulido por defecto**:
   - un cambio de plano cada 2–3 s y acercamientos rápidos en las palabras clave;
@@ -414,6 +440,8 @@ Cuando el guion habla de una consola, todo lo que la rodea es de esa consola y d
 
 Los videos de un canal ya no se parecen entre sí (salvo las series).
 
+<figure><img src="/img/personajes-3.jpg" alt="Personajes por piezas en 4 estilos y 56 oficios en 3.0" loading="lazy" style="width:100%;border-radius:12px"><figcaption>Personajes por piezas en varios estilos, oficios, acciones animadas y animales</figcaption></figure>
+
 - **Personajes por piezas** ([guía](/guia/personajes)): cuatro estilos de cuerpo (redondo, bloques, chibi, estilizado), 25 peinados, 24 gorras y sombreros, lentes, aretes, collares, corbatas, 18 prendas, calzado (tenis, botas, tacones…), reloj, pulsera, mochila, capa y alas. 56 oficios como recetas que se cambian pieza por pieza; los tuyos en `atuendos`.
 - **Sin decir cómo va vestida**, cada video tiene otra persona, vestida según el lugar; la gente de fondo también cambia.
 - **Piel, cara, barba y bigote**: tonos con nombre, ojos, cejas, nariz, labios, orejas, lunar, cicatriz, 7 barbas y 5 bigotes.
@@ -447,6 +475,8 @@ Los videos de un canal ya no se parecen entre sí (salvo las series).
 <p class="fecha-version">24 de noviembre de 2026</p>
 
 Morfeo deja de estar limitado a lo que trae: tu IA crea lo que el tema pide y lo guarda para siempre.
+
+<figure><img src="/img/looks.jpg" alt="Looks de render 3D presentados en 2.0" loading="lazy" style="width:100%;border-radius:12px"><figcaption>Looks de render 3D (cómic, pixel, PS2, neón, tinta, papel, boceto, plastilina y juguete) y biblioteca de plantillas</figcaption></figure>
 
 - **[Elementos a la medida y biblioteca](/guia/elementos-propios)**: lugares 3D (`defineAmbiente`, que crecen con la
   historia), piezas 3D, fondos 2D y personajes propios en `morfeo.config.mjs`, elegidos solos por sus palabras.

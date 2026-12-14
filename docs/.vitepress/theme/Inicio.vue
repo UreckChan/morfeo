@@ -112,6 +112,15 @@ const ESTILOS = [
 	{nombre: 'tech', desc: 'Vitrina oscura: el producto y sus datos', clip: 'estilo-tech'},
 	{nombre: 'leyenda', desc: 'Vitrina dorada con placa: historias de objetos', clip: 'estilo-leyenda'},
 	{nombre: 'estante', desc: 'Estante de madera, placa y mascota', clip: 'estilo-estante'},
+	{nombre: 'halo', desc: 'Un objeto grande con luz de borde y halo', img: 'estilo-halo'},
+	{nombre: 'juego', desc: 'Retos con rayos de sol y colores de dulce', img: 'estilo-juego-v'},
+	{nombre: 'deportivo', desc: 'Transmisión deportiva con rótulo editorial y marcador', img: 'estilo-deportivo'},
+	{nombre: 'esports', desc: 'Arena competitiva neón para torneos y F1', img: 'estilo-esports'},
+	{nombre: 'cultural', desc: 'Papel crema, Playfair Display y placas de museo', img: 'estilo-cultural'},
+	{nombre: 'roblox', desc: 'Storytime viral con personajes de bloques y sticker', img: 'estilo-roblox'},
+	{nombre: 'viral', desc: 'Palabra gigante rotativa con contorno y cintas', img: 'estilo-viral'},
+	{nombre: 'noir', desc: 'Misterio en carbón, grano de cine y periódico', img: 'estilo-noir'},
+	{nombre: 'blueprint', desc: 'Plano técnico CAD en azul marino y cian', img: 'estilo-blueprint'},
 ];
 
 const LUGARES = [

@@ -119,6 +119,8 @@ persona: {piel: 'morena', ojos: 'almendrados', colorOjos: 'miel', cejas: 'poblad
 
 ### Expresiones vivas y confección de ropa (5.5)
 
+<figure><img src="/img/v55-expresiones-ropa.jpg" alt="Expresiones faciales y confección de ropa 3D en redondo, estilizado y bloques" loading="lazy" style="width:100%;border-radius:12px"><figcaption>Parpadeo suave, cejas articuladas en 2 segmentos, dientes apretados y detalles de ropa en personajes redondos, estilizados y de bloques</figcaption></figure>
+
 Los personajes (tanto redondos/estilizados como en `bloques`/Roblox) ya no se quedan con la cara rígida:
 
 - **Parpadeo y mirada vivos:** parpadeo suave con cierre de párpados y doble parpadeo ocasional, micro-movimientos oculares (sacadas), doble brillo en el iris, pliegue del párpado superior y sonrisa con mejillas (Duchenne).

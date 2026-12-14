@@ -64,6 +64,8 @@ sirve para explicar tráfico, formaciones, recorridos o cómo está acomodado al
 
 **Más interiores (5.1)**, para que un video no repita siempre la misma oficina:
 
+<figure><img src="/img/v51-interiores.jpg" alt="Interiores 5.1: oficina startup, centro de datos, estudio podcast y estudio TV" loading="lazy" style="width:100%;border-radius:12px"><figcaption><code>oficina-startup</code>, <code>centro-datos</code>, <code>estudio-podcast</code> y <code>estudio-tv</code></figcaption></figure>
+
 | Ambiente | Qué trae | Planos |
 |---|---|---|
 | `oficina-ejecutiva` | Despacho de madera: escritorio grande con lámpara, librero, ventanal, sillón de piel, diplomas y tapete | `general`, `persona`, `escritorio`, `librero`, `ventana`, `sillon`, `diplomas` |
@@ -83,6 +85,8 @@ de electrónica), y cada video empieza por una distinta. Si el guion ya pidió u
 "estudio de grabación", "noticiero" y "servidores" llevan a su estudio o al centro de datos.
 
 **Más lugares (5.3)**:
+
+<figure><img src="/img/v53-lugares.jpg" alt="Lugares 5.3: biblioteca, laboratorio de física, cueva de cristales y tienda de electrónica" loading="lazy" style="width:100%;border-radius:12px"><figcaption><code>biblioteca</code>, <code>laboratorio-fisica</code>, <code>cueva-cristales</code> y <code>tienda-electronica</code></figcaption></figure>
 
 | Ambiente | Qué trae | Planos |
 |---|---|---|
@@ -106,6 +110,8 @@ y la de electrónica; la de abarrotes sale solo si se pide o la voz dice "tiendi
 abandonada", "un cenote", "el robot", "el ADN", "compró un iPhone").
 
 **Más lugares (5.5) — deportes extremos, esports, natación y cultura:**
+
+<figure><img src="/img/v55-deportes-cultura.jpg" alt="Lugares 5.5: ring-box, skatepark, museo y concierto" loading="lazy" style="width:100%;border-radius:12px"><figcaption><code>ring-box</code>, <code>skatepark</code>, <code>museo</code> y <code>concierto</code></figcaption></figure>
 
 | Ambiente | Qué trae | Planos |
 |---|---|---|
