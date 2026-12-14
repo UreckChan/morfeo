@@ -42,7 +42,7 @@ voice: {proveedor: 'edge', voz: 'es-MX-DaliaNeural', velocidad: '+10%'}   // voz
 voice: {proveedor: 'edge', voz: 'es-ES-AlvaroNeural', velocidad: 1.15}    // también acepta número (1.15 → +15%) y tono ('+2Hz')
 ```
 
-Requiere instalar `edge-tts` una sola vez en el Python de Morfeo (`~/.morfeo/python/bin/python -m pip install edge-tts` en Mac/Linux, o `pip install edge-tts`). Si usas `estilo: 'roblox'` junto con `es-MX-JorgeNeural`, obtienes el formato completo de storytime viral gratis.
+Morfeo instala `edge-tts` automáticamente en su entorno Python la primera vez que lo usas (no necesitas instalar nada a mano ni crear cuenta). Además, al ser gratis, `previa` y `animatica` usan directamente la voz `edge` real sin sustituirla por voz de borrador. Si usas `estilo: 'roblox'` junto con `es-MX-JorgeNeural`, obtienes el formato completo de storytime viral gratis.
 
 ## ElevenLabs, OpenAI o tu servicio
 
