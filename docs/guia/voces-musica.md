@@ -34,15 +34,18 @@ y en el video usa `voice: 'narrador'`.
 
 ## Voces Microsoft Edge Neural TTS (gratis, sin API key · voz viral de storytimes)
 
-¿Buscas la voz clásica rápida en español de historias estilo Roblox / TikTok / Reddit? Morfeo incluye el proveedor gratuito `edge` (Microsoft Edge Neural TTS, sin clave de API y con caché automático):
+¿Buscas la voz clásica rápida en español de historias estilo Roblox / TikTok / Reddit? Morfeo la trae integrada de forma nativa (Microsoft Edge Neural TTS, sin clave de API y con caché automático):
 
 ```js
-voice: {proveedor: 'edge', voz: 'es-MX-JorgeNeural', velocidad: '+12%'}   // voz masculina viral en español (por defecto)
-voice: {proveedor: 'edge', voz: 'es-MX-DaliaNeural', velocidad: '+10%'}   // voz femenina mexicana
-voice: {proveedor: 'edge', voz: 'es-ES-AlvaroNeural', velocidad: 1.15}    // también acepta número (1.15 → +15%) y tono ('+2Hz')
+voice: 'roblox'                                                           // atajo nativo: es-MX-JorgeNeural (+12%)
+voice: 'edge-dalia'                                                       // atajo nativo: es-MX-DaliaNeural (+10%, femenina MX)
+voice: 'es-ES-AlvaroNeural'                                               // cualquier voz *Neural de Edge funciona directo
+voice: {proveedor: 'edge', voz: 'es-MX-JorgeNeural', velocidad: '+15%', tono: '+2Hz'} // ajuste fino
 ```
 
-Morfeo instala `edge-tts` automáticamente en su entorno Python la primera vez que lo usas (no necesitas instalar nada a mano ni crear cuenta). Además, al ser gratis, `previa` y `animatica` usan directamente la voz `edge` real sin sustituirla por voz de borrador. Si usas `estilo: 'roblox'` junto con `es-MX-JorgeNeural`, obtienes el formato completo de storytime viral gratis.
+Corre `npx morfeo voces --edge` para ver todos los alias listos (`roblox`, `edge-jorge`, `edge-dalia`, `edge-alvaro`, `edge-elvira`, `edge-tomas`, `edge-gonzalo`) o elígela directo en `npx morfeo estilo`. Si un video usa `estilo: 'roblox'` sin `voice`, Morfeo activa automáticamente `es-MX-JorgeNeural` (`+12%`).
+
+Morfeo instala `edge-tts` automáticamente en su entorno Python (tanto en `npx morfeo instalar` como la primera vez que lo usas). Además, al ser gratis, `previa` y `animatica` usan directamente la voz `edge` real sin sustituirla por voz de borrador.
 
 ## ElevenLabs, OpenAI o tu servicio
 
