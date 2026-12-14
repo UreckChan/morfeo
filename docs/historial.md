@@ -15,6 +15,31 @@ npm install morfeo@latest
 <Versiones enlaces="misma" />
 </div>
 
+## 5.5.0 {#v5-5-0}
+
+<p class="fecha-version">14 de diciembre de 2026</p>
+
+Partidos en vivo para cualquier deporte, siete estilos nuevos, personajes más expresivos y voz gratuita estilo storytime.
+
+- **Partidos en vivo en cualquier deporte (`partido`):** narra un partido completo con acción continua, defensores, uniformes por equipo, sombras de contacto y marcador de transmisión TV en vivo (`marcador-partido`) con reloj y avisos animados (`¡GOL!`, `¡TRIPLE! +3`, `¡CLUTCH!`, `¡NOCAUT! KO`…).
+  - **7 escenarios deportivos nuevos (12 en total):** `ring-box` (boxeo, MMA, UFC), `cancha-americano` (NFL, rugby), `pista-carreras` (F1 y automovilismo con autos 3D), `skatepark` (skate, BMX y deportes extremos con patineta 3D), `arena-esports` (cabinas RGB, pantalla gigante y trofeo), `alberca-olimpica` (natación y clavados en 6 carriles) y `estadio-arena` (respaldo automático para cualquier otro deporte).
+  - **60 jugadas** con cámara dedicada y sonidos sincronizados al momento exacto de la palabra. [Que se vea pasar](/guia/en-accion)
+- **7 estilos nuevos (28 en total):** `deportivo`, `esports`, `cultural`, `roblox` (personajes de bloques automáticos, `Fredoka`, subtítulos `pop` blanco/amarillo y sticker rojo), `viral`, `noir` y `blueprint`, más el rótulo `editorial` con barra vertical y subtítulo `rotuloPie`. [Estilos](/guia/estilos)
+- **3 escenarios culturales 3D (97 lugares en total):** `museo` (galería con cuadros y esculturas), `concierto` (escenario de festival con ecualizador LED, luces y público) y `templo` (pirámide escalonada con columnata y antorchas), además de paredes y pisos PBR en interiores. [Ambientes](/guia/ambientes)
+- **Expresiones faciales y ropa 3D con detalle:**
+  - Parpadeo suave con doble parpadeo ocasional, micro-movimientos oculares (sacadas), doble brillo en los ojos, pliegue del párpado, **cejas arqueadas articuladas en 2 segmentos** con asimetría (`sospecha`, `pensativo`), ceño fruncido, puente nasal y boca animada al hablar (incluidos dientes apretados en `enojado`), tanto en personajes redondos como en `bloques`/Roblox.
+  - Textura de tela con pliegues y pespuntes, costuras de hombro y costados, cierre metálico con jalador y bolsillos en chamarras, bolsillo al pecho y tapeta en camisas/polos, pañuelo en saco, cordones con remate en sudaderas, franjas deportivas en uniformes, pespuntes dorados en jeans y calcetas deportivas con franjas al usar `short`.
+  - Cambia la cara o la ropa en una sola escena escribiendo `expresion: 'enojado'` o `persona: {...}` sin repetir `ambiente`. [Personajes](/guia/personajes)
+- **Voz gratuita estilo storytime (`proveedor: 'edge'`):** Microsoft Edge Neural TTS sin clave de API (por defecto `es-MX-JorgeNeural`, también `es-MX-DaliaNeural`, `es-ES-AlvaroNeural`…), con `velocidad`, `tono` y caché automático. [Voces y música](/guia/voces-musica)
+
+## 5.4.0 {#v5-4-0}
+
+<p class="fecha-version">14 de diciembre de 2026</p>
+
+- **Soporte nativo para Antigravity (y cualquier IDE compatible):** `npx morfeo nuevo` y `npx morfeo skills` instalan las 5 guías en `.claude/skills/` y `.agents/skills/` con `.agents/skills.json` y `AGENTS.md`, funcionando igual en Antigravity, Claude Code y Codex. [Skills](/guia/skills)
+- **Nuevo look 3D `holograma` (10 looks):** mundo en rejilla azul 3D con aristas cian encendidas (`look: 'holograma'`). [Looks de render](/guia/looks)
+- **Catálogo visual y variedad:** nuevo comando `npx morfeo catalogo` y aviso automático en `revisar` cuando un video largo se queda en un solo set estático sin variar registros.
+
 ## 5.3.0 {#v5-3-0}
 
 <p class="fecha-version">10 de diciembre de 2026</p>

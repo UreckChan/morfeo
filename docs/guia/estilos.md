@@ -1,5 +1,5 @@
 ---
-description: 'Los 20 estilos visuales de Morfeo para Shorts, TikTok y Reels: datos curiosos, documental, ilustrado, 3D, maqueta, corporativo, pizarra, datos y más.'
+description: 'Los 28 estilos visuales de Morfeo para Shorts, TikTok y Reels: datos curiosos, documental, ilustrado, 3D, maqueta, deportivo, esports, cultural, roblox, viral, noir, blueprint y más.'
 ---
 
 # Estilos
@@ -32,6 +32,13 @@ Se elige por video (`estilo: 'documental'`) o para todo el proyecto en `morfeo.c
 | | **`leyenda`** | Historias de juegos y deportes: vitrina con acento dorado, letra Bebas Neue |
 | | **`estante`** | Consejos y colecciones: el objeto en un estante de madera con placa y mascota |
 | | **`juego`** | Retos y juegos de celular: rayos de sol que giran, letra gorda con contorno, colores de dulce y todo rebota. Va con las capas de [retos](/guia/en-accion#retos-de-juego-de-celular) |
+| | **`deportivo`** | Transmisión y análisis deportivo: azul noche con reflectores, rótulo `editorial` con barra vertical (`| ETIQUETA` + `rotuloPie`) y subtítulos en bloque con caja azul cobalto |
+| | **`esports`** | Torneos de videojuegos, F1 y competencia: arena oscura con acento magenta eléctrico + cian, `Space Grotesk` y barra `editorial` neón |
+| | **`cultural`** | Arte, museos, historia y literatura: papel crema cálido, `Playfair Display`, acento terracota + dorado y placas elegantes |
+| | **`roblox`** | Storytime viral estilo Roblox: activa personajes de `bloques` por defecto, `Fredoka`, subtítulos `pop` blanco/amarillo, sticker rojo y cortes rápidos con resorte |
+| | **`viral`** | Humor 3D y escaladas absurdas: fondo limpio luminoso, una palabra gigante al centro con 5 colores rotativos y cintas inclinadas |
+| | **`noir`** | Misterio y true crime: carbón profundo, haz de luz diagonal, grano de cine, acento carmesí, subtítulos `cine` y titulares `periodico` |
+| | **`blueprint`** | Ingeniería y ciencia por dentro: azul marino CAD con cuadrícula cian, `Space Grotesk` + `JetBrains Mono` y rótulos en `recuadro` técnico |
 
 </div>
 

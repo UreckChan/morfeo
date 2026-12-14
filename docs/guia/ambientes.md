@@ -105,6 +105,23 @@ y la de electrónica; la de abarrotes sale solo si se pide o la voz dice "tiendi
 `laboratorio` suma biología, física y robótica. Con `ambiente: 'auto'`, la voz lleva a cada uno ("una mina
 abandonada", "un cenote", "el robot", "el ADN", "compró un iPhone").
 
+**Más lugares (5.5) — deportes extremos, esports, natación y cultura:**
+
+| Ambiente | Qué trae | Planos |
+|---|---|---|
+| `ring-box` | Ring con lonas, cuerdas, esquinas roja/azul, reflectores y público alrededor (boxeo, MMA, UFC) | `general`, `partido`, `persona`, `esquina`, `cenital` |
+| `cancha-americano` | Campo con yardas, zonas de anotación y postes en Y (NFL, rugby) | `general`, `partido`, `zona`, `persona`, `cenital` |
+| `pista-carreras` | Recta y curva con pianos rojo/blanco, pórtico LED de salida, gradas y autos 3D (F1, carreras) | `general`, `partido`, `salida`, `curva`, `persona`, `cenital` |
+| `skatepark` | Quarter-pipes, funbox, riel metálico de grind, patineta 3D y grafitis urbanos | `general`, `partido`, `rampa`, `riel`, `persona`, `cenital` |
+| `arena-esports` | Dos cabinas RGB de equipo, pantalla HUD gigante en vivo, trofeo iluminado y graderío | `general`, `partido`, `pantalla`, `cabina`, `persona`, `cenital` |
+| `alberca-olimpica` | Alberca de 6 carriles con boyas, bancos de salida y nadadores en acción | `general`, `partido`, `salida`, `carriles`, `persona`, `cenital` |
+| `estadio-arena` | Estadio multiusos con reflectores y pista central (respaldo automático para cualquier otro deporte) | `general`, `partido`, `persona`, `cenital` |
+| `museo` | Galería con cuadros enmarcados, pedestales con escultura/busto giratorio y luz cálida de sala | `general`, `persona`, `escultura`, `cuadros`, `pasillo`, `cenital` |
+| `concierto` | Escenario de festival con ecualizador LED animado, haces de luz móviles y público saltando | `general`, `persona`, `escenario`, `publico`, `luces`, `cenital` |
+| `templo` | Monumento piramidal escalonado con columnata, cielo abierto y braseros encendidos | `general`, `persona`, `altar`, `columnas`, `cenital` |
+
+Los tres escenarios culturales (`museo`, `concierto`, `templo`) y los siete deportivos se eligen solos con `ambiente: 'auto'` según la voz. Además, los interiores 3D usan paredes y pisos PBR con textura y grano realistas.
+
 **Cada lugar en varias versiones (5.3)**: el mismo set ya no se ve igual en todos los videos. Según el video cambian
 la paleta (pared, madera, telas), el muro del fondo (librero, credenza, cuadros, trofeos, pizarrón, muro verde,
 ladrillo, mapa, archiveros, diplomas, neón) y detalles como el tapete, las plantas o lo que se ve por la ventana. Los

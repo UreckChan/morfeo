@@ -1,18 +1,19 @@
 ---
-description: 'Las skills de Morfeo: guías de oficio para tu IA sobre ganchos, estructura de la historia, animación y 3D, incluidas en el paquete.'
+description: 'Las cinco skills de Morfeo para Antigravity, Claude Code y Codex: guías de oficio sobre ganchos, historia, animación, 3D y plantillas a la medida.'
 ---
 
 # Skills: guías de oficio para tu IA
 
-Morfeo trae cuatro guías que le enseñan a tu IA a hacer mejores videos: cómo abrir, cómo ordenar la historia, cómo
-se mueve cada cosa y cómo armar un mundo 3D. Vienen dentro del paquete, así que siempre coinciden con tu versión.
+Morfeo trae cinco guías que le enseñan a tu IA a hacer mejores videos: cómo abrir, cómo ordenar la historia, cómo
+se mueve cada cosa, cómo armar un mundo 3D y cómo crear elementos propios reutilizables. Vienen dentro del paquete, así que siempre coinciden con tu versión.
 
 | Skill | Para qué |
 |---|---|
-| `morfeo-video` | La ruta completa de un video, del tema al archivo terminado. Dice cuándo abrir las otras tres. |
+| `morfeo-video` | La ruta completa de un video, del tema al archivo terminado. Dice cuándo abrir las otras cuatro y cómo alternar registros visuales (`npx morfeo catalogo`). |
 | `morfeo-guion` | Ganchos (escribir varios y elegir), historia ordenada por retención, escalada, pago y cierre. |
 | `morfeo-animacion` | Entradas y salidas, tiempos y curvas, escalonado, énfasis, movimiento de ambiente y cámara. |
 | `morfeo-3d` | Luz, materiales, color, forma de las piezas, encuadre vertical y rendimiento. |
+| `morfeo-plantillas` | Crear lugares 3D, piezas, escenarios 2D y personajes a la medida y guardarlos en `~/.morfeo/plantillas`. |
 
 ## Cómo llegan a tu proyecto
 
@@ -22,10 +23,11 @@ npx morfeo skills           # las instala o las pone al día en un proyecto que 
 npx morfeo skills --lista   # solo las muestra
 ```
 
+- **Antigravity** las detecta automáticamente en `.agents/skills/` y `.agents/skills.json`, y lee `AGENTS.md`.
 - **Claude Code** las encuentra en `.claude/skills/` y abre la que toca según lo que le pidas.
-- **Codex u otra IA** las lee desde `node_modules/morfeo/skills/`; `AGENTS.md` le dice cuál abrir en cada paso.
+- **Codex u otra IA** las lee desde `.agents/skills/` o `node_modules/morfeo/skills/`; `AGENTS.md` le dice cuál abrir en cada paso.
 
-Corre `npx morfeo skills` después de actualizar Morfeo. Solo reemplaza las cuatro carpetas `morfeo-*`; tus otras
+Corre `npx morfeo skills` después de actualizar Morfeo. Solo reemplaza las cinco carpetas `morfeo-*`; tus otras
 skills no se tocan. Si tu proyecto es anterior a la 0.7.0, su `AGENTS.md` no las menciona: copia la tabla de
 "Guías de oficio" desde `node_modules/morfeo/plantilla/AGENTS.md`.
 

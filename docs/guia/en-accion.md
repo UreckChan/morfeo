@@ -1,5 +1,5 @@
 ---
-description: 'Que se vea pasar lo que dice la voz: jugadas de deporte que caen en la palabra (gol, canasta, jonrón), lugares de trabajo con gente trabajando (restaurante, súper, obra, hospital, fábrica, barbería, gimnasio) y piezas como calles desde arriba, mapa 3D con datos, edificio en corte y programa de TV.'
+description: 'Que se vea pasar lo que dice la voz: partidos en vivo en cualquier deporte (12 escenarios, 60 jugadas y marcador TV), lugares de trabajo con gente trabajando, calles desde arriba, mapa 3D con datos, edificio en corte y programa de TV.'
 ---
 
 # Que se vea pasar
@@ -7,26 +7,46 @@ description: 'Que se vea pasar lo que dice la voz: jugadas de deporte que caen e
 Cuando la voz dice "gol", se tiene que ver el gol. Cuando dice "el chef prepara la comida", se tiene que ver al chef
 cocinando. Morfeo lo pone solo: lee lo que dice cada escena y arma la acción para que caiga justo en esa palabra.
 
-## Jugadas de deporte
+## Partidos en vivo y jugadas de deporte
 
-En una cancha, si la escena dice una palabra de jugada, sale la jugada completa: la jugadora corre, patea o tira, el
-balón vuela y **llega en esa palabra**, la red se infla o el aro vibra, la portera se lanza, las compañeras corren y
-hay celebración. La cámara toma la jugada de lado o desde atrás del arco y suena con pasos, patada, red y ovación.
+Con `partido` en el video puedes narrar un partido o competencia completa **en cualquier deporte**: Morfeo monta el escenario 3D correspondiente, pone a ambos equipos jugando en vivo con sus uniformes, añade el marcador de transmisión TV (`marcador-partido`) con reloj y avisos animados (`¡GOL!`, `¡TRIPLE! +3`, `¡CLUTCH!`, `¡NOCAUT! KO`…), y dispara cada jugada en la palabra exacta de la voz.
 
 ```js
-{say: 'Y en el último minuto… ¡gol!', ambiente: 'cancha-futbol'}           // sale sola con "gol"
-{say: 'Y una era México.', ambiente: {nombre: 'cancha-futbol', rama: 'femenil', persona: jugadora},
- jugada: {tipo: 'gol', en: 'México'}}                                       // a mano, en la palabra que quieras
-{say: 'Ese gol cambió todo.', jugada: false}                               // apagarla
+export default {
+	estilo: 'deportivo',
+	partido: {
+		deporte: 'futbol',                    // futbol, basquet, voleibol, beisbol, tenis, boxeo, mma, nfl, f1, skate, esports, natacion… o cualquier otro
+		torneo: 'FINAL DE COPA',
+		local: {nombre: 'MEX', color: '#006847', color2: '#FFFFFF'},
+		visita: {nombre: 'BRA', color: '#F5C518', color2: '#1D4ED8'},
+		marcador: [1, 1],
+		reloj: '88:40',
+		periodo: '2T',
+	},
+	scenes: [
+		{say: 'México recupera y sale al contragolpe.'},
+		{say: 'Dispara desde afuera y es… ¡gol!', jugada: 'gol'},          // el balón entra en "gol" y el marcador sube a 2-1
+		{say: 'Ese gol definió el campeonato.', jugada: false},
+	],
+};
 ```
 
-| Cancha | Jugadas |
-|---|---|
-| `cancha-futbol` | `gol`, `penal`, `cabezazo`, `atajada` |
-| `cancha-basquet` | `canasta`, `triple`, `clavada` |
-| `cancha-voleibol` | `remate` |
-| `cancha-tenis` | `ace` |
-| `cancha-beisbol` | `jonron`, `ponche` |
+Si nombras un deporte que no tiene cancha exclusiva (como hockey, esgrima o atletismo), Morfeo usa automáticamente `estadio-arena` con los uniformes de tus equipos y las jugadas universales (`duelo`, `victoria`).
+
+| Escenario | Deportes | Jugadas (60 en total) |
+|---|---|---|
+| `cancha-futbol` | Fútbol, futsal | `saque-futbol`, `pase-futbol`, `regate`, `contragolpe`, `tiro-libre`, `chilena`, `gol`, `penal`, `cabezazo`, `atajada` |
+| `cancha-basquet` | Básquetbol, NBA | `salto-inicial`, `drible`, `pase-basquet`, `bandeja`, `bloqueo`, `robo`, `canasta`, `triple`, `clavada` |
+| `cancha-voleibol` | Voleibol | `saque-voleibol`, `recepcion`, `colocacion`, `bloqueo-voleibol`, `remate` |
+| `cancha-beisbol` | Béisbol, sóftbol | `pitcheo`, `hit`, `robo-base`, `atrapada`, `jonron`, `ponche` |
+| `cancha-tenis` | Tenis, pádel, bádminton | `peloteo`, `volea`, `globo`, `ace` |
+| `ring-box` | Boxeo, MMA, UFC, lucha | `golpe`, `uppercut`, `esquiva`, `nocaut` |
+| `cancha-americano` | Fútbol americano, NFL, rugby | `pase-americano`, `carrera-americano`, `tackle`, `touchdown`, `gol-de-campo` |
+| `pista-carreras` | F1, NASCAR, MotoGP, karting | `largada`, `rebase`, `curva`, `pits`, `vuelta-rapida`, `victoria-carrera` |
+| `skatepark` | Skate, BMX, extremos, X Games | `ollie`, `kickflip`, `grind`, `aereo-skate` |
+| `arena-esports` | LoL, Valorant, CS2, esports | `jugada-esports`, `clutch`, `victoria-esports` |
+| `alberca-olimpica` | Natación, clavados | `salida-natacion`, `llegada-natacion` |
+| `estadio-arena` | Cualquier otro deporte | `duelo`, `victoria` |
 
 Quien tira lleva el look de la persona del ambiente (uniforme, número, pelo); así cada jugadora sale con su selección.
 Las jugadas son datos: en `morfeo.config.mjs` puedes cambiar una de fábrica (con su nombre) o crear la tuya. Cada

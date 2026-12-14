@@ -117,6 +117,21 @@ persona: {piel: 'morena', ojos: 'almendrados', colorOjos: 'miel', cejas: 'poblad
 - `barba`: corta, completa, larga, candado, chivo, patillas, tres-dias · `bigote`: normal, grueso, manubrio, lapiz,
   herradura · `colorBarba`.
 
+### Expresiones vivas y confección de ropa (5.5)
+
+Los personajes (tanto redondos/estilizados como en `bloques`/Roblox) ya no se quedan con la cara rígida:
+
+- **Parpadeo y mirada vivos:** parpadeo suave con cierre de párpados y doble parpadeo ocasional, micro-movimientos oculares (sacadas), doble brillo en el iris, pliegue del párpado superior y sonrisa con mejillas (Duchenne).
+- **Cejas articuladas y gestos:** cejas arqueadas en 2 segmentos con asimetría natural (`sospecha`, `pensativo`), ceño fruncido en `enojado` y `triste`, y boca sincronizada al hablar (incluyendo dientes apretados en `enojado`).
+- **Ropa con detalle de confección:** textura de tela con arrugas y pespuntes, costuras de hombros y costados, pliegues en la cintura, cierre metálico con jalador y bolsillos diagonales en `chamarra`, bolsillo al pecho y tapeta en `camisa` y `polo`, pañuelo en `saco`, cordones con remate en `sudadera`, franjas deportivas en `uniforme`, pespuntes dorados en `jeans` y **calcetas deportivas con franjas** al combinar `short` con `tenis` o `tachones`.
+- **Cambio rápido por escena:** cambia solo la cara o alguna prenda en una escena sin repetir todo el `ambiente`:
+
+```js
+{say: 'Me sorprendió muchísimo.', plano: 'persona', expresion: 'sorpresa'}
+{say: 'Pero luego me enojé.', plano: 'persona', expresion: 'enojado'}
+{say: 'Al final me puse el uniforme.', persona: {expresion: 'feliz', torso: {tipo: 'uniforme', color: '#1D4ED8', color2: '#FFE14D'}}}
+```
+
 ## Cuerpos diversos y rasgos de la piel
 
 <figure><img src="/img/diversos-3.jpg" alt="Rasgos, prótesis, apoyos y peces con aletas" loading="lazy" style="width:100%;border-radius:12px"><figcaption>Acné, ojeras, cicatrices y parche; prótesis, muletas y silla de ruedas; peces con aletas; lo mismo en 2D</figcaption></figure>

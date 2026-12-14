@@ -1,5 +1,5 @@
 ---
-description: 'Voces y música en Morfeo: voces Kokoro gratis, ElevenLabs, OpenAI o tu grabación, y música generada sin derechos.'
+description: 'Voces y música en Morfeo: voces Kokoro gratis, Microsoft Edge Neural TTS gratis (voz viral estilo Roblox), ElevenLabs, OpenAI o tu grabación, y música generada sin derechos.'
 ---
 
 # Voces y música
@@ -31,6 +31,18 @@ voces: {narrador: [['em_alex', 0.6], ['am_michael', 0.4]]},
 ```
 
 y en el video usa `voice: 'narrador'`.
+
+## Voces Microsoft Edge Neural TTS (gratis, sin API key · voz viral de storytimes)
+
+¿Buscas la voz clásica rápida en español de historias estilo Roblox / TikTok / Reddit? Morfeo incluye el proveedor gratuito `edge` (Microsoft Edge Neural TTS, sin clave de API y con caché automático):
+
+```js
+voice: {proveedor: 'edge', voz: 'es-MX-JorgeNeural', velocidad: '+12%'}   // voz masculina viral en español (por defecto)
+voice: {proveedor: 'edge', voz: 'es-MX-DaliaNeural', velocidad: '+10%'}   // voz femenina mexicana
+voice: {proveedor: 'edge', voz: 'es-ES-AlvaroNeural', velocidad: 1.15}    // también acepta número (1.15 → +15%) y tono ('+2Hz')
+```
+
+Requiere instalar `edge-tts` una sola vez en el Python de Morfeo (`~/.morfeo/python/bin/python -m pip install edge-tts` en Mac/Linux, o `pip install edge-tts`). Si usas `estilo: 'roblox'` junto con `es-MX-JorgeNeural`, obtienes el formato completo de storytime viral gratis.
 
 ## ElevenLabs, OpenAI o tu servicio
 

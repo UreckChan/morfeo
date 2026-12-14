@@ -10,6 +10,20 @@ export type Version = {
 
 export const VERSIONES: Version[] = [
 	{
+		v: '5.5.0',
+		fecha: '2026-12-14',
+		titulo: 'Partidos en vivo, 7 estilos (incl. Roblox), expresiones/ropa y voz Edge',
+		resumen: 'Partidos completos en vivo con 12 escenarios deportivos, 60 jugadas y marcador TV; 7 estilos nuevos (deportivo, esports, cultural, roblox, viral, noir, blueprint); museos, conciertos y templos; parpadeo natural, cejas articuladas y ropa con costuras/cierres/calcetas; voz gratuita Edge TTS (es-MX-JorgeNeural).',
+		tipo: 'menor',
+	},
+	{
+		v: '5.4.0',
+		fecha: '2026-12-14',
+		titulo: 'Soporte para Antigravity, look holograma y catálogo visual',
+		resumen: 'Compatibilidad nativa con Antigravity (.agents/skills y AGENTS.md) sin perder Claude Code ni Codex; nuevo look 3D holograma, comando morfeo catalogo y aviso de variedad visual.',
+		tipo: 'menor',
+	},
+	{
 		v: '5.3.0',
 		fecha: '2026-12-10',
 		titulo: 'Cada lugar, muchas versiones',

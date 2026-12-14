@@ -17,26 +17,23 @@ Morfeo es gratis. Si te ahorra horas de edición, puedes apoyarlo en [buymeacoff
 
 ## Qué hace
 
-- **20 estilos**, y puedes crear los tuyos:
-  - datos curiosos, tutoriales y documentales;
-  - historias de misterio;
-  - objetos 3D sobre una mesa;
-  - series con personaje y "¡comenta!";
-  - infografías;
-  - escenas 3D de Blender con recorrido de cámara.
+- **28 estilos**, y puedes crear los tuyos:
+  - datos curiosos, tutoriales, documentales y cultura (`cultural`);
+  - deportes, esports y torneos (`deportivo`, `esports`);
+  - storytime estilo Roblox (`roblox`), humor 3D (`viral`), misterio (`noir`) y planos técnicos (`blueprint`);
+  - historias, mesas 3D, series con HUD, infografías y escenas 3D con recorrido de cámara.
 - **Motor de capas:** imágenes, texto, contadores, tarjetas, teléfonos, medidores, votaciones, noticieros, chats,
   personajes con poses, modelos 3D y tus propios componentes de React. Todo aparece justo en la palabra que dice la voz.
 - **Objetos 2D y 3D:** escribe `buscar: 'tubería'` y Morfeo trae el objeto de bibliotecas libres (Kenney, Poly Haven,
   Iconify), en 3D low-poly, realista o 2D en 17 estilos, con diccionario temático en español. Además, objetos y piezas
   de construcción hechos en código (tuberías con agua, muros, vigas…).
-- **59 lugares 3D vivos:** cuartos, tiendas, calles, paisajes, canchas, auditorios, restaurante, obra, hospital,
-  fábrica, avión, metro, al volante, mapa en relieve con datos, calles desde arriba, edificios en corte y set de TV.
+- **97 lugares 3D vivos:** cuartos, oficinas, laboratorios, bibliotecas, tiendas, cuevas, calles, paisajes, 12 escenarios deportivos (`ring-box`, `cancha-americano`, `pista-carreras`, `skatepark`, `arena-esports`, `alberca-olimpica`, `estadio-arena`…), cultura (`museo`, `concierto`, `templo`), restaurante, obra, hospital, fábrica, avión, metro, al volante, mapa en relieve con datos, calles desde arriba, edificios en corte y set de TV.
   `ambiente: 'auto'` elige el lugar de cada escena por lo que dice la voz.
-- **Que se vea pasar:** cuando la voz dice «gol» sale la jugada y el balón entra en esa palabra; cuando dice «prepara»
-  o «cobra», la persona lo hace; cuando dice qué hay dentro de algo, el objeto se abre y la pieza brilla.
+- **Que se vea pasar:** partidos completos en vivo en cualquier deporte (`partido`, 60 jugadas y marcador TV), lugares de trabajo con gente trabajando, personajes expresivos con parpadeo, cejas articuladas y ropa con confección 3D, y objetos que se abren por dentro.
 - **Escenarios ilustrados:** bosque, cuarto, departamento, túnel y pasillo animados.
 - **Voces:**
   - Kokoro, gratis y en tu computadora, con más de 50 voces y mezclas;
+  - Microsoft Edge Neural TTS (`proveedor: 'edge'`, gratis sin API key, p. ej. `es-MX-JorgeNeural`);
   - ElevenLabs u OpenAI con tu cuenta;
   - tu propia grabación, o cualquier servicio que conectes.
 - **Música:** 7 estilos generados sin derechos de autor, o tu propia pista. Baja sola cuando habla la voz.

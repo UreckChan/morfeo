@@ -275,9 +275,9 @@ onBeforeUnmount(() => {
 					</a>
 				</div>
 				<ul class="datos">
-					<li><b>20</b><span>estilos</span></li>
-					<li><b>9</b><span>looks de render</span></li>
-					<li><b>59</b><span>lugares, y los tuyos</span></li>
+					<li><b>28</b><span>estilos</span></li>
+					<li><b>10</b><span>looks de render</span></li>
+					<li><b>97</b><span>lugares, y los tuyos</span></li>
 					<li><b>5</b><span>guías para tu IA</span></li>
 				</ul>
 				<p class="gratis"><b>Gratis</b>, incluso para uso comercial.</p>
@@ -327,7 +327,7 @@ onBeforeUnmount(() => {
 			<div class="looks-par">
 				<div class="looks-texto">
 					<p class="ceja">Nuevo en 2.0</p>
-					<h2>Un video, nueve looks.</h2>
+					<h2>Un video, diez looks.</h2>
 					<p>El mismo guion y el mismo mundo 3D, en otro estilo visual. Una línea en el guion, o una variante por look desde la terminal.</p>
 					<div class="looks-botones" role="radiogroup" aria-label="Look de render">
 						<button v-for="l in LOOKS" :key="l.id" type="button" role="radio" :aria-checked="look === l.id" :class="['look-boton', {activo: look === l.id}]" @click="elegirLook(l.id)">{{ l.nombre }}</button>
@@ -441,7 +441,7 @@ onBeforeUnmount(() => {
 			<div class="encabezado fila-enc">
 				<div>
 					<p class="ceja">Estilos</p>
-					<h2>Veinte estilos, y los tuyos.</h2>
+					<h2>Veintiocho estilos, y los tuyos.</h2>
 				</div>
 				<a :href="b('/guia/estilos')" class="enlace">Ver todos los estilos <Icono nombre="flecha" /></a>
 			</div>
@@ -465,7 +465,7 @@ onBeforeUnmount(() => {
 					<h2>El lugar sigue a la historia.</h2>
 					<p class="sub-enc">Si la voz dice isla, montaña o laboratorio, la escena va ahí. Con clima, estación o desastre cuando la historia lo pide.</p>
 				</div>
-				<a :href="b('/guia/ambientes')" class="enlace">Ver los 59 lugares <Icono nombre="flecha" /></a>
+				<a :href="b('/guia/ambientes')" class="enlace">Ver los 97 lugares <Icono nombre="flecha" /></a>
 			</div>
 			<div class="tira">
 				<a v-for="l in LUGARES" :key="l.clip" :href="b('/guia/ambientes')" class="tarjeta-estilo">

@@ -1,5 +1,5 @@
 ---
-description: 'El mismo video 3D en otro estilo visual: cómic, pixel art, PS2, neón, tinta china, papel recortado, boceto a lápiz, plastilina y juguete. Una línea en el guion o una variante por look desde la terminal.'
+description: 'El mismo video 3D en otro estilo visual: cómic, pixel art, PS2, neón, holograma, tinta china, papel recortado, boceto a lápiz, plastilina y juguete. Una línea en el guion o una variante por look desde la terminal.'
 ---
 
 # Looks de render
@@ -30,6 +30,7 @@ npx morfeo animatica mi-video --looks plastilina,juguete   # rápido, para elegi
 | `pixel` | Pixel art: resolución baja y paleta corta |
 | `ps2` | Consola vieja: pixel fino, sombreado plano y tramado |
 | `neon` | Todo oscuro y solo las aristas encendidas con el color de cada pieza |
+| `holograma` | Proyección holográfica en rejilla azul 3D con aristas cian emisivas (ideal para explicaciones técnicas y ciencia) |
 | `tinta` | Tinta china: tres aguadas sobre papel y trazo negro |
 | `papel` | Papel recortado: colores planos con fibra y contorno café |
 | `boceto` | Lápiz: papel blanco, contorno de grafito y achurado en las sombras |
