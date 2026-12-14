@@ -30,7 +30,9 @@ Partidos en vivo para cualquier deporte, siete estilos nuevos, personajes más e
   - Parpadeo suave con doble parpadeo ocasional, micro-movimientos oculares (sacadas), doble brillo en los ojos, pliegue del párpado, **cejas arqueadas articuladas en 2 segmentos** con asimetría (`sospecha`, `pensativo`), ceño fruncido, puente nasal y boca animada al hablar (incluidos dientes apretados en `enojado`), tanto en personajes redondos como en `bloques`/Roblox.
   - Textura de tela con pliegues y pespuntes, costuras de hombro y costados, cierre metálico con jalador y bolsillos en chamarras, bolsillo al pecho y tapeta en camisas/polos, pañuelo en saco, cordones con remate en sudaderas, franjas deportivas en uniformes, pespuntes dorados en jeans y calcetas deportivas con franjas al usar `short`.
   - Cambia la cara o la ropa en una sola escena escribiendo `expresion: 'enojado'` o `persona: {...}` sin repetir `ambiente`. [Personajes](/guia/personajes)
-- **Voz gratuita estilo storytime (`proveedor: 'edge'`):** Microsoft Edge Neural TTS sin clave de API (por defecto `es-MX-JorgeNeural`, también `es-MX-DaliaNeural`, `es-ES-AlvaroNeural`…), con `velocidad`, `tono` y caché automático. [Voces y música](/guia/voces-musica)
+- **Voces gratuitas virales sin API key (`edge` y `tiktok`):**
+  - **Edge Neural TTS (`npx morfeo voces --edge`):** 14 alias listos sin clave ni cuenta, incluidos `roblox` (`es-MX-JorgeNeural`), `edge-andrew` / `edge-brian` (voces multilingües ultra-naturales hablando español), `edge-dalia`, `edge-alvaro`, `edge-tomas`, `edge-gonzalo`… Instalado automáticamente por `npx morfeo instalar`.
+  - **TikTok TTS (`npx morfeo voces --tiktok`):** 15 voces virales reales de TikTok sin clave, incluidas `tiktok` / `tiktok-mx` (`es_mx_002`), `tiktok-julio` (`es_male_m3`), `tiktok-mujer` (`es_female_f6`), `tiktok-es`, `tiktok-jessie` y `tiktok-ghostface`. [Voces y música](/guia/voces-musica)
 
 ## 5.4.0 {#v5-4-0}
 

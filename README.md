@@ -32,8 +32,9 @@ Morfeo es gratis. Si te ahorra horas de edición, puedes apoyarlo en [buymeacoff
 - **Que se vea pasar:** partidos completos en vivo en cualquier deporte (`partido`, 60 jugadas y marcador TV), lugares de trabajo con gente trabajando, personajes expresivos con parpadeo, cejas articuladas y ropa con confección 3D, y objetos que se abren por dentro.
 - **Escenarios ilustrados:** bosque, cuarto, departamento, túnel y pasillo animados.
 - **Voces:**
-  - Kokoro, gratis y en tu computadora, con más de 50 voces y mezclas;
-  - Microsoft Edge Neural TTS (`proveedor: 'edge'`, gratis sin API key, p. ej. `es-MX-JorgeNeural`);
+  - Kokoro, gratis y offline en tu computadora, con más de 50 voces y mezclas;
+  - Microsoft Edge Neural TTS (`voice: 'roblox'`, `'edge-andrew'`, `'edge-brian'`, `'edge-dalia'`), gratis sin API key;
+  - Voces virales de TikTok (`voice: 'tiktok'`, `'tiktok-julio'`, `'tiktok-mujer'`, `'tiktok-ghostface'`), gratis sin API key;
   - ElevenLabs u OpenAI con tu cuenta;
   - tu propia grabación, o cualquier servicio que conectes.
 - **Música:** 7 estilos generados sin derechos de autor, o tu propia pista. Baja sola cuando habla la voz.

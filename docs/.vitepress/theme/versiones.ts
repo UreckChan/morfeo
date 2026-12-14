@@ -12,8 +12,8 @@ export const VERSIONES: Version[] = [
 	{
 		v: '5.5.0',
 		fecha: '2026-12-14',
-		titulo: 'Partidos en vivo, 7 estilos (incl. Roblox), expresiones/ropa y voz Edge',
-		resumen: 'Partidos completos en vivo con 12 escenarios deportivos, 60 jugadas y marcador TV; 7 estilos nuevos (deportivo, esports, cultural, roblox, viral, noir, blueprint); museos, conciertos y templos; parpadeo natural, cejas articuladas y ropa con costuras/cierres/calcetas; voz gratuita Edge TTS (es-MX-JorgeNeural).',
+		titulo: 'Partidos en vivo, 7 estilos (incl. Roblox), expresiones/ropa y voces gratis Edge + TikTok',
+		resumen: 'Partidos completos en vivo con 12 escenarios deportivos, 60 jugadas y marcador TV; 7 estilos nuevos (deportivo, esports, cultural, roblox, viral, noir, blueprint); museos, conciertos y templos; parpadeo natural, cejas articuladas y ropa con costuras/cierres/calcetas; voces gratuitas Edge Neural (roblox, edge-andrew, edge-brian) y TikTok viral (tiktok, tiktok-mujer, tiktok-ghostface).',
 		tipo: 'menor',
 	},
 	{

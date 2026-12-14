@@ -32,20 +32,35 @@ voces: {narrador: [['em_alex', 0.6], ['am_michael', 0.4]]},
 
 y en el video usa `voice: 'narrador'`.
 
-## Voces Microsoft Edge Neural TTS (gratis, sin API key · voz viral de storytimes)
+## Voces gratuitas de Edge Neural TTS y TikTok viral (sin API key)
 
-¿Buscas la voz clásica rápida en español de historias estilo Roblox / TikTok / Reddit? Morfeo la trae integrada de forma nativa (Microsoft Edge Neural TTS, sin clave de API y con caché automático):
+Además de Kokoro offline, Morfeo incluye **dos familias más de voces 100% gratuitas sin cuenta ni clave de API** (ambas con caché y usadas directo en `previa` y `animatica`):
+
+### Microsoft Edge Neural TTS (`edge`) — storytimes Roblox y narradores ultra-naturales
 
 ```js
-voice: 'roblox'                                                           // atajo nativo: es-MX-JorgeNeural (+12%)
-voice: 'edge-dalia'                                                       // atajo nativo: es-MX-DaliaNeural (+10%, femenina MX)
+voice: 'roblox'                                                           // es-MX-JorgeNeural (+12%, storytime Roblox)
+voice: 'edge-andrew'                                                      // en-US-AndrewMultilingualNeural (cálido, muy natural en español)
+voice: 'edge-brian'                                                       // en-US-BrianMultilingualNeural (narrativo cercano en español)
+voice: 'edge-dalia'                                                       // es-MX-DaliaNeural (+10%, femenina MX)
 voice: 'es-ES-AlvaroNeural'                                               // cualquier voz *Neural de Edge funciona directo
-voice: {proveedor: 'edge', voz: 'es-MX-JorgeNeural', velocidad: '+15%', tono: '+2Hz'} // ajuste fino
+voice: {proveedor: 'edge', voz: 'es-MX-JorgeNeural', velocidad: '+15%', tono: '+2Hz'}
 ```
 
-Corre `npx morfeo voces --edge` para ver todos los alias listos (`roblox`, `edge-jorge`, `edge-dalia`, `edge-alvaro`, `edge-elvira`, `edge-tomas`, `edge-gonzalo`) o elígela directo en `npx morfeo estilo`. Si un video usa `estilo: 'roblox'` sin `voice`, Morfeo activa automáticamente `es-MX-JorgeNeural` (`+12%`).
+Corre `npx morfeo voces --edge` para ver los 14 alias listos (`roblox`, `edge-andrew`, `edge-brian`, `edge-ava`, `edge-emma`, `edge-jorge`, `edge-dalia`, `edge-alonso`, `edge-paloma`, `edge-alvaro`, `edge-elvira`, `edge-tomas`, `edge-gonzalo`). Si un video usa `estilo: 'roblox'` sin `voice`, Morfeo activa automáticamente `es-MX-JorgeNeural` (`+12%`). `edge-tts` se instala solo en `npx morfeo instalar` (o automáticamente la primera vez que lo usas).
 
-Morfeo instala `edge-tts` automáticamente en su entorno Python (tanto en `npx morfeo instalar` como la primera vez que lo usas). Además, al ser gratis, `previa` y `animatica` usan directamente la voz `edge` real sin sustituirla por voz de borrador.
+### Voces virales de TikTok (`tiktok`) — las voces clásicas de TikTok en español e inglés
+
+```js
+voice: 'tiktok'                                                           // es_mx_002 (la clásica voz masculina viral de TikTok México)
+voice: 'tiktok-julio'                                                     // es_male_m3 (narrador latino)
+voice: 'tiktok-mujer'                                                     // es_female_f6 (femenina en español)
+voice: 'tiktok-es'                                                        // es_002 (España)
+voice: 'tiktok-ghostface'                                                 // en_us_ghostface (terror / Scream)
+voice: {proveedor: 'tiktok', voz: 'es_mx_002', tempo: 1.12}               // con ajuste de tempo opcional
+```
+
+Corre `npx morfeo voces --tiktok` para ver los 15 alias disponibles (`tiktok`, `tiktok-mx`, `tiktok-es`, `tiktok-julio`, `tiktok-mujer`, `tiktok-joven`, `tiktok-mama`, `tiktok-jessie`, `tiktok-narrador`, `tiktok-comedia`, `tiktok-emocion`, `tiktok-ghostface`, `tiktok-stitch`, `tiktok-rocket`, `tiktok-cody`). También puedes elegirlas directo en `npx morfeo estilo`.
 
 ## ElevenLabs, OpenAI o tu servicio
 
