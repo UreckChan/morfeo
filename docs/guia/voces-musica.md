@@ -62,7 +62,22 @@ voice: {proveedor: 'tiktok', voz: 'es_mx_002', tempo: 1.12}               // con
 
 Corre `npx morfeo voces --tiktok` para ver los 15 alias disponibles (`tiktok`, `tiktok-mx`, `tiktok-es`, `tiktok-julio`, `tiktok-mujer`, `tiktok-joven`, `tiktok-mama`, `tiktok-jessie`, `tiktok-narrador`, `tiktok-comedia`, `tiktok-emocion`, `tiktok-ghostface`, `tiktok-stitch`, `tiktok-rocket`, `tiktok-cody`). También puedes elegirlas directo en `npx morfeo estilo`.
 
-## ElevenLabs, OpenAI o tu servicio
+## ElevenLabs (API, CLI con OAuth o MCP), OpenAI o tu servicio
+
+Morfeo soporta **tres formas de conectar ElevenLabs**, según cómo prefieras trabajar:
+
+1. **Por API key (directo en `npx morfeo render`):** pon `ELEVENLABS_API_KEY=...` en el archivo `.env` de tu proyecto.
+2. **Por ElevenLabs CLI (OAuth en el navegador, sin copiar API keys):**
+   ```bash
+   npm install -g @elevenlabs/cli        # o en Mac: brew install elevenlabs/tap/elevenlabs
+   elevenlabs auth login                 # abre el navegador e inicia sesión
+   ```
+   En tu guion usa `voice: {proveedor: 'elevenlabs', modo: 'cli', voz: 'TU_VOICE_ID', modelo: 'eleven_v4', tempo: 1.15}` (o simplemente omite `ELEVENLABS_API_KEY` en `.env` y Morfeo usará tu sesión de CLI automáticamente).
+3. **Por ElevenLabs MCP (`https://api.elevenlabs.io/v1/mcp`):** conecta el servidor remoto oficial en Antigravity, Claude Code y Codex con un solo comando:
+   ```bash
+   npx morfeo mcp elevenlabs
+   ```
+   (También funciona en Claude Desktop, ChatGPT y Grok Build añadiendo el conector remoto `https://api.elevenlabs.io/v1/mcp`). Con MCP conectado, tu agente puede listar voces, generar los `.mp3` directamente (aprovechando descuentos vigentes de MCP) y pasarlos a Morfeo en cada escena con `audio: './...'`.
 
 Para elegir voz en ElevenLabs sin buscar a mano:
 

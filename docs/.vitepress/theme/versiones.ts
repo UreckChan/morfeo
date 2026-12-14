@@ -10,6 +10,13 @@ export type Version = {
 
 export const VERSIONES: Version[] = [
 	{
+		v: '5.5.1',
+		fecha: '2026-12-14',
+		titulo: 'ElevenLabs por MCP y CLI (OAuth sin API key)',
+		resumen: 'Nuevo comando morfeo mcp elevenlabs para conectar ElevenLabs MCP en Antigravity, Claude Code y Codex, más soporte nativo para @elevenlabs/cli (elevenlabs auth login) sin copiar API keys.',
+		tipo: 'arreglo',
+	},
+	{
 		v: '5.5.0',
 		fecha: '2026-12-14',
 		titulo: 'Partidos en vivo, 7 estilos (incl. Roblox), expresiones/ropa y voces gratis Edge + TikTok',

@@ -15,6 +15,14 @@ npm install morfeo@latest
 <Versiones enlaces="misma" />
 </div>
 
+## 5.5.1 {#v5-5-1}
+
+<p class="fecha-version">14 de diciembre de 2026</p>
+
+- **ElevenLabs por API, CLI (OAuth) y MCP:**
+  - Nuevo comando `npx morfeo mcp elevenlabs` (alias `morfeo conectar elevenlabs`, `--solo antigravity|claude|codex`): configura automáticamente `https://api.elevenlabs.io/v1/mcp` en **Antigravity**, **Claude Code** y **Codex** sin tocar tus otros servidores MCP, y muestra las instrucciones para **Claude Desktop**, **ChatGPT** y **Grok Build**.
+  - Soporte nativo para **ElevenLabs CLI** (`@elevenlabs/cli` + `elevenlabs auth login`, sin copiar API keys en `.env`): usa `modo: 'cli'` o `proveedor: 'elevenlabs-cli'` (o se usa automáticamente si no hay `ELEVENLABS_API_KEY`). [Voces y música](/guia/voces-musica)
+
 ## 5.5.0 {#v5-5-0}
 
 <p class="fecha-version">14 de diciembre de 2026</p>
