@@ -10,6 +10,13 @@ export type Version = {
 
 export const VERSIONES: Version[] = [
 	{
+		v: '5.8.0',
+		fecha: '2026-12-15',
+		titulo: 'Morfeo estudio: edita música y textos en el navegador',
+		resumen: 'Vuelve morfeo studio, ahora como editor: cambia, mueve y recorta la música de fondo, agrega tu canción, arrastra o reescribe textos, genera el audio y renderiza. Los cambios quedan en ajustes/<id>.json sin tocar el guion. La placa dorada ya no corta los textos largos.',
+		tipo: 'menor',
+	},
+	{
 		v: '5.7.0',
 		fecha: '2026-12-15',
 		titulo: '37 peinados, caras más expresivas, nuevas ropas (varsity, kimono, gabardina…), 84 jugadas y 28 festejos icónicos',

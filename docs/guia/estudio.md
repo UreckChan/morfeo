@@ -62,6 +62,14 @@ npx morfeo animatica mi-video              # todo el video a 1/3 de tamaño + su
 npx morfeo render mi-video --escenas 5-6   # corregiste una toma: rehaz solo esas escenas
 ```
 
+## Retoques a mano
+
+```bash
+npx morfeo studio mi-video
+```
+
+Cambia la música, mueve o corrige un texto y renderiza desde el navegador. Ver [Editar a mano en el estudio](./editor).
+
 ## Revisión automática
 
 ```bash

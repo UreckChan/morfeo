@@ -21,6 +21,7 @@ console.log(hechos); // [{id, mp4, jpg, segundos}]
 |---|---|
 | `render({proyecto, ids, todos, log, alProgreso})` | Genera videos. Devuelve `[{id, mp4, jpg, segundos}]` |
 | `preparar({proyecto, ids})` | Solo voz, música y tiempos (sin video) |
+| `studio({proyecto, id, puerto, abrir})` | Abre el [estudio](../guia/editor). Devuelve `{url, cerrar}` |
 | `lista({proyecto})` | `[{id, titulo, hecho}]` |
 | `instalar({si, whisper})` / `doctor()` | Preparar o revisar la computadora |
 | `guionConIA({tema \| texto, estilo, imagenes, duracion, idioma, tono, voz})` | Video escrito por Claude |

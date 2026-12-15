@@ -15,6 +15,23 @@ npm install morfeo@latest
 <Versiones enlaces="misma" />
 </div>
 
+## 5.8.0 {#v5-8-0}
+
+<p class="fecha-version">15 de diciembre de 2026</p>
+
+Vuelve `morfeo studio`, ahora como editor: los últimos retoques se hacen en el navegador. Ver [la guía](/guia/editor).
+
+<figure><img src="/img/v58-estudio-textos.jpg" alt="Morfeo estudio 5.8.0: video al centro, opciones a la derecha y línea de tiempo con escenas, voz y música" loading="lazy" style="width:100%;border-radius:12px"><figcaption>Novedades 5.8.0: Morfeo estudio</figcaption></figure>
+
+- **Música:** elige una generada, agrega tu canción o quítala; muévela y recórtala en la línea de tiempo, y ajusta su
+  volumen en todo el video o desde una escena.
+- **Textos:** arrastra rótulos, capas, títulos y subtítulos sobre el video, y reescribe rótulos y capas de texto.
+- **Audio y render:** genera la voz (final o de borrador) y renderiza con avance y botón de cancelar. Una voz de pago
+  siempre espera tu confirmación con los caracteres exactos.
+- **Tu guion no se toca:** los cambios quedan en `ajustes/<id>.json` y también los usan `render`, `animatica` y `revisar`.
+- **Arreglo:** la placa dorada (`rotuloEstilo: 'placa'` y la capa `fecha`) cortaba la última letra de los textos largos;
+  ahora se achica hasta que caben.
+
 ## 5.7.0 {#v5-7-0}
 
 <p class="fecha-version">15 de diciembre de 2026</p>

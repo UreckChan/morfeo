@@ -103,6 +103,7 @@ npx morfeo render cachalote
 | `morfeo instalar` / `doctor` | Prepara o revisa la computadora |
 | `morfeo lista` | Videos del proyecto y cuáles ya están hechos |
 | `morfeo render [id...]` | Genera los que faltan (`--todos`, `--escenas 3-4`, `--nivel detallado\|ultra`) |
+| `morfeo studio [id]` | Editor en el navegador: música de fondo, textos, audio y render |
 | `morfeo animatica <id>` / `previa <id>` | Versión chica para revisar tomas, o las dos primeras escenas |
 | `morfeo guion "tema"` | Claude escribe un video (`--estilo serie`, `--imagenes`, `--desde guion.txt`) |
 | `morfeo estilos` | Lista los estilos visuales |

@@ -31,6 +31,7 @@ npx morfeo <comando> [opciones]
 | `estilo` | Abre la página para crear tu estilo (guarda `estilo.json`). `--desde https://tusitio.com` toma los colores y la letra de tu web |
 | `voces` | Las voces gratis; `--elevenlabs` lista las más usadas de su biblioteca en español con su ID (`--acento mexicano`, `--genero mujer`, `--muestras 5` genera una muestra de cada una; `--tono nervioso`, `--edad joven`, `--uso personajes`, `--buscar "texto"`, `--detalle`) |
 | `previa <id>` | Solo el gancho (~8 s) para aprobarlo, con la voz gratis de borrador. `--hasta 5`, `--voz-final` |
+| `studio [id]` | Editor en el navegador: música, audio, textos y render. `--puerto 4000`, `--sin-abrir`. Ver [Editar a mano en el estudio](../guia/editor) |
 | `animatica <id>` | Todo el video a 1/3 de tamaño (más rápido) y su hoja, con la voz gratis de borrador, para aprobar tomas y ritmo antes del render final. `--voz-final` |
 | `instalar` | Prepara la computadora: Python, voces, navegador y Whisper (opcional). `--si`, `--whisper`, `--sin-whisper` |
 | `doctor` | Revisa qué está instalado y qué falta |

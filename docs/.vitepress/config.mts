@@ -84,6 +84,7 @@ export default defineConfig({
 					{text: 'Instalación', link: '/guia/empezar'},
 					{text: 'Tu primer video', link: '/guia/primer-video'},
 					{text: 'Del tema al reel terminado', link: '/guia/estudio'},
+					{text: 'Editar a mano en el estudio', link: '/guia/editor'},
 					{text: 'Publicar todos los días', link: '/guia/publicar'},
 					{text: 'Preguntas frecuentes', link: '/guia/preguntas'},
 				],

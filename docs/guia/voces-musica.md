@@ -136,6 +136,8 @@ music: false                                                         // sin mús
 La música baja sola cuando habla la voz. Tu pista se repite si es corta y termina con un fundido. La música generada
 es distinta en cada video (tono, tempo y melodía) aunque compartan estilo, y no tiene derechos de autor.
 
+Para elegirla, moverla y recortarla escuchando el video, usa el [estudio](./editor).
+
 Alias en el config: `musicas: {intro: {archivo: './musica/intro.mp3', volumen: 0.8}}`.
 
 ## Efectos por acción
