@@ -10,6 +10,13 @@ export type Version = {
 
 export const VERSIONES: Version[] = [
 	{
+		v: '5.6.0',
+		fecha: '2026-12-15',
+		titulo: 'Lip-sync real, zoom a rostros, pantallas 2D vivas, modo terror, dinamismo viral y caja de herramientas IA',
+		resumen: 'Lip-sync por visemas en español desde Whisper (3D y 2D) + zoom automático al rostro (rostro, terror-zoom); pantallas 2D animadas a 384 px en teles y monitores (noticiero 2D hablando, talk show, gamer stream, editor NLE, código vivo, CCTV, terror + pantallas propias); estilo y fórmula terror, mundoHistoria y reparto visual consistente; 2 estilos virales nuevos (papel y sombra), energia viral/extrema, 3 transiciones rápidas, capas hotspot/pip/avatar-esquina, 8 nuevos rótulos + 5 subtítulos y comando morfeo capacidades.',
+		tipo: 'menor',
+	},
+	{
 		v: '5.5.1',
 		fecha: '2026-12-14',
 		titulo: 'ElevenLabs por MCP y CLI (OAuth sin API key)',

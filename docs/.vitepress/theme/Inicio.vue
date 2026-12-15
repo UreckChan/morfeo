@@ -1,13 +1,26 @@
 <script setup lang="ts">
-import {onMounted, onBeforeUnmount, ref} from 'vue';
+import {computed, onMounted, onBeforeUnmount, ref} from 'vue';
 import {withBase} from 'vitepress';
 import Icono from './Icono.vue';
 import Versiones from './Versiones.vue';
 import Apoyo from './Apoyo.vue';
+import DonarModal from './DonarModal.vue';
 import {VERSIONES} from './versiones';
 
 const actual = VERSIONES[0].v;
 const b = (p: string) => withBase(p);
+const modalDonar = ref(false);
+
+// Prompt animado en la portada (muestra cómo se pide cualquier video con una frase)
+const PROMPTS = [
+	'Hazme un relato de terror a las 3 AM con zoom al rostro y cámara CCTV…',
+	'Crea un explicador estilo papel con stickers sobre cómo funciona el Wi-Fi…',
+	'Narra un partido de Fórmula 1 con marcador TV y rebase en la última vuelta…',
+	'Haz un storytime estilo Roblox sobre el origen secreto de Minecraft…',
+	'Crea un video claroscuro viral con subtítulos cinéticos y hotspots 3D…',
+];
+const promptTexto = ref(PROMPTS[0]);
+let relojPrompt: ReturnType<typeof setInterval> | undefined;
 
 // el titular se "dice" palabra por palabra, como los subtítulos de Morfeo
 const TITULAR = ['Escribe', 'el', 'guion.', 'Morfeo', 'hace', 'el', 'video.'];
@@ -93,34 +106,54 @@ function elegirLook(id: string) {
 }
 
 const ESTILOS = [
-	{nombre: 'maqueta', desc: 'Explicadores en un diorama 3D low-poly', clip: 'diorama'},
-	{nombre: '3d', desc: 'Objetos y mundos 3D con cámara que viaja', clip: 'maqueta'},
-	{nombre: 'mesa', desc: 'Objetos sobre una mesa con luz cálida', clip: 'calido'},
-	{nombre: 'explicativo', desc: 'Papel claro, titulares y terminal', clip: 'editorial'},
-	{nombre: 'serie', desc: 'Personaje recurrente con HUD y días', clip: 'streamer'},
-	{nombre: 'datos-curiosos', desc: 'Fondo oscuro, texto grande y objetos', img: 'datos-curiosos'},
-	{nombre: 'documental', desc: 'Fotos, mapas y fuentes con calma', img: 'documental'},
-	{nombre: 'ilustrado', desc: 'Escenarios 2D con paralaje', img: 'ilustrado'},
-	{nombre: 'historia', desc: 'Relatos con personajes y escenarios', img: 'historia'},
-	{nombre: 'infografia', desc: 'Datos, barras y comparaciones', img: 'infografia'},
-	{nombre: 'caricatura', desc: 'Personajes 2D con cara y ropa', img: 'estilo-caricatura'},
-	{nombre: 'corporativo', desc: 'Gráficas, indicadores y procesos', img: 'estilo-corporativo'},
-	{nombre: 'pizarra', desc: 'Trazo de plumón sobre pizarrón', img: 'estilo-pizarra'},
-	{nombre: 'datos', desc: 'Números grandes que cuentan solos', img: 'estilo-datos'},
-	{nombre: 'linea', desc: 'Blanco sobre negro, íconos que se dibujan', img: 'estilo-linea'},
-	{nombre: 'minimal', desc: 'Oscuro, limpio y directo', img: 'estilo-minimal'},
-	{nombre: 'tech', desc: 'Vitrina oscura: el producto y sus datos', clip: 'estilo-tech'},
-	{nombre: 'leyenda', desc: 'Vitrina dorada con placa: historias de objetos', clip: 'estilo-leyenda'},
-	{nombre: 'estante', desc: 'Estante de madera, placa y mascota', clip: 'estilo-estante'},
-	{nombre: 'halo', desc: 'Un objeto grande con luz de borde y halo', img: 'estilo-halo'},
-	{nombre: 'juego', desc: 'Retos con rayos de sol y colores de dulce', img: 'estilo-juego-v'},
-	{nombre: 'deportivo', desc: 'Transmisión deportiva con rótulo editorial y marcador', img: 'estilo-deportivo'},
-	{nombre: 'esports', desc: 'Arena competitiva neón para torneos y F1', img: 'estilo-esports'},
-	{nombre: 'cultural', desc: 'Papel crema, Playfair Display y placas de museo', img: 'estilo-cultural'},
-	{nombre: 'roblox', desc: 'Storytime viral con personajes de bloques y sticker', img: 'estilo-roblox'},
-	{nombre: 'viral', desc: 'Palabra gigante rotativa con contorno y cintas', img: 'estilo-viral'},
-	{nombre: 'noir', desc: 'Misterio en carbón, grano de cine y periódico', img: 'estilo-noir'},
-	{nombre: 'blueprint', desc: 'Plano técnico CAD en azul marino y cian', img: 'estilo-blueprint'},
+	{nombre: 'terror', desc: 'Relatos nocturnos, grano de cine y subtítulos temblorosos', img: 'estilo-terror', cat: 'historias'},
+	{nombre: 'papel', desc: 'Collage táctil punteado con stickers recortados y sombra dura', img: 'estilo-papel', cat: 'virales'},
+	{nombre: 'sombra', desc: 'Claroscuro obsidiana con halo neón y subtítulos cinéticos', img: 'estilo-sombra', cat: 'virales'},
+	{nombre: 'roblox', desc: 'Storytime viral con personajes de bloques y sticker', img: 'estilo-roblox', cat: 'virales'},
+	{nombre: 'viral', desc: 'Palabra gigante rotativa con contorno y cintas', img: 'estilo-viral', cat: 'virales'},
+	{nombre: 'deportivo', desc: 'Transmisión deportiva con rótulo editorial y marcador', img: 'estilo-deportivo', cat: 'deportes'},
+	{nombre: 'esports', desc: 'Arena competitiva neón para torneos y F1', img: 'estilo-esports', cat: 'deportes'},
+	{nombre: 'noir', desc: 'Misterio en carbón, grano de cine y periódico', img: 'estilo-noir', cat: 'historias'},
+	{nombre: 'blueprint', desc: 'Plano técnico CAD en azul marino y cian', img: 'estilo-blueprint', cat: 'datos'},
+	{nombre: 'cultural', desc: 'Papel crema, Playfair Display y placas de museo', img: 'estilo-cultural', cat: 'historias'},
+	{nombre: 'maqueta', desc: 'Explicadores en un diorama 3D low-poly', clip: 'diorama', cat: '3d'},
+	{nombre: '3d', desc: 'Objetos y mundos 3D con cámara que viaja', clip: 'maqueta', cat: '3d'},
+	{nombre: 'mesa', desc: 'Objetos sobre una mesa con luz cálida', clip: 'calido', cat: '3d'},
+	{nombre: 'explicativo', desc: 'Papel claro, titulares y terminal', clip: 'editorial', cat: 'datos'},
+	{nombre: 'serie', desc: 'Personaje recurrente con HUD y días', clip: 'streamer', cat: 'historias'},
+	{nombre: 'datos-curiosos', desc: 'Fondo oscuro, texto grande y objetos', img: 'datos-curiosos', cat: 'virales'},
+	{nombre: 'documental', desc: 'Fotos, mapas y fuentes con calma', img: 'documental', cat: 'historias'},
+	{nombre: 'ilustrado', desc: 'Escenarios 2D con paralaje', img: 'ilustrado', cat: 'historias'},
+	{nombre: 'historia', desc: 'Relatos con personajes y escenarios', img: 'historia', cat: 'historias'},
+	{nombre: 'infografia', desc: 'Datos, barras y comparaciones', img: 'infografia', cat: 'datos'},
+	{nombre: 'caricatura', desc: 'Personajes 2D con cara y ropa', img: 'estilo-caricatura', cat: 'virales'},
+	{nombre: 'corporativo', desc: 'Gráficas, indicadores y procesos', img: 'estilo-corporativo', cat: 'datos'},
+	{nombre: 'pizarra', desc: 'Trazo de plumón sobre pizarrón', img: 'estilo-pizarra', cat: 'datos'},
+	{nombre: 'datos', desc: 'Números grandes que cuentan solos', img: 'estilo-datos', cat: 'datos'},
+	{nombre: 'linea', desc: 'Blanco sobre negro, íconos que se dibujan', img: 'estilo-linea', cat: 'datos'},
+	{nombre: 'minimal', desc: 'Oscuro, limpio y directo', img: 'estilo-minimal', cat: 'datos'},
+	{nombre: 'tech', desc: 'Vitrina oscura: el producto y sus datos', clip: 'estilo-tech', cat: '3d'},
+	{nombre: 'leyenda', desc: 'Vitrina dorada con placa: historias de objetos', clip: 'estilo-leyenda', cat: 'deportes'},
+	{nombre: 'estante', desc: 'Estante de madera, placa y mascota', clip: 'estilo-estante', cat: '3d'},
+	{nombre: 'halo', desc: 'Un objeto grande con luz de borde y halo', img: 'estilo-halo', cat: '3d'},
+	{nombre: 'juego', desc: 'Retos con rayos de sol y colores de dulce', img: 'estilo-juego-v', cat: 'virales'},
+];
+const FILTROS_ESTILO = [
+	{id: 'todos', nombre: 'Todos (31)'},
+	{id: 'virales', nombre: 'Virales'},
+	{id: 'historias', nombre: 'Terror e Historias'},
+	{id: '3d', nombre: '3D y Maqueta'},
+	{id: 'deportes', nombre: 'Deportes'},
+	{id: 'datos', nombre: 'Datos y Tech'},
+];
+const filtroEstilo = ref('todos');
+const estilosFiltrados = computed(() => (filtroEstilo.value === 'todos' ? ESTILOS : ESTILOS.filter((e) => e.cat === filtroEstilo.value)));
+
+const NOVEDADES_56 = [
+	{tag: 'LIP-SYNC + ZOOM', titulo: 'Rostros que gesticulan cada palabra', texto: 'Visemas en español (A/E/O/M/F/L) sincronizados con Whisper + primer plano automático `plano: \'rostro\'` y `\'terror-zoom\'` en los 97 ambientes.'},
+	{tag: 'PANTALLAS 2D VIVAS', titulo: 'Teles y monitores que sí se mueven', texto: 'Presentadores 2D hablando en noticieros y talk shows, gamer streams con facecam, código con scroll, editor NLE, CCTV nocturno y tele embrujada.'},
+	{tag: 'TERROR E HISTORIAS', titulo: 'Primero el mundo, luego la historia', texto: 'Define reglas y atmósfera en `mundoHistoria`, fija la ropa y cara en `reparto` sin perder continuidad, y usa la fórmula `terror` con rehooks.'},
+	{tag: 'DINAMISMO VIRAL', titulo: 'Ritmo de 1.3 s y capas de retención', texto: 'Activa `energia: \'viral\'` o `\'extrema\'`, suma `hotspot`, `pip`, `avatar-esquina`, 35 rótulos (`rotuloEstilo: \'auto\'`) y 17 subtítulos (`sticker`, `cinetico`, `terror`).'},
 ];
 
 const LUGARES = [
@@ -223,6 +256,18 @@ onMounted(() => {
 			i = (i + 1) % (TITULAR.length + 4); // pausa al final
 			palabra.value = i < TITULAR.length ? i : -1;
 		}, 520);
+		let pi = 0;
+		let ci = 0;
+		relojPrompt = setInterval(() => {
+			const objetivo = PROMPTS[pi];
+			ci++;
+			if (ci <= objetivo.length) {
+				promptTexto.value = objetivo.slice(0, ci);
+			} else if (ci > objetivo.length + 28) {
+				pi = (pi + 1) % PROMPTS.length;
+				ci = 0;
+			}
+		}, 48);
 	}
 	observador = new IntersectionObserver(
 		(entradas) => {
@@ -238,6 +283,7 @@ onMounted(() => {
 });
 onBeforeUnmount(() => {
 	clearInterval(reloj);
+	clearInterval(relojPrompt);
 	clearInterval(rotaLooks);
 	observador?.disconnect();
 });
@@ -263,15 +309,20 @@ onBeforeUnmount(() => {
 					</template>
 				</h1>
 				<p class="bajada">
-					Videos verticales animados desde código. Tú escribes las escenas; Morfeo pone la voz, la música, los subtítulos, las animaciones y la miniatura. Para Shorts, TikTok y Reels.
+					El motor programable de videos verticales animados para <b>Antigravity</b>, <b>Claude Code</b> y <b>Codex</b>. Tú escribes la idea; Morfeo pone el mundo 3D, lip-sync, pantallas 2D vivas, voz, música, subtítulos y miniatura.
 				</p>
+				<div class="prompt-vivo" aria-label="Ejemplo de instrucción a tu IA">
+					<span class="prompt-ico">✦</span>
+					<span class="prompt-txt">{{ promptTexto }}<i class="prompt-cur" /></span>
+				</div>
 				<div class="acciones">
-					<a :href="b('/guia/empezar')" class="boton principal">Empezar <Icono nombre="flecha" /></a>
+					<button type="button" class="boton principal" @click="modalDonar = true">Instalar gratis <Icono nombre="flecha" /></button>
 					<button class="comando" type="button" @click="copiar" :aria-label="`Copiar: ${comando}`">
 						<span class="prompt">$</span>
 						<code>{{ comando }}</code>
 						<span class="copiar"><Icono :nombre="copiado ? 'listo' : 'copiar'" /></span>
 					</button>
+					<button type="button" class="boton-apoyo-mini" @click="modalDonar = true">☕ Apoyar</button>
 				</div>
 				<div class="cuentas">
 					<a :href="NPM" target="_blank" rel="noopener" class="cuenta">
@@ -284,12 +335,12 @@ onBeforeUnmount(() => {
 					</a>
 				</div>
 				<ul class="datos">
-					<li><b>28</b><span>estilos</span></li>
-					<li><b>10</b><span>looks de render</span></li>
-					<li><b>97</b><span>lugares, y los tuyos</span></li>
-					<li><b>5</b><span>guías para tu IA</span></li>
+					<li><b>31</b><span>estilos virales</span></li>
+					<li><b>97</b><span>mundos 3D</span></li>
+					<li><b>35</b><span>estilos de rótulo</span></li>
+					<li><b>28</b><span>fórmulas probadas</span></li>
 				</ul>
-				<p class="gratis"><b>Gratis</b>, incluso para uso comercial.</p>
+				<p class="gratis"><b>100 % gratis</b> (como en itch.io: sin suscripción, apoya solo si quieres). Incluso para uso comercial.</p>
 			</div>
 
 			<div class="escenario" aria-hidden="true">
@@ -445,17 +496,72 @@ onBeforeUnmount(() => {
 			</div>
 		</section>
 
+		<!-- NOVEDADES 5.6 + COMPARATIVA TRANSPARENTE -->
+		<section class="bloque novedades-56">
+			<div class="encabezado fila-enc">
+				<div>
+					<p class="ceja">Nuevo en v5.6</p>
+					<h2>Dinamismo de video viral, sin pagar packs cerrados.</h2>
+					<p class="sub-enc">Rostros con lip-sync real, teles y monitores con programas 2D animados, modo terror con biblia de mundo y una caja de herramientas abierta que tu IA puede extender.</p>
+				</div>
+				<a :href="b('/historial#v5-6-0')" class="enlace">Ver todo lo de 5.6 <Icono nombre="flecha" /></a>
+			</div>
+			<div class="novedades-grid">
+				<div v-for="n in NOVEDADES_56" :key="n.tag" class="nov-card">
+					<span class="nov-tag">{{ n.tag }}</span>
+					<h3>{{ n.titulo }}</h3>
+					<p>{{ n.texto }}</p>
+				</div>
+			</div>
+			<div class="comparativa">
+				<div class="comp-card">
+					<span class="comp-sub">Editor freelance</span>
+					<b>$300–$1,000 / mes</b>
+					<ul>
+						<li>Entregas lentas y costos recurrentes</li>
+						<li>Cambiar un dato cuesta otra revisión</li>
+						<li>Sin escalabilidad diaria</li>
+					</ul>
+				</div>
+				<div class="comp-card">
+					<span class="comp-sub">Packs de prompts de pago</span>
+					<b>$15–$30 USD</b>
+					<ul>
+						<li>Plantillas cerradas sobre Remotion</li>
+						<li>Sin motor propio ni 97 sets 3D listos</li>
+						<li>Sin lip-sync ni pantallas 2D animadas</li>
+					</ul>
+				</div>
+				<div class="comp-card pro">
+					<span class="comp-badge">GRATIS · MOTOR PROPIO</span>
+					<span class="comp-sub">Morfeo v{{ actual }}</span>
+					<b>$0 USD <small>(apoyo opcional)</small></b>
+					<ul>
+						<li>31 estilos, 97 mundos 3D, 35 rótulos y 21 pantallas 2D</li>
+						<li>Voces gratis (Edge/TikTok/Kokoro) + ElevenLabs MCP</li>
+						<li>Caja de herramientas abierta (`npx morfeo capacidades`)</li>
+					</ul>
+					<button type="button" class="boton principal comp-btn" @click="modalDonar = true">Instalar gratis ahora <Icono nombre="flecha" /></button>
+				</div>
+			</div>
+		</section>
+
 		<!-- ESTILOS -->
 		<section class="bloque">
 			<div class="encabezado fila-enc">
 				<div>
 					<p class="ceja">Estilos</p>
-					<h2>Veintiocho estilos, y los tuyos.</h2>
+					<h2>Treinta y un estilos, y los tuyos.</h2>
 				</div>
 				<a :href="b('/guia/estilos')" class="enlace">Ver todos los estilos <Icono nombre="flecha" /></a>
 			</div>
+			<div class="filtros-estilo" role="tablist" aria-label="Filtrar estilos por categoría">
+				<button v-for="f in FILTROS_ESTILO" :key="f.id" type="button" :class="['filtro-pill', {activo: filtroEstilo === f.id}]" @click="filtroEstilo = f.id">
+					{{ f.nombre }}
+				</button>
+			</div>
 			<div class="tira" ref="tira">
-				<a v-for="e in ESTILOS" :key="e.nombre" :href="b('/guia/estilos')" class="tarjeta-estilo">
+				<a v-for="e in estilosFiltrados" :key="e.nombre" :href="b('/guia/estilos')" class="tarjeta-estilo">
 					<div class="marco">
 						<video v-if="e.clip" :src="b(`/clips/${e.clip}.mp4`)" :poster="b(`/clips/${e.clip}.jpg`)" muted loop playsinline preload="none" />
 						<img v-else :src="b(`/img/${e.img}.jpg`)" :alt="`Estilo ${e.nombre}`" loading="lazy" />
@@ -596,6 +702,8 @@ onBeforeUnmount(() => {
 		<section class="bloque apoyo-bloque">
 			<Apoyo variante="grande" />
 		</section>
+
+		<DonarModal :abierto="modalDonar" @cerrar="modalDonar = false" />
 	</div>
 </template>
 
@@ -1824,6 +1932,190 @@ section {
 	}
 	.codigo pre {
 		font-size: 12px;
+	}
+}
+
+/* 5.6: Prompt animado en portada, botón apoyar, tarjetas de novedades, comparativa y filtros de estilo */
+.prompt-vivo {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin: 18px 0 16px;
+	padding: 12px 16px;
+	border-radius: 14px;
+	border: 1.5px solid var(--m-linea-fuerte);
+	background: color-mix(in srgb, var(--m-panel) 88%, transparent);
+	font-size: 14px;
+	color: var(--m-tinta);
+	min-height: 48px;
+}
+.prompt-ico {
+	color: #f5b70a;
+	font-size: 16px;
+	flex: none;
+}
+.prompt-txt {
+	line-height: 1.35;
+}
+.prompt-cur {
+	display: inline-block;
+	width: 2px;
+	height: 1em;
+	background: var(--m-acento, #6366f1);
+	margin-left: 3px;
+	vertical-align: -2px;
+	animation: parpadeoCur 0.9s steps(2) infinite;
+}
+@keyframes parpadeoCur {
+	50% {
+		opacity: 0;
+	}
+}
+.boton-apoyo-mini {
+	height: 48px;
+	padding: 0 16px;
+	border-radius: 12px;
+	border: 1.5px solid color-mix(in srgb, #ffdd00 55%, var(--m-linea-fuerte));
+	background: color-mix(in srgb, #ffdd00 14%, transparent);
+	color: var(--m-tinta);
+	font-weight: 800;
+	font-size: 14px;
+	cursor: pointer;
+	transition: transform 0.14s, background 0.18s;
+}
+.boton-apoyo-mini:hover {
+	transform: translateY(-1px);
+	background: color-mix(in srgb, #ffdd00 24%, transparent);
+}
+.novedades-grid {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 16px;
+	margin-top: 24px;
+}
+.nov-card {
+	border: 1px solid var(--m-linea-fuerte);
+	border-radius: 18px;
+	padding: 20px;
+	background: var(--m-panel);
+}
+.nov-tag {
+	display: inline-block;
+	font-family: var(--vp-font-family-mono);
+	font-size: 11px;
+	font-weight: 800;
+	letter-spacing: 0.08em;
+	color: #f5b70a;
+	margin-bottom: 8px;
+}
+.nov-card h3 {
+	margin: 0 0 8px !important;
+	font-family: var(--m-display);
+	font-size: 17px;
+	line-height: 1.25;
+}
+.nov-card p {
+	margin: 0 !important;
+	font-size: 13.5px;
+	line-height: 1.5;
+	color: var(--m-tenue);
+}
+.comparativa {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 18px;
+	margin-top: 28px;
+}
+.comp-card {
+	position: relative;
+	border: 1px solid var(--m-linea-fuerte);
+	border-radius: 20px;
+	padding: 24px;
+	background: var(--m-panel);
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+.comp-card.pro {
+	border: 2px solid #ffdd00;
+	background:
+		radial-gradient(80% 100% at 100% 0%, color-mix(in srgb, #ffdd00 14%, transparent), transparent 60%),
+		var(--m-panel);
+	box-shadow: 0 20px 50px -28px rgba(255, 221, 0, 0.45);
+}
+.comp-badge {
+	align-self: flex-start;
+	background: #ffdd00;
+	color: #1a1404;
+	font-family: var(--vp-font-family-mono);
+	font-size: 10.5px;
+	font-weight: 900;
+	letter-spacing: 0.08em;
+	padding: 3px 10px;
+	border-radius: 99px;
+}
+.comp-sub {
+	font-size: 13.5px;
+	font-weight: 700;
+	color: var(--m-tenue);
+}
+.comp-card b {
+	font-family: var(--m-display);
+	font-size: 26px;
+	letter-spacing: -0.02em;
+}
+.comp-card b small {
+	font-size: 13px;
+	font-weight: 600;
+	color: var(--m-tenue);
+}
+.comp-card ul {
+	margin: 6px 0 0 !important;
+	padding-left: 18px !important;
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	font-size: 13.5px;
+	color: var(--m-tenue);
+}
+.comp-btn {
+	margin-top: auto;
+	justify-content: center;
+}
+.filtros-estilo {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin: 14px 0 18px;
+}
+.filtro-pill {
+	padding: 7px 14px;
+	border-radius: 999px;
+	border: 1px solid var(--m-linea-fuerte);
+	background: var(--m-panel);
+	color: var(--m-tenue);
+	font-size: 13px;
+	font-weight: 700;
+	cursor: pointer;
+	transition: border-color 0.15s, color 0.15s, background 0.15s;
+}
+.filtro-pill:hover,
+.filtro-pill.activo {
+	border-color: var(--m-acento, #6366f1);
+	color: var(--m-tinta);
+	background: color-mix(in srgb, var(--m-acento, #6366f1) 16%, var(--m-panel));
+}
+@media (max-width: 960px) {
+	.novedades-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+	.comparativa {
+		grid-template-columns: 1fr;
+	}
+}
+@media (max-width: 560px) {
+	.novedades-grid {
+		grid-template-columns: 1fr;
 	}
 }
 </style>

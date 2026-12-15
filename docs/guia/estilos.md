@@ -1,5 +1,5 @@
 ---
-description: 'Los 28 estilos visuales de Morfeo para Shorts, TikTok y Reels: datos curiosos, documental, ilustrado, 3D, maqueta, deportivo, esports, cultural, roblox, viral, noir, blueprint y más.'
+description: 'Los 31 estilos visuales de Morfeo para Shorts, TikTok y Reels: terror, papel, sombra, roblox, deportivo, esports, cultural, viral, noir, blueprint, maqueta, 3D y más.'
 ---
 
 # Estilos
@@ -39,6 +39,9 @@ Se elige por video (`estilo: 'documental'`) o para todo el proyecto en `morfeo.c
 | ![](/img/estilo-viral.jpg) | **`viral`** | Humor 3D y escaladas absurdas: fondo limpio luminoso, una palabra gigante al centro con 5 colores rotativos y cintas inclinadas |
 | ![](/img/estilo-noir.jpg) | **`noir`** | Misterio y true crime: carbón profundo, haz de luz diagonal, grano de cine, acento carmesí, subtítulos `cine` y titulares `periodico` |
 | ![](/img/estilo-blueprint.jpg) | **`blueprint`** | Ingeniería y ciencia por dentro: azul marino CAD con cuadrícula cian, `Space Grotesk` + `JetBrains Mono` y rótulos en `recuadro` técnico |
+| ![](/img/estilo-terror.jpg) | **`terror`** | Relatos nocturnos, creepypastas y misterio: grano de cine, viñeta intensa, rótulos `terror` / `susurro` / `cinta-vhs` y subtítulos temblorosos (`mundoHistoria` + `reparto`) |
+| ![](/img/estilo-papel.jpg) | **`papel`** | Collage táctil sobre papel punteado crema: stickers recortados con borde negro y sombra dura (`burbuja`, `pip`, `avatar-esquina`) |
+| ![](/img/estilo-sombra.jpg) | **`sombra`** | Claroscuro viral en obsidiana con halo carmesí/neón, subtítulos `cinetico`, `hotspot` y cortes de alto impacto (`zoom-golpe`) |
 
 </div>
 

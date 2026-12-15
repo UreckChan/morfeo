@@ -15,6 +15,32 @@ npm install morfeo@latest
 <Versiones enlaces="misma" />
 </div>
 
+## 5.6.0 {#v5-6-0}
+
+<p class="fecha-version">15 de diciembre de 2026</p>
+
+Salto completo en narrativa, realismo visual y dinamismo viral: personajes que gesticulan cada palabra, teles y monitores con programas 2D animados, modo historias/terror, capas virales y una capa de IA abierta que crea nuevas herramientas dentro del proyecto.
+
+<figure><img src="/img/v56-narrativa-pantallas.jpg" alt="Morfeo 5.6: zoom al rostro con lip-sync, pantallas 2D animadas y estilos terror, papel y sombra" loading="lazy" style="width:100%;border-radius:12px"><figcaption>Novedades 5.6: primer plano con lip-sync, pantallas 2D vivas (noticiero, CCTV, stream, show), <code>terror</code>, <code>papel</code> y <code>sombra</code></figcaption></figure>
+
+- **Lip-sync real por visemas + zoom automático al rostro:**
+  - Los personajes 3D (redondo, estilizado, bloques/Roblox, chibi) y 2D ahora mueven la boca sincronizada palabra por palabra con Whisper (`A/E/O/M/F/L`, dientes, labios redondeados, énfasis de cejas, cabeza y gestos de manos).
+  - Nuevos planos automáticos en todos los 97 ambientes: `plano: 'rostro'` (alias `'cara'`, `'primer-plano'`), `'terror-zoom'` (acercamiento lento de suspenso) y `'rostro-rapido'`.
+- **Pantallas 2D animadas a 384 px en teles, monitores y laptops 3D:**
+  - Quien aparece en la tele ahora es un **personaje 2D animado hablando y parpadeando** (`noticias` con presentador 2D + titular editable, `show` talk show con 2 conductores, `stream` gamer con facecam 2D + juego + chat, `videollamada` con 4 rostros 2D).
+  - Nuevas pantallas de trabajo y suspenso: `codigo` con scroll continuo y terminal, `edicion` (timeline NLE con cabezal y barras VU), `cctv` (cámara nocturna con sombra), `terror` (estática + silueta 2D + `03:33`) y `alerta` (emergencia EAS).
+  - **Pantallas propias (`pantallas` en `morfeo.config.mjs`):** crea tus propios renderers Canvas 2D para cualquier tele o monitor 3D.
+- **Modo Historias y Terror (`estilo: 'terror'`, `formula: 'terror'`, `mundoHistoria`, `reparto` visual):**
+  - Diseña primero las reglas y atmósfera del mundo (`mundoHistoria: {reglas, atmosfera: 'terror', hora: 2}`) y los personajes fijos en `reparto` (voz + ropa/rasgos 3D) para mantener 100 % consistencia entre escenas.
+  - Nueva fórmula `terror` (28 fórmulas en total) con gancho *In Medias Res*, Regla de Tres, rehook a media historia y cierre en bucle.
+- **Dinamismo viral y variedad real de textos (31 estilos, 35 rótulos, 17 subtítulos):**
+  - Dos estilos virales nuevos: **`papel`** (collage táctil punteado con stickers recortados) y **`sombra`** (claroscuro obsidiana/neón de alto contraste).
+  - Propiedad `energia: 'calma' | 'normal' | 'viral' | 'extrema'` (cortes automáticos cada 1.3–1.7 s + punch-in con rebote y micro-giro en palabras clave) y 3 transiciones rápidas (`latigazo`, `zoom-golpe`, `glitch-corte`).
+  - Capas virales nuevas: `hotspot` (punto radar pulsante + línea guía), `pip` (mini-tarjeta inclinada en esquina) y `avatar-esquina` (avatar 2D con lip-sync reaccionando).
+  - 8 rótulos nuevos (`terror`, `susurro`, `chat`, `expediente`, `cinta-vhs`, `cinetico`, `burbuja`, `fondo-gigante`, además de `rotuloEstilo: 'auto'`) y 5 subtítulos nuevos (`terror`, `cinetico`, `historia`, `vhs`, `sticker`). `morfeo revisar` avisa si repites el mismo estilo de rótulo en 4+ escenas.
+- **IA sin límites (`npx morfeo capacidades [--json]`):**
+  - Nuevo comando que expone a personas y agentes de IA (Antigravity, Claude Code, Codex) el catálogo completo, los 12 puntos de extensión (`ambientes`, `piezas`, `pantallas`, `rotulos`, `componentes`, `prendas`, `herramientas/`…) y las herramientas propias ya creadas en el proyecto.
+
 ## 5.5.1 {#v5-5-1}
 
 <p class="fecha-version">14 de diciembre de 2026</p>
