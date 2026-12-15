@@ -219,7 +219,7 @@ const CAPACIDADES = [
 	{icono: 'escudo', titulo: 'Motor propio', texto: 'Sin Remotion: 0 avisos de npm audit, sin licencia de empresa y la mejor GPU de tu computadora (Metal, D3D11, Vulkan u OpenGL).'},
 	{icono: 'rayo', titulo: 'Rápido o ultra', texto: 'Cada escena terminada se guarda en caché: volver a renderizar tarda segundos. Niveles rápido, normal, detallado, cine y ultra.'},
 	{icono: 'cubo', titulo: '2D y 3D sin dibujar', texto: 'Escribe "tubería", "pac-man" o "bandera de japón": 177 piezas propias, 21 pantallas 2D animadas y unos 7.000 modelos libres.'},
-	{icono: 'lugar', titulo: '97 mundos 3D en vivo', texto: 'Con ambiente auto el escenario sigue a la historia: canchas con 60 jugadas, museos, laboratorios, avión, metro, de día o de noche.'},
+	{icono: 'lugar', titulo: '102 mundos 3D en vivo', texto: 'Con ambiente auto el escenario sigue a la historia: 6 ciudades distintas (Tokio, Europa, Latina, Cyberpunk, Costera, Moderna), canchas con 60 jugadas, museos y laboratorios.'},
 	{icono: 'clima', titulo: 'Clima y desastres', texto: 'Lluvia, nieve, tormenta; primavera, otoño, invierno; inundación, incendio, sismo o volcán, con su sonido e iluminación.'},
 	{icono: 'ia', titulo: 'Hecho para tu IA', texto: 'Antigravity, Claude Code o Codex investigan, escriben, crean escenas propias y renderizan con las 5 skills y morfeo capacidades.'},
 	{icono: 'revisar', titulo: 'Revisión automática', texto: 'Gancho, ritmo, rótulos repetidos y cierre; que la voz diga el guion; cuadros vacíos, tapados, quietos o con destellos.'},
@@ -249,7 +249,7 @@ const SKILLS = [
 ];
 
 const CIFRAS = [
-	{n: '97', de: 'mundos 3D con vida de fondo', nota: 'De canchas en vivo a laboratorios y museos'},
+	{n: '102', de: 'mundos 3D con vida de fondo', nota: 'Incluye 6 ciudades distintas, canchas, laboratorios y museos'},
 	{n: '7.000', de: 'modelos libres al escribir su nombre', nota: 'Kenney, Quaternius y KayKit, sin derechos'},
 	{n: '21', de: 'pantallas 2D animadas en teles', nota: 'Noticias, stream, talk show, código, CCTV y propias'},
 	{n: '28', de: 'fórmulas de historia probadas', nota: 'Terror, misterio, leyenda, test A/B/C, mito…'},
@@ -360,7 +360,7 @@ onBeforeUnmount(() => {
 				</div>
 				<ul class="datos">
 					<li><b>31</b><span>estilos virales</span></li>
-					<li><b>97</b><span>mundos 3D</span></li>
+					<li><b>102</b><span>mundos 3D</span></li>
 					<li><b>35</b><span>estilos de rótulo</span></li>
 					<li><b>21</b><span>pantallas 2D vivas</span></li>
 				</ul>
@@ -575,7 +575,7 @@ onBeforeUnmount(() => {
 					<span class="comp-sub">Morfeo v{{ actual }}</span>
 					<b>$0 USD <small>(apoyo opcional)</small></b>
 					<ul>
-						<li>31 estilos, 97 mundos 3D, 35 rótulos y 21 pantallas 2D</li>
+						<li>31 estilos, 102 mundos 3D, 35 rótulos y 21 pantallas 2D</li>
 						<li>Voces gratis (Edge/TikTok/Kokoro) + ElevenLabs MCP</li>
 						<li>Caja de herramientas abierta (`npx morfeo capacidades`)</li>
 					</ul>

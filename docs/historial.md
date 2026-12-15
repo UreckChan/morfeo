@@ -15,6 +15,19 @@ npm install morfeo@latest
 <Versiones enlaces="misma" />
 </div>
 
+## 5.6.2 {#v5-6-2}
+
+<p class="fecha-version">15 de diciembre de 2026</p>
+
+Rediseño completo de las ciudades 3D con tráfico en vivo, vegetación y 6 estilos arquitectónicos distintos (ya son **102 mundos 3D**):
+
+<figure><img src="/img/v562-ciudades.jpg" alt="Morfeo 5.6.2: 6 ciudades 3D (moderna, Tokio, Europa, latina, cyberpunk y costera)" loading="lazy" style="width:100%;border-radius:12px"><figcaption>Familia de 6 ciudades 3D: moderna, Tokio neón, Europa con techos inclinados, latina colorida, cyberpunk y costera con palmeras</figcaption></figure>
+
+- **Avenida viva y detalles urbanos:** calzada asfaltada con líneas de carril y paso peatonal, banquetas elevadas, farolas encendibles, árboles o palmeras urbanas y coches 3D circulando en ambos sentidos.
+- **6 arquitecturas distintas (`FAMILIAS_AMBIENTE.ciudad`):**
+  - `ciudad` (moderna con torres escalonadas y antenas), `ciudad-tokio` (letreros verticales neón), `ciudad-europa` (techos mansarda en pizarra y terracota), `ciudad-latina` (fachadas vibrantes y toldos), `ciudad-cyberpunk` (megatorres oscuras con franjas LED) y `ciudad-costera` (torres blancas con balcones, palmeras y horizonte de mar).
+  - Variación automática por proyecto y detección directa desde la voz (`Tokio`, `París`, `CDMX`, `cyberpunk`, `Miami`…).
+
 ## 5.6.1 {#v5-6-1}
 
 <p class="fecha-version">15 de diciembre de 2026</p>

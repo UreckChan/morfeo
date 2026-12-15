@@ -10,6 +10,13 @@ export type Version = {
 
 export const VERSIONES: Version[] = [
 	{
+		v: '5.6.2',
+		fecha: '2026-12-15',
+		titulo: 'Ciudades 3D rediseñadas con 6 arquitecturas (Tokio, Europa, Latina, Cyberpunk, Costera y Moderna)',
+		resumen: 'La ciudad 3D deja atrás las cajas grises planas: ahora incluye avenida asfaltada, pasos peatonales, coches circulando, farolas, árboles/palmeras y 6 estilos arquitectónicos (ciudad, ciudad-tokio, ciudad-europa, ciudad-latina, ciudad-cyberpunk y ciudad-costera) que varían automáticamente o según la voz (102 mundos 3D en total).',
+		tipo: 'arreglo',
+	},
+	{
 		v: '5.6.1',
 		fecha: '2026-12-15',
 		titulo: 'Parpadeo sin pupilas atravesando el párpado, encuadre rostro despejado y pulido de efectos 5.6',
