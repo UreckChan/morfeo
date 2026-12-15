@@ -61,12 +61,12 @@ const presentacion = ref<HTMLVideoElement | null>(null);
 const tiempo = ref(0);
 const CAPITULOS = [
 	{t: 0, titulo: 'Qué es Morfeo 5.6'},
-	{t: 7.0, titulo: 'Lip-sync real y pantallas 2D vivas', nuevo: true},
-	{t: 13.5, titulo: '31 estilos, 97 mundos 3D y deportes'},
-	{t: 20.3, titulo: 'Modo terror, papel y sombra', nuevo: true},
-	{t: 25.9, titulo: 'Con Antigravity, Claude Code y Codex'},
+	{t: 6.6, titulo: 'Lip-sync real y pantallas 2D vivas', nuevo: true},
+	{t: 13.2, titulo: '31 estilos, 97 mundos 3D y deportes'},
+	{t: 19.6, titulo: 'Modo terror, papel y sombra', nuevo: true},
+	{t: 25.6, titulo: 'Con Antigravity, Claude Code y Codex'},
 	{t: 33.3, titulo: 'Voces gratis (Edge/TikTok) o ElevenLabs'},
-	{t: 40.2, titulo: 'Cómo instalar gratis en un comando'},
+	{t: 40.4, titulo: 'Cómo instalar gratis en un comando'},
 ];
 const mmss = (t: number) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
 const capituloActual = () => {
