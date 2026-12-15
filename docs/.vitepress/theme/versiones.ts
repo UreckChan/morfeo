@@ -10,6 +10,13 @@ export type Version = {
 
 export const VERSIONES: Version[] = [
 	{
+		v: '5.6.1',
+		fecha: '2026-12-15',
+		titulo: 'Parpadeo sin pupilas atravesando el párpado, encuadre rostro despejado y pulido de efectos 5.6',
+		resumen: 'Los párpados 3D (estilizado y bloques) ahora cubren por completo iris, pupila y brillos al parpadear; los planos de rostro dejan el tercio superior libre para que ningún rótulo tape caras; pip acepta texto, acento y esquina; Cinetico resalta frases con espacios entre asteriscos y FondoGigante auto-ajusta su tamaño para nunca cortarse.',
+		tipo: 'arreglo',
+	},
+	{
 		v: '5.6.0',
 		fecha: '2026-12-15',
 		titulo: 'Lip-sync real, zoom a rostros, pantallas 2D vivas, modo terror, dinamismo viral y caja de herramientas IA',

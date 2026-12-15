@@ -15,6 +15,16 @@ npm install morfeo@latest
 <Versiones enlaces="misma" />
 </div>
 
+## 5.6.1 {#v5-6-1}
+
+<p class="fecha-version">15 de diciembre de 2026</p>
+
+Ajustes de pulido visual sobre 5.6.0 para primeros planos, ojos y efectos de texto:
+
+- **Parpadeo limpio (sin pupilas encima del párpado):** en personajes estilizados (`CaraRasgos`) y de bloques (`CaraBloque`), el párpado ahora envuelve por delante del iris y comprime/oculta pupila y brillos al cerrarse.
+- **Encuadre `rostro` y rótulos sin tapar caras:** `planosRostro()` centra la cabeza en el tercio medio del encuadre vertical y los rótulos suben automáticamente a la zona superior despejada en planos de primer plano (`rostro`, `terror-zoom`, `primer-plano`).
+- **Efectos `pip`, `cinetico`, `fondo-gigante` y `avatar-esquina`:** `pip` ahora acepta `texto`, `acento` y `esquina` (`arriba-izq`, `arriba-der`, `abajo-izq`, `abajo-der`); `cinetico` resalta frases de varias palabras entre `*...*`; `fondo-gigante` auto-ajusta su tamaño al ancho del cuadro para no cortarse por los lados; y `avatar-esquina` soporta `esquina` y etiqueta `nombre`.
+
 ## 5.6.0 {#v5-6-0}
 
 <p class="fecha-version">15 de diciembre de 2026</p>

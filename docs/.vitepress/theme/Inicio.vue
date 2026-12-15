@@ -504,7 +504,7 @@ onBeforeUnmount(() => {
 					<h2>Dinamismo de video viral, sin pagar packs cerrados.</h2>
 					<p class="sub-enc">Rostros con lip-sync real, teles y monitores con programas 2D animados, modo terror con biblia de mundo y una caja de herramientas abierta que tu IA puede extender.</p>
 				</div>
-				<a :href="b('/historial#v5-6-0')" class="enlace">Ver todo lo de 5.6 <Icono nombre="flecha" /></a>
+				<a :href="b('/historial#v5-6-1')" class="enlace">Ver todo lo de 5.6.1 <Icono nombre="flecha" /></a>
 			</div>
 			<div class="novedades-grid">
 				<div v-for="n in NOVEDADES_56" :key="n.tag" class="nov-card">
