@@ -16,7 +16,7 @@ const elegido = ref('$5');
 <template>
 	<div :class="['apoyo', variante ?? 'tarjeta']">
 		<div class="apoyo-texto">
-			<span class="apoyo-tag">GRATIS COMO EN ITCH.IO · APOYO OPCIONAL</span>
+			<span class="apoyo-tag">GRATIS PARA TODOS · APOYO OPCIONAL</span>
 			<p class="apoyo-titulo">Morfeo es 100 % gratis — pero si te ahorra horas, puedes apoyar con lo que gustes.</p>
 			<p class="apoyo-sub">
 				Otros cobran $15–$30 USD por un pack de prompts. Morfeo es un motor completo gratis incluso para uso comercial. Si te sirve, invítame un café para seguir creando estilos, mundos 3D y mejoras.

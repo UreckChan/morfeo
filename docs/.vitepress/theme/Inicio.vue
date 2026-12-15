@@ -340,7 +340,7 @@ onBeforeUnmount(() => {
 					<li><b>35</b><span>estilos de rótulo</span></li>
 					<li><b>28</b><span>fórmulas probadas</span></li>
 				</ul>
-				<p class="gratis"><b>100 % gratis</b> (como en itch.io: sin suscripción, apoya solo si quieres). Incluso para uso comercial.</p>
+				<p class="gratis"><b>100 % gratis</b>, sin suscripción ni pagos obligatorios. Incluso para uso comercial.</p>
 			</div>
 
 			<div class="escenario" aria-hidden="true">
