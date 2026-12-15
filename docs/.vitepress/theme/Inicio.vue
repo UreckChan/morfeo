@@ -56,18 +56,17 @@ async function copiar() {
 	} catch {}
 }
 
-// video de la presentación: capítulos que saltan a cada parte
+// video de la presentación (5.6.1): capítulos que saltan a cada parte
 const presentacion = ref<HTMLVideoElement | null>(null);
 const tiempo = ref(0);
 const CAPITULOS = [
-	{t: 0, titulo: 'Qué es Morfeo'},
-	{t: 7.2, titulo: 'Todo lo que pone por ti'},
-	{t: 11.6, titulo: 'Cómo funciona un guion'},
-	{t: 16.3, titulo: 'Con Claude o Codex'},
-	{t: 21.3, titulo: '16 estilos y 35 lugares'},
-	{t: 26.7, titulo: 'Lugares a la medida', nuevo: true},
-	{t: 36, titulo: 'Nueve looks', nuevo: true},
-	{t: 46.1, titulo: 'Cómo se instala'},
+	{t: 0, titulo: 'Qué es Morfeo 5.6'},
+	{t: 7.0, titulo: 'Lip-sync real y pantallas 2D vivas', nuevo: true},
+	{t: 13.5, titulo: '31 estilos, 97 mundos 3D y deportes'},
+	{t: 20.3, titulo: 'Modo terror, papel y sombra', nuevo: true},
+	{t: 25.9, titulo: 'Con Antigravity, Claude Code y Codex'},
+	{t: 33.3, titulo: 'Voces gratis (Edge/TikTok) o ElevenLabs'},
+	{t: 40.2, titulo: 'Cómo instalar gratis en un comando'},
 ];
 const mmss = (t: number) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
 const capituloActual = () => {
@@ -84,8 +83,9 @@ function irA(t: number) {
 	v.play().catch(() => {});
 }
 
-// el mismo video en otro look: se cambia solo hasta que la persona elige uno
+// el mismo video en otro look: se cambia solo hasta que la persona elige uno (11 looks en 5.6)
 const LOOKS = [
+	{id: 'holograma', nombre: 'Holograma'},
 	{id: 'normal', nombre: 'Normal'},
 	{id: 'comic', nombre: 'Cómic'},
 	{id: 'pixel', nombre: 'Pixel art'},
@@ -97,7 +97,7 @@ const LOOKS = [
 	{id: 'boceto', nombre: 'Boceto'},
 	{id: 'ps2', nombre: 'PS2'},
 ];
-const look = ref('comic');
+const look = ref('holograma');
 let rotaLooks: ReturnType<typeof setInterval> | undefined;
 function elegirLook(id: string) {
 	look.value = id;
@@ -106,9 +106,9 @@ function elegirLook(id: string) {
 }
 
 const ESTILOS = [
-	{nombre: 'terror', desc: 'Relatos nocturnos, grano de cine y subtítulos temblorosos', img: 'estilo-terror', cat: 'historias'},
-	{nombre: 'papel', desc: 'Collage táctil punteado con stickers recortados y sombra dura', img: 'estilo-papel', cat: 'virales'},
-	{nombre: 'sombra', desc: 'Claroscuro obsidiana con halo neón y subtítulos cinéticos', img: 'estilo-sombra', cat: 'virales'},
+	{nombre: 'terror', desc: 'Relatos nocturnos, grano de cine y subtítulos temblorosos', clip: 'hero-terror', cat: 'historias'},
+	{nombre: 'papel', desc: 'Collage táctil punteado con stickers recortados y sombra dura', clip: 'hero-papel', cat: 'virales'},
+	{nombre: 'sombra', desc: 'Claroscuro obsidiana con halo neón y subtítulos cinéticos', clip: 'hero-sombra', cat: 'virales'},
 	{nombre: 'roblox', desc: 'Storytime viral con personajes de bloques y sticker', img: 'estilo-roblox', cat: 'virales'},
 	{nombre: 'viral', desc: 'Palabra gigante rotativa con contorno y cintas', img: 'estilo-viral', cat: 'virales'},
 	{nombre: 'deportivo', desc: 'Transmisión deportiva con rótulo editorial y marcador', img: 'estilo-deportivo', cat: 'deportes'},
@@ -137,6 +137,30 @@ const ESTILOS = [
 	{nombre: 'estante', desc: 'Estante de madera, placa y mascota', clip: 'estilo-estante', cat: '3d'},
 	{nombre: 'halo', desc: 'Un objeto grande con luz de borde y halo', img: 'estilo-halo', cat: '3d'},
 	{nombre: 'juego', desc: 'Retos con rayos de sol y colores de dulce', img: 'estilo-juego-v', cat: 'virales'},
+];
+
+const ECOSISTEMA = [
+	'Antigravity',
+	'Claude Code',
+	'Codex',
+	'ElevenLabs API & MCP',
+	'Edge & TikTok TTS Gratis',
+	'Whisper',
+	'Three.js',
+	'Shorts · TikTok · Reels',
+];
+
+const FLUJO_PASOS = [
+	{num: '01', titulo: 'Pide la idea o escribe el guion', texto: 'Dile a tu IA qué video quieres (o escribe un archivo .mjs). Morfeo define el mundo, el reparto y el gancho en segundos.'},
+	{num: '02', titulo: 'Dirige 3D, 2D, voz y lip-sync', texto: 'Genera la narración, sincroniza palabras con Whisper, mueve bocas y parpadeos, anima pantallas 2D y dispara efectos en cada golpe.'},
+	{num: '03', titulo: 'Exporta 1080p, miniatura y texto', texto: 'Revisa estructura y cuadros automáticamente y entrega el MP4 listo para Shorts, TikTok o Reels con portada y descripción.'},
+];
+
+const FAQS = [
+	{q: '¿De verdad es 100 % gratis? ¿Puedo monetizar mis videos?', a: 'Sí. Morfeo no tiene suscripción, no pone marca de agua ni cobra comisión. Puedes publicar y monetizar todos los videos que hagas en YouTube Shorts, TikTok, Reels o para clientes. El apoyo con un café es completamente opcional.'},
+	{q: '¿Necesito pagar ElevenLabs u otras APIs para empezar?', a: 'No. Morfeo ya instala gratis de fábrica voces locales (Kokoro) y voces neuronales virales en español (Edge Neural y TikTok TTS) más música y efectos sin derechos. Si ya tienes cuenta de ElevenLabs, también la conectas en un comando por API key, CLI u OAuth vía MCP.'},
+	{q: '¿En qué se diferencia de los packs de prompts de Remotion?', a: 'Morfeo no es un texto con prompts: es un motor completo en npm (sin Remotion, 0 avisos de auditoría) con 97 sets 3D listos, lip-sync real, 21 pantallas 2D animadas, 31 estilos, 35 rótulos, partidos en vivo y revisión visual automática. Además es extensible con tus propios mundos, juegos y pantallas.'},
+	{q: '¿Qué necesito en mi computadora y con qué IA funciona?', a: 'Node.js en macOS, Windows o Linux. Funciona tanto escribiendo guiones a mano como acompañado de Antigravity, Claude Code, Codex o cualquier agente de programación gracias a sus 5 skills integradas y al comando npx morfeo capacidades.'},
 ];
 const FILTROS_ESTILO = [
 	{id: 'todos', nombre: 'Todos (31)'},
@@ -188,47 +212,47 @@ const SE_VE = [
 ];
 
 const CAPACIDADES = [
-	{icono: 'voz', titulo: 'Voz', texto: 'Kokoro gratis en tu computadora, ElevenLabs, OpenAI o tu propia grabación.'},
-	{icono: 'subtitulos', titulo: 'Subtítulos al ritmo', texto: 'Karaoke, palabra por palabra o pop. Con Whisper caen justo cuando se dicen.'},
-	{icono: 'musica', titulo: 'Música y efectos', texto: 'Música generada sin derechos y más de 40 efectos grabados (CC0) que suenan solos en cada golpe.'},
-	{icono: 'capas', titulo: 'Motor de capas', texto: 'Texto, contadores, tarjetas, chats, gráficas y mapas que entran en la palabra exacta.'},
-	{icono: 'escudo', titulo: 'Motor propio', texto: 'Sin Remotion: 0 avisos de npm audit, sin licencia de empresa y la mejor tarjeta gráfica de tu computadora (Metal, D3D11, Vulkan u OpenGL).'},
-	{icono: 'rayo', titulo: 'Rápido o ultra', texto: 'Cada escena terminada se guarda: volver a renderizar sin cambios tarda segundos. Niveles rápido, normal, detallado, cine y ultra (trazado de rayos).'},
-	{icono: 'cubo', titulo: '2D y 3D sin dibujar', texto: 'Escribe "tubería", "pac-man" o "bandera de japón": 177 piezas propias y unos 7.000 modelos libres, con créditos.'},
-	{icono: 'lugar', titulo: 'El lugar sigue a la historia', texto: 'Con ambiente auto, si la voz dice isla, cueva o laboratorio, la escena va ahí. 59 lugares con vida de fondo: canchas, restaurante, hospital, avión, metro, de día o de noche.'},
-	{icono: 'clima', titulo: 'Clima y desastres', texto: 'Lluvia, nieve, tormenta; primavera, otoño, invierno; inundación, incendio, sismo o volcán, con su sonido.'},
-	{icono: 'ia', titulo: 'Hecho para tu IA', texto: 'Claude Code o Codex investigan, escriben y renderizan con las guías que trae Morfeo; si el tema pide un lugar que no existe, lo construyen.'},
-	{icono: 'revisar', titulo: 'Revisión de estructura', texto: 'Gancho, ritmo y cierre; que la voz diga el guion; cuadros vacíos, tapados, quietos o con destellos.'},
-	{icono: 'calendario', titulo: 'Publicar todos los días', texto: 'Calendario de temas que no se repiten, series encadenadas y un carrusel con hilo de cada video.'},
+	{icono: 'voz', titulo: 'Voces gratis o ElevenLabs', texto: 'Kokoro local, Edge Neural y TikTok viral gratis incluidos de fábrica, además de ElevenLabs (API, CLI y MCP), OpenAI o tu propia grabación.'},
+	{icono: 'subtitulos', titulo: '17 subtítulos y lip-sync', texto: 'Subtítulos cinéticos, sticker, terror o pop sincronizados con Whisper, y personajes 3D/2D que gesticulan y parpadean.'},
+	{icono: 'musica', titulo: 'Música y efectos', texto: 'Música generada sin derechos (incluye suspenso y terror) y más de 40 efectos grabados (CC0) que suenan solos en cada golpe.'},
+	{icono: 'capas', titulo: 'Motor de capas virales', texto: '35 estilos de rótulo, hotspot radar, tarjetas pip, avatar en esquina, contadores, chats, gráficas y escenas propias de gameplay.'},
+	{icono: 'escudo', titulo: 'Motor propio', texto: 'Sin Remotion: 0 avisos de npm audit, sin licencia de empresa y la mejor GPU de tu computadora (Metal, D3D11, Vulkan u OpenGL).'},
+	{icono: 'rayo', titulo: 'Rápido o ultra', texto: 'Cada escena terminada se guarda en caché: volver a renderizar tarda segundos. Niveles rápido, normal, detallado, cine y ultra.'},
+	{icono: 'cubo', titulo: '2D y 3D sin dibujar', texto: 'Escribe "tubería", "pac-man" o "bandera de japón": 177 piezas propias, 21 pantallas 2D animadas y unos 7.000 modelos libres.'},
+	{icono: 'lugar', titulo: '97 mundos 3D en vivo', texto: 'Con ambiente auto el escenario sigue a la historia: canchas con 60 jugadas, museos, laboratorios, avión, metro, de día o de noche.'},
+	{icono: 'clima', titulo: 'Clima y desastres', texto: 'Lluvia, nieve, tormenta; primavera, otoño, invierno; inundación, incendio, sismo o volcán, con su sonido e iluminación.'},
+	{icono: 'ia', titulo: 'Hecho para tu IA', texto: 'Antigravity, Claude Code o Codex investigan, escriben, crean escenas propias y renderizan con las 5 skills y morfeo capacidades.'},
+	{icono: 'revisar', titulo: 'Revisión automática', texto: 'Gancho, ritmo, rótulos repetidos y cierre; que la voz diga el guion; cuadros vacíos, tapados, quietos o con destellos.'},
+	{icono: 'calendario', titulo: 'Publicar todos los días', texto: 'Calendario de temas que no se repiten, series encadenadas, historias con mundoHistoria y carrusel con hilo de cada video.'},
 ];
 
 const CHAT = [
-	{quien: 'tu', texto: 'Hazme un video sobre por qué vibra el control'},
+	{quien: 'tu', texto: 'Hazme una historia de terror de 40 s sobre un cartucho usado con cámara CCTV'},
 	{
 		quien: 'ia',
 		pasos: [
-			'Busqué los datos y guardé cada fuente',
-			'Escribí 8 ganchos y elegí el de hallazgo',
-			'Aquí está el guion: ¿lo apruebas?',
+			'Creé mundoHistoria (terror, 2 AM) y reparto visual consistente',
+			'Armé el juego retro 2D + cámara CCTV + zooms al rostro con lip-sync',
+			'Aquí está la animática revisada: ¿renderizo el final en 1080p?',
 		],
 	},
-	{quien: 'tu', texto: 'Sí, pero más corto'},
-	{quien: 'ia', pasos: ['Renderizado y revisado: 34 s, sin avisos', 'Video, miniatura y texto del post en salida/']},
+	{quien: 'tu', texto: 'Sí, dale con energía viral'},
+	{quien: 'ia', pasos: ['Renderizado y revisado sin avisos ✔', 'MP4 1080p, miniatura y descripción listos en salida/']},
 ];
 
 const SKILLS = [
-	{nombre: 'morfeo-guion', titulo: 'Guion', texto: 'Varios ganchos de arquetipos distintos, historia armada desde el pago y cierre que pide algo.'},
-	{nombre: 'morfeo-animacion', titulo: 'Animación', texto: 'Tiempos, curvas y escalonado; cada cosa entra en la palabra que la nombra.'},
-	{nombre: 'morfeo-3d', titulo: '3D', texto: 'Luz, materiales, paleta y encuadre vertical para mundos y piezas.'},
-	{nombre: 'morfeo-video', titulo: 'Ruta completa', texto: 'Del tema al archivo terminado, con revisión antes de entregar.'},
-	{nombre: 'morfeo-plantillas', titulo: 'A la medida', texto: 'Crea el lugar, objeto o personaje que el tema pide y lo guarda en tu biblioteca.'},
+	{nombre: 'morfeo-guion', titulo: 'Guion', texto: 'Varios ganchos de arquetipos distintos, biblia del mundo, escalada en regla de tres y cierre concreto.'},
+	{nombre: 'morfeo-animacion', titulo: 'Animación', texto: 'Tiempos, energía viral, curvas y escalonado; cada capa entra en la palabra exacta.'},
+	{nombre: 'morfeo-3d', titulo: '3D', texto: 'Luz, materiales, lip-sync, encuadre rostro y cámara vertical para mundos y piezas.'},
+	{nombre: 'morfeo-video', titulo: 'Ruta completa', texto: 'Del tema al archivo terminado con hoja de contacto y revisión visual antes de entregar.'},
+	{nombre: 'morfeo-plantillas', titulo: 'A la medida', texto: 'Crea mundos 3D, pantallas 2D, escenas de gameplay o piezas propias y guárdalas para reusar.'},
 ];
 
 const CIFRAS = [
-	{n: '177', de: 'piezas 3D hechas en código', nota: 'De un grifo a un comecocos'},
+	{n: '97', de: 'mundos 3D con vida de fondo', nota: 'De canchas en vivo a laboratorios y museos'},
 	{n: '7.000', de: 'modelos libres al escribir su nombre', nota: 'Kenney, Quaternius y KayKit, sin derechos'},
-	{n: '59', de: 'lugares con vida de fondo', nota: 'Y los que tu IA haga a la medida'},
-	{n: '20', de: 'fórmulas de historia', nota: 'Mito, test A/B/C, te despiertas en…'},
+	{n: '21', de: 'pantallas 2D animadas en teles', nota: 'Noticias, stream, talk show, código, CCTV y propias'},
+	{n: '28', de: 'fórmulas de historia probadas', nota: 'Terror, misterio, leyenda, test A/B/C, mito…'},
 ];
 const BUSCA = ['tubería', 'ambulancia', 'pac-man', 'placa madre', 'bandera de japón', 'dinosaurio', 'guitarra', 'tetris', 'cerebro', 'refinería', 'control', 'cable submarino'];
 
@@ -338,43 +362,51 @@ onBeforeUnmount(() => {
 					<li><b>31</b><span>estilos virales</span></li>
 					<li><b>97</b><span>mundos 3D</span></li>
 					<li><b>35</b><span>estilos de rótulo</span></li>
-					<li><b>28</b><span>fórmulas probadas</span></li>
+					<li><b>21</b><span>pantallas 2D vivas</span></li>
 				</ul>
 				<p class="gratis"><b>100 % gratis</b>, sin suscripción ni pagos obligatorios. Incluso para uso comercial.</p>
 			</div>
 
 			<div class="escenario" aria-hidden="true">
 				<div class="tel tel-izq">
-					<video :src="b('/clips/editorial.mp4')" :poster="b('/clips/editorial.jpg')" muted loop playsinline preload="metadata" />
+					<video :src="b('/clips/hero-papel.mp4')" :poster="b('/clips/hero-papel.jpg')" muted loop playsinline preload="metadata" />
 				</div>
 				<div class="tel tel-centro">
-					<video :src="b('/clips/diorama.mp4')" :poster="b('/clips/diorama.jpg')" muted loop playsinline preload="auto" />
+					<video :src="b('/clips/hero-sombra.mp4')" :poster="b('/clips/hero-sombra.jpg')" muted loop playsinline preload="auto" />
 				</div>
 				<div class="tel tel-der">
-					<video :src="b('/clips/streamer.mp4')" :poster="b('/clips/streamer.jpg')" muted loop playsinline preload="metadata" />
+					<video :src="b('/clips/hero-terror.mp4')" :poster="b('/clips/hero-terror.jpg')" muted loop playsinline preload="metadata" />
 				</div>
-				<span class="marca m1">VOZ</span>
-				<span class="marca m2">SUBTÍTULOS</span>
-				<span class="marca m3">MUNDO 3D</span>
+				<span class="marca m1">LIP-SYNC 3D</span>
+				<span class="marca m2">PANTALLAS 2D</span>
+				<span class="marca m3">RITMO VIRAL</span>
 			</div>
 		</section>
 
-		<!-- QUÉ ES MORFEO (video con sonido) -->
+		<!-- COMPATIBILIDAD (ecosistema reconocible) -->
+		<section class="ecosistema" aria-label="Herramientas compatibles">
+			<p class="eco-etiqueta">Funciona directo con tus herramientas</p>
+			<div class="eco-lista">
+				<span v-for="item in ECOSISTEMA" :key="item" class="eco-pill">{{ item }}</span>
+			</div>
+		</section>
+
+		<!-- QUÉ ES MORFEO (video principal 5.6 con sonido) -->
 		<section class="bloque presentacion">
 			<div class="presentacion-par">
 				<div class="tel tel-video">
 					<video ref="presentacion" class="con-sonido" :src="b('/clips/que-es-morfeo.mp4')" :poster="b('/clips/que-es-morfeo.jpg')" controls playsinline preload="none" @timeupdate="tiempo = ($event.target as HTMLVideoElement).currentTime" />
 				</div>
 				<div class="presentacion-texto">
-					<p class="ceja">En un minuto</p>
-					<h2>Qué es Morfeo</h2>
-					<p class="presentacion-bajada">Qué hace, cómo funciona, cómo se instala y lo nuevo de la 2.0. El video también lo hizo Morfeo.</p>
+					<p class="ceja">En 48 segundos · v{{ actual }}</p>
+					<h2>Qué es Morfeo y qué hace por ti</h2>
+					<p class="presentacion-bajada">Un motor completo para crear videos verticales animados desde tu IA o desde código: lip-sync real, pantallas 2D vivas, 31 estilos, 97 mundos 3D y voces gratis. Este video también lo renderizó Morfeo 5.6.</p>
 					<ol class="capitulos">
 						<li v-for="(c, i) in CAPITULOS" :key="c.t">
 							<button type="button" :class="['capitulo', {activo: tiempo > 0 && capituloActual() === i}]" @click="irA(c.t)">
 								<span class="cap-tiempo">{{ mmss(c.t) }}</span>
 								<span class="cap-titulo">{{ c.titulo }}</span>
-								<span v-if="c.nuevo" class="cap-nuevo">2.0</span>
+								<span v-if="c.nuevo" class="cap-nuevo">5.6</span>
 							</button>
 						</li>
 					</ol>
@@ -382,21 +414,62 @@ onBeforeUnmount(() => {
 			</div>
 		</section>
 
-		<!-- NUEVE LOOKS -->
+		<!-- CÓMO FUNCIONA EN 3 PASOS + GUION 5.6 -->
+		<section class="bloque guion">
+			<div class="encabezado">
+				<p class="ceja">Cómo funciona</p>
+				<h2>De una frase a un video terminado en 3 pasos.</h2>
+				<p>Pídelo en Antigravity, Claude Code o Codex — o escribe un guion en JS. Cada capa, jugada, zoom al rostro y subtítulo cae en la palabra exacta.</p>
+			</div>
+			<div class="flujo-grid">
+				<div v-for="p in FLUJO_PASOS" :key="p.num" class="flujo-card">
+					<span class="flujo-num">{{ p.num }}</span>
+					<h3>{{ p.titulo }}</h3>
+					<p>{{ p.texto }}</p>
+				</div>
+			</div>
+			<div class="guion-par">
+				<div class="codigo">
+					<div class="codigo-barra"><span /><span /><span /><em>guiones/viral-56.mjs</em></div>
+					<pre><code><span class="k">export default</span> {
+  estilo: <span class="s">'sombra'</span>, energia: <span class="s">'viral'</span>,
+  voice: <span class="s">'edge'</span>, music: <span class="s">'synth'</span>,
+  scenes: [
+    { ambiente: <span class="s">'sala-computo'</span>, programa: <span class="s">'codigo'</span>,
+      rotulo: <span class="s">'MODO *SOMBRA*'</span>, rotuloEstilo: <span class="s">'cinetico'</span>,
+      say: <span class="s">'Claroscuro viral y código vivo en pantalla.'</span>,
+      capas: [{ tipo: <span class="s">'hotspot'</span>, texto: <span class="s">'CÓDIGO VIVO'</span> }] },
+    { ambiente: <span class="s">'cancha-futbol'</span>, jugada: <span class="s">'gol'</span>,
+      rotulo: <span class="s">'*GOL* EN VIVO'</span>, rotuloEstilo: <span class="s">'fondo-gigante'</span>,
+      say: <span class="s">'Y cuando dices gol, la jugada sucede.'</span> },
+  ],
+};</code></pre>
+				</div>
+				<div class="flecha-grande" aria-hidden="true"><Icono nombre="flecha" /></div>
+				<div class="resultado">
+					<div class="tel tel-solo">
+						<video :src="b('/clips/hero-sombra.mp4')" :poster="b('/clips/hero-sombra.jpg')" muted loop playsinline preload="none" />
+					</div>
+					<p class="pie-tel"><code>npx morfeo render</code></p>
+				</div>
+			</div>
+		</section>
+
+		<!-- ONCE LOOKS -->
 		<section class="bloque looks">
 			<div class="looks-par">
 				<div class="looks-texto">
-					<p class="ceja">Nuevo en 2.0</p>
-					<h2>Un video, diez looks.</h2>
-					<p>El mismo guion y el mismo mundo 3D, en otro estilo visual. Una línea en el guion, o una variante por look desde la terminal.</p>
+					<p class="ceja">Looks de render</p>
+					<h2>Un video, once looks.</h2>
+					<p>El mismo guion y el mismo mundo 3D, en otro estilo visual — incluyendo holograma, cómic, neón, plastilina o tinta china. Una línea en el guion, o varias variantes desde la terminal.</p>
 					<div class="looks-botones" role="radiogroup" aria-label="Look de render">
 						<button v-for="l in LOOKS" :key="l.id" type="button" role="radio" :aria-checked="look === l.id" :class="['look-boton', {activo: look === l.id}]" @click="elegirLook(l.id)">{{ l.nombre }}</button>
 					</div>
 					<div class="codigo codigo-chico">
 						<div class="codigo-barra"><span /><span /><span /><em>terminal</em></div>
-						<pre><code>npx morfeo render mi-video <span class="s">--looks {{ look === 'normal' ? 'comic,pixel,neon' : look }}</span></code></pre>
+						<pre><code>npx morfeo render mi-video <span class="s">--looks {{ look === 'normal' ? 'holograma,comic,neon' : look }}</span></code></pre>
 					</div>
-					<a :href="b('/guia/looks')" class="enlace">Ver los looks <Icono nombre="flecha" /></a>
+					<a :href="b('/guia/looks')" class="enlace">Ver los 11 looks <Icono nombre="flecha" /></a>
 				</div>
 				<div class="looks-tel">
 					<div class="tel tel-look">
@@ -417,11 +490,11 @@ onBeforeUnmount(() => {
 					<span class="medida-sello">Hecho a la medida</span>
 				</div>
 				<div class="medida-texto">
-					<p class="ceja">Nuevo en 2.0</p>
+					<p class="ceja">Caja de herramientas abierta</p>
 					<h2>Si no existe, tu IA lo construye.</h2>
-					<p>Lo que trae Morfeo es la base, no el límite. ¿Un estadio que se arma pieza por pieza, una cárcel en corte, un laberinto de Pac-Man? Tu IA lo hace con las piezas del kit, lo revisa y lo guarda en tu biblioteca. Desde ahí sirve en todos tus proyectos.</p>
+					<p>Lo que trae Morfeo es la base, no el límite. ¿Una pelea de videojuego en vivo, una cámara CCTV, un estadio que se arma pieza por pieza o una pantalla 2D propia? Tu IA lo programa dentro del proyecto con las piezas del kit y lo guarda en tu biblioteca para reusarlo.</p>
 					<ol class="medida-pasos">
-						<li><b>Busca</b><code>npx morfeo plantillas buscar "estadio"</code></li>
+						<li><b>Explora</b><code>npx morfeo capacidades</code></li>
 						<li><b>Construye</b><code>defineAmbiente({ planos, Set })</code></li>
 						<li><b>Guarda</b><code>npx morfeo plantilla guardar estadio</code></li>
 						<li><b>Varía</b><code>npx morfeo plantilla variante estadio estadio-noche</code></li>
@@ -431,47 +504,12 @@ onBeforeUnmount(() => {
 			</div>
 		</section>
 
-		<!-- DEL GUION AL VIDEO -->
-		<section class="bloque guion">
-			<div class="encabezado">
-				<p class="ceja">Cómo funciona</p>
-				<h2>Un archivo de texto. Un video terminado.</h2>
-				<p>Cada escena es lo que dice la voz y lo que aparece en pantalla. Las capas entran en la palabra exacta que la voz pronuncia.</p>
-			</div>
-			<div class="guion-par">
-				<div class="codigo">
-					<div class="codigo-barra"><span /><span /><span /><em>guiones/semaforo.mjs</em></div>
-					<pre><code><span class="k">export default</span> {
-  estilo: <span class="s">'maqueta'</span>,
-  voice: <span class="s">'narrador'</span>,
-  music: <span class="s">'chillpop'</span>,
-  scenes: [
-    { say: <span class="s">'Imagina que eres un semáforo.'</span> },
-    { say: <span class="s">'Pasan treinta mil coches al día.'</span>,
-      rotulo: <span class="s">'30 000 *COCHES*'</span>, rotuloEn: <span class="s">'treinta'</span> },
-    { say: <span class="s">'Cambiabas cada noventa segundos.'</span>,
-      capas: [{ tipo: <span class="s">'cronometro'</span>, a: <span class="n">90</span>,
-                en: <span class="s">'noventa'</span> }] },
-    { type: <span class="s">'cta'</span>, pide: <span class="s">'comenta'</span>, palabra: <span class="s">'VERDE'</span> },
-  ],
-};</code></pre>
-				</div>
-				<div class="flecha-grande" aria-hidden="true"><Icono nombre="flecha" /></div>
-				<div class="resultado">
-					<div class="tel tel-solo">
-						<video :src="b('/clips/maqueta.mp4')" :poster="b('/clips/maqueta.jpg')" muted loop playsinline preload="none" />
-					</div>
-					<p class="pie-tel"><code>npx morfeo render</code></p>
-				</div>
-			</div>
-		</section>
-
 		<!-- CON TU IA -->
 		<section class="bloque">
 			<div class="encabezado">
 				<p class="ceja">Con tu IA</p>
 				<h2>Pídelo con una frase.</h2>
-				<p>Abre tu proyecto en Claude Code o Codex. Morfeo trae las guías de oficio que tu IA sigue para escribir, animar y revisar; tú apruebas el guion y recibes el video.</p>
+				<p>Abre tu proyecto en Antigravity, Claude Code o Codex. Morfeo trae 5 skills de oficio que tu IA sigue para investigar, escribir el guion, animar y revisar la hoja visual antes de entregarte el MP4.</p>
 			</div>
 			<div class="ia-par">
 				<div class="chat" aria-label="Ejemplo de conversación">
@@ -695,6 +733,20 @@ onBeforeUnmount(() => {
 					</li>
 				</ol>
 				<a :href="b('/guia/primer-video')" class="boton principal">Tu primer video <Icono nombre="flecha" /></a>
+			</div>
+		</section>
+
+		<!-- PREGUNTAS FRECUENTES -->
+		<section class="bloque faq-bloque">
+			<div class="encabezado">
+				<p class="ceja">Preguntas frecuentes</p>
+				<h2>Todo claro antes de empezar.</h2>
+			</div>
+			<div class="faq-lista">
+				<details v-for="(f, i) in FAQS" :key="f.q" class="faq-item" :open="i === 0">
+					<summary>{{ f.q }}</summary>
+					<p>{{ f.a }}</p>
+				</details>
 			</div>
 		</section>
 
@@ -2105,10 +2157,126 @@ section {
 	color: var(--m-tinta);
 	background: color-mix(in srgb, var(--m-acento, #6366f1) 16%, var(--m-panel));
 }
+.ecosistema {
+	margin-top: -18px !important;
+	margin-bottom: 56px !important;
+	padding-top: 20px !important;
+	padding-bottom: 20px !important;
+	border-top: 1px solid var(--m-linea);
+	border-bottom: 1px solid var(--m-linea);
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 14px;
+}
+.eco-etiqueta {
+	margin: 0 !important;
+	font-family: var(--vp-font-family-mono);
+	font-size: 11.5px;
+	font-weight: 800;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--m-tenue);
+}
+.eco-lista {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+.eco-pill {
+	padding: 5px 12px;
+	border-radius: 999px;
+	border: 1px solid var(--m-linea-fuerte);
+	background: var(--m-panel);
+	font-size: 12.5px;
+	font-weight: 700;
+	color: var(--m-tinta);
+}
+.flujo-grid {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 16px;
+	margin: 24px 0 32px;
+}
+.flujo-card {
+	border: 1px solid var(--m-linea-fuerte);
+	border-radius: 18px;
+	padding: 20px;
+	background: var(--m-panel);
+}
+.flujo-num {
+	display: inline-block;
+	font-family: var(--vp-font-family-mono);
+	font-size: 12px;
+	font-weight: 900;
+	color: var(--m-acento, #6366f1);
+	background: color-mix(in srgb, var(--m-acento, #6366f1) 14%, transparent);
+	padding: 3px 10px;
+	border-radius: 999px;
+	margin-bottom: 10px;
+}
+.flujo-card h3 {
+	margin: 0 0 8px !important;
+	font-family: var(--m-display);
+	font-size: 18px;
+	line-height: 1.25;
+}
+.flujo-card p {
+	margin: 0 !important;
+	font-size: 14px;
+	line-height: 1.5;
+	color: var(--m-tenue);
+}
+.faq-lista {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	margin-top: 22px;
+}
+.faq-item {
+	border: 1px solid var(--m-linea-fuerte);
+	border-radius: 16px;
+	padding: 16px 20px;
+	background: var(--m-panel);
+}
+.faq-item summary {
+	cursor: pointer;
+	font-family: var(--m-display);
+	font-size: 17px;
+	font-weight: 700;
+	color: var(--m-tinta);
+	list-style: none;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 12px;
+}
+.faq-item summary::-webkit-details-marker {
+	display: none;
+}
+.faq-item summary::after {
+	content: '+';
+	font-family: var(--vp-font-family-mono);
+	font-size: 20px;
+	color: var(--m-tenue);
+	flex: none;
+}
+.faq-item[open] summary::after {
+	content: '−';
+	color: var(--m-acento, #6366f1);
+}
+.faq-item p {
+	margin: 12px 0 0 !important;
+	font-size: 14.5px;
+	line-height: 1.6;
+	color: var(--m-tenue);
+}
 @media (max-width: 960px) {
 	.novedades-grid {
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 	}
+	.flujo-grid,
 	.comparativa {
 		grid-template-columns: 1fr;
 	}
