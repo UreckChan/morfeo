@@ -10,6 +10,13 @@ export type Version = {
 
 export const VERSIONES: Version[] = [
 	{
+		v: '5.8.1',
+		fecha: '2026-12-15',
+		titulo: 'Rediseño completo de Morfeo Estudio con la identidad de la documentación',
+		resumen: 'Morfeo Estudio adopta el diseño oficial de morfeo.ureck.dev: negro tinta (#0b0b0f), panel grafito (#141418) y lima eléctrico (#c6f432), logo luna + play con insignia STUDIO, tipografía Bricolage Grotesque + Instrument Sans + JetBrains Mono, selector de tema oscuro/claro, escenario con rejilla de estudio, etiquetas de pistas (Escenas, Voz, Música) y ondas sincronizadas al tema.',
+		tipo: 'arreglo',
+	},
+	{
 		v: '5.8.0',
 		fecha: '2026-12-15',
 		titulo: 'Morfeo estudio: edita música y textos en el navegador',

@@ -15,6 +15,17 @@ npm install morfeo@latest
 <Versiones enlaces="misma" />
 </div>
 
+## 5.8.1 {#v5-8-1}
+
+<p class="fecha-version">15 de diciembre de 2026</p>
+
+Rediseño completo de **Morfeo Estudio** (`npx morfeo studio`) para igualar la identidad editorial de la documentación:
+
+- **Paleta y marca oficial:** negro tinta (`#0b0b0f`), panel grafito (`#141418`), lima eléctrico (`#c6f432`), logo luna + play en cabecera y favicon, e insignia `STUDIO`.
+- **Tipografía y jerarquía:** `Bricolage Grotesque` en títulos, `Instrument Sans` en interfaz y `JetBrains Mono` en encabezados técnicos, reloj tabular y etiquetas de pistas (`ESCENAS`, `VOZ`, `MÚSICA`).
+- **Tema oscuro y claro:** botón en la cabecera para alternar entre oscuro (`#0b0b0f` + lima) y claro (`#f7f7f4` + negro tinta/lima), sincronizando también las formas de onda del timeline.
+- **Pulido de interfaz:** escenario con rejilla sutil de estudio, pestañas segmentadas con iconos y radios concéntricos, controles de posición alineados al píxel y bloque musical con asas y cabezal en lima eléctrico.
+
 ## 5.8.0 {#v5-8-0}
 
 <p class="fecha-version">15 de diciembre de 2026</p>
