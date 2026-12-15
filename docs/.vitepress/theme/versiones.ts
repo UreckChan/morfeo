@@ -10,6 +10,13 @@ export type Version = {
 
 export const VERSIONES: Version[] = [
 	{
+		v: '5.7.0',
+		fecha: '2026-12-15',
+		titulo: '37 peinados, caras más expresivas, nuevas ropas (varsity, kimono, gabardina…), 84 jugadas y 28 festejos icónicos',
+		resumen: 'Ojos 3D con iris en triple capa y doble brillo (9 formas incl. felinos/caidos/anime y 12 colores), cejas cortadas/rectas, nariz esculpida y 9 barbas/6 bigotes; 37 peinados en capas con 3 tonos (+12 nuevos: fade, mullet, wolf-cut, cortina, samurai, coletas, pompadour, undercut, rizos-altos…); 26 torsos (+8: varsity, bomber, gabardina, kimono, tactico, crop-top, jersey-basket, poncho), pantalones cargo/jogger/bermuda, sneakers/botas tácticas y 65 recetas; y 84 jugadas deportivas (+24: panenka, vaselina, rabona, taconazo, alley-oop, step-back, buzzer-beater, dejada, smash, grand-slam, hail-mary…) + 28 festejos comunes e icónicos con detección por voz y confeti 3D.',
+		tipo: 'menor',
+	},
+	{
 		v: '5.6.2',
 		fecha: '2026-12-15',
 		titulo: 'Ciudades 3D rediseñadas con 6 arquitecturas (Tokio, Europa, Latina, Cyberpunk, Costera y Moderna)',

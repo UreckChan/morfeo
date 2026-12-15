@@ -15,6 +15,28 @@ npm install morfeo@latest
 <Versiones enlaces="misma" />
 </div>
 
+## 5.7.0 {#v5-7-0}
+
+<p class="fecha-version">15 de diciembre de 2026</p>
+
+Salto visual en personajes 3D (caras, peinados y ropa) y en la energía de las jugadas y festejos deportivos:
+
+<figure><img src="/img/v57-personajes-deportes.jpg" alt="Morfeo 5.7.0: caras esculpidas, peinados en capas, sudadera con doble capucha, armadura con ribete dorado y festejos deportivos con confeti 3D" loading="lazy" style="width:100%;border-radius:12px"><figcaption>Novedades 5.7.0: iris en triple capa, peinados en capas de 3 tonos, detalles de ropa (sudadera, uniforme con escudo, armadura) y jugadas con impacto luminoso y confeti 3D</figcaption></figure>
+
+- **Caras más expresivas y variadas (`CaraRasgos` y `CaraBloque`):**
+  - Iris en **triple capa** (anillo limbal oscuro, iris base y halo cálido interno) con **doble brillo corneal** que desaparece limpiamente al parpadear.
+  - **9 formas de ojos** (`+ felinos, caidos, anime`), **12 colores de iris** (`+ ambar, turquesa, violeta, dorado, rojo`), **8 cejas** (`+ cortadas, rectas`), **5 estilos de labios** (`+ corazon, sonrisa-ladina`), nariz esculpida, rubor natural en pómulos y **9 barbas / 6 bigotes** (`+ perilla, degradada, dali`).
+- **37 peinados en capas y 3 tonos armónicos (redondos y bloques):**
+  - Paleta satinada de 3 tonos suaves, mechones anchos traslapados, patillas integradas y ligas de color.
+  - **12 cortes nuevos:** `fade`, `mullet`, `wolf-cut`, `cortina`, `samurai`, `coletas`, `trenza-francesa`, `dreadlocks-altos`, `pompadour`, `undercut`, `rizos-altos` y `media-cola`.
+- **Más variedad de ropas y atuendos (26 torsos, 11 piernas, 10 calzados y 65 recetas):**
+  - **8 torsos nuevos:** `varsity`, `bomber`, `gabardina`, `kimono`, `tactico`, `crop-top`, `jersey-basket` y `poncho`; más mejoras en `uniforme` (escudo en pecho despejado del dorsal), `sudadera` (doble capucha y canguro) y `armadura` (ribete dorado y gema).
+  - **Nuevas piernas y calzado:** `cargo`, `jogger`, `bermuda`, `sneakers` y `botas-tacticas`, más **8 recetas nuevas** (`urbano`, `detective`, `samurai`, `tactico`, `universitario`, `ajedrecista`, `streamer`, `retro`) y mayor diversidad automática en `lookAlAzar`.
+- **84 jugadas deportivas reales (+24 nuevas) y 28 festejos comunes e icónicos:**
+  - **Nuevas jugadas:** fútbol (`panenka`, `vaselina`, `rabona`, `taconazo`, `tiro-esquina`, `olimpico`, `barrida`), básquet (`alley-oop`, `step-back`, `buzzer-beater`, `fadeaway`, `eurostep`), voleibol (`plancha`, `finta-voleibol`, `saque-salto`), tenis (`dejada`, `smash`, `passing`), béisbol (`grand-slam`, `doble-play`), box (`gancho`, `combinacion`) y americano (`hail-mary`, `intercepcion`).
+  - **28 festejos (`persona.accion` / `jugada.festejo`):** `siuuu` y `calma` (Cristiano), `pose-suelo`, `arquero` y `banderilla` (Cuauhtémoc Blanco), `palmas-cielo` y `oreja` (Messi), `brazos-cruzados` (Mbappé), `encoger-hombros` (Jordan), `silenciador` y `corona` (LeBron), `a-dormir` (Curry), `hielo`, `salto-pecho` (voleibol), `puno-tenis` y `reverencia` (tenis/ajedrez), `bate-aire` (béisbol), `guantes-arriba` (box), `rayo` (Usain Bolt), `jaque-mate` (ajedrez/esports), `rodillas`, `voltereta`, `puno-cielo`, `baile-gol`, `silencio`, `corazon`, `trofeo` y `derrota`.
+  - **Detección automática desde la voz + espectáculo 3D:** si la narración nombra el festejo o al jugador, `jugada.festejo` se asigna solo; `JugadaEnSet` hace correr a los **compañeros a celebrar**, pone a los **rivales en `derrota`** y suma **onda de impacto luminoso, chispas doradas y lluvia de confeti 3D**.
+
 ## 5.6.2 {#v5-6-2}
 
 <p class="fecha-version">15 de diciembre de 2026</p>
