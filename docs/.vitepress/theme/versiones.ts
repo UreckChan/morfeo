@@ -10,6 +10,13 @@ export type Version = {
 
 export const VERSIONES: Version[] = [
 	{
+		v: '6.0.0',
+		fecha: '2026-12-16',
+		titulo: 'Suite de Terror, Monstruos y Suspenso + nuevo motor de Miniaturas y Portadas (8 estilos)',
+		resumen: '13 monstruos 3D nuevos (Llorona, Charro Negro, El Silbón, Duende, Bruja de Fuego, Sonrisa Oscura, Entidad Backrooms, Muñeca Poseída, Payaso Siniestro, Doctor Peste, Espectro, Parca y Araña Gigante; 23 en total) + 8 acciones; 9 máscaras, 6 torsos, 9 atuendos, 3 ojos, 2 pieles y 12 objetos en mano; 6 escenarios 3D de terror (backrooms, pasillo-oscuro, panteon, casa-abandonada, sotano y puente-rio); 4 cámaras virales (bodycam, vhs-cam, vision-nocturna, mirilla) y 9 SFX sintetizados; y nuevo motor de miniaturas/portadas con 8 estilos automáticos (viral, terror, cine, versus, roblox, expediente, editorial, limpia), renglones balanceados sin tapar caras y comando rápido morfeo miniatura / morfeo portada.',
+		tipo: 'mayor',
+	},
+	{
 		v: '5.9.0',
 		fecha: '2026-12-15',
 		titulo: 'Ideas para cada historia, piezas propias y música famosa sin copyright',

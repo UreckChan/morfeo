@@ -15,6 +15,32 @@ npm install morfeo@latest
 <Versiones enlaces="misma" />
 </div>
 
+## 6.0.0 {#v6-0-0}
+
+<p class="fecha-version">16 de diciembre de 2026</p>
+
+Lanzamiento mayor dedicado a **Terror, Leyendas Urbanas y Suspenso** para Shorts, TikTok y Reels:
+
+<figure><img src="/img/v60-terror.jpg" alt="Morfeo 6.0.0: Backrooms con traje hazmat y VHS, La Llorona y el Charro Negro en el puente del río con Bodycam, Panteón con Doctor Peste y Parca en visión nocturna, y Pasillo Oscuro con Payaso Siniestro visto desde una mirilla" loading="lazy" style="width:100%;border-radius:12px"><figcaption>Novedades 6.0.0: escenarios de terror (Backrooms, Puente del Río, Panteón, Pasillo Oscuro), nuevos monstruos 3D, máscaras/trajes de horror y cámaras virales (VHS, Bodycam, Visión Nocturna y Mirilla)</figcaption></figure>
+
+- **23 monstruos 3D (+13 nuevos) y 8 acciones de terror:**
+  - Leyendas latinoamericanas: `llorona`, `charroNegro`, `silbon`, `duende` y `brujaFuego`.
+  - Entidades virales y clásicas: `sonrisaOscura`, `entidadBackrooms`, `munecaPoseida`, `payasoSiniestro`, `doctorPeste`, `espectro`, `parca` y `aranaGigante`.
+  - Acciones corporales de suspenso: `acechar`, `susto`, `cabeza-torcida`, `temblar`, `alumbrar`, `flotar`, `mirar-atras` y `esconderse`.
+- **Vestuario, máscaras, rasgos y utilería de horror:**
+  - 9 máscaras y tocados: `mascara-peste`, `mascara-hockey`, `mascara-calavera`, `mascara-gas`, `mascara-sonrisa`, `mascara-payaso`, `capucha-oscura`, `velo-rasgado` y `cuernos`.
+  - 6 torsos (`hazmat`, `bata-hospital`, `tunica-culto`, `ropa-rasgada`, `camisa-fuerza`, `vestido-antiguo`) y 9 atuendos listos (`hazmat`, `cultista`, `paciente`, `slasher`, `exorcista`, `sobreviviente`, `noviafantasma`, `doctorpeste`, `medium`).
+  - Ojos de terror (`huecos`, `blancos`, `sangre`), tonos de piel (`cadaver`, `ceniza`) y 12 objetos en mano: `linterna` (con haz de luz 3D), `vela`, `farol`, `crucifijo`, `hacha`, `guadana`, `globo-rojo`, `craneo`, `cinta-vhs`, `camara-mano`, `radio` y `muneca`.
+- **6 escenarios 3D de terror y suspenso** (con detección automática por voz y camas de audio dedicadas): `backrooms`, `pasillo-oscuro`, `panteon`, `casa-abandonada`, `sotano` y `puente-rio`.
+- **4 capas de cámara viral en pantalla completa:** `bodycam` (HUD táctico policial Axon), `vhs-cam` (videocámara 1998 con tracking y scanlines), `vision-nocturna` (visor infrarrojo verde NVG) y `mirilla` (máscara circular de puerta).
+- **9 efectos de sonido de terror sintetizados** listos sin descargas externas: `riser`, `stinger`, `estatica-vhs`, `golpe-puerta`, `crujido`, `silbido-siniestro`, `campana-funebre`, `zumbido-fluorescente` y `viento-nocturno`.
+- **Nuevo motor de miniaturas y portadas (8 estilos + comando rápido):**
+  - 8 diseños profesionales que se adaptan automáticamente al estilo del video (o con `portada: {texto, estilo, etiqueta, pie, acento, posicion, zoom, marca}` / `portadaEstilo`): `viral`, `terror`, `cine`, `versus`, `roblox`, `expediente`, `editorial` y `limpia`.
+  - Tipografía en el tercio inferior dentro del recorte 3:4 de TikTok/Shorts/Reels (sin tapar caras ni monstruos), renglones balanceados sin palabras huérfanas, zoom inteligente que nunca corta overlays de cámara y respeto a `tema: {marca: 'ninguna'}`.
+  - Nuevo comando rápido **`npx morfeo miniatura <id>`** (alias `portada`) para regenerar solo la miniatura y portada en ~3 segundos sin volver a renderizar el video ni gastar voz (`--estilo`, `--texto`, `--etiqueta`, `--pie`, `--en`, `--escena`, `--salida`).
+
+<figure><img src="/img/v60-portadas.jpg" alt="Morfeo 6.0.0: 4 estilos del nuevo motor de portadas (terror, expediente, cine y viral) con etiquetas, pies y sujeto despejado arriba" loading="lazy" style="width:100%;border-radius:12px"><figcaption>Nuevo motor de portadas 6.0.0: estilos terror, expediente, cine y viral generados en segundos con morfeo portada</figcaption></figure>
+
 ## 5.9.0 {#v5-9-0}
 
 <p class="fecha-version">15 de diciembre de 2026</p>
