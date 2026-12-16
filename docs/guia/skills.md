@@ -28,8 +28,10 @@ npx morfeo skills --lista   # solo las muestra
 - **Codex u otra IA** las lee desde `.agents/skills/` o `node_modules/morfeo/skills/`; `AGENTS.md` le dice cuál abrir en cada paso.
 
 Corre `npx morfeo skills` después de actualizar Morfeo. Solo reemplaza las cinco carpetas `morfeo-*`; tus otras
-skills no se tocan. Si tu proyecto es anterior a la 0.7.0, su `AGENTS.md` no las menciona: copia la tabla de
-"Guías de oficio" desde `node_modules/morfeo/plantilla/AGENTS.md`.
+skills no se tocan. También pone al día la parte de Morfeo en `AGENTS.md`, sin cambiar lo que escribiste fuera de ella.
+
+Si tu proyecto es anterior a la 5.9.0, su `AGENTS.md` no tiene esa parte marcada y no se toca. Para cambiarlo por la guía
+nueva corre `npx morfeo skills --agentes`: guarda una copia del anterior en `.morfeo/` para que pases lo tuyo.
 
 ## Qué cambia en los videos
 

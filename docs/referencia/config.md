@@ -39,6 +39,7 @@ export default defineConfig({
 | `marca` | Nombre, logo (imagen cuadrada), redes, lo que dice la voz en el cierre, la etiqueta del gancho y el texto del botón |
 | `voces` | Alias de voces. Ver [Voces](../guia/voces-musica) |
 | `musicas` | Alias de música |
+| `musicaConCredito` | `true` activa la [música famosa](../guia/voces-musica#musica-famosa) que pide crédito (apagada por defecto) |
 | `estilos` | Tus estilos, con `base` para heredar de uno existente |
 | `personajes` | Personajes con poses. Ver [Personajes](../guia/series#personajes) |
 | `componentes` | Componentes de React. Ver [Componentes](../guia/componentes) |

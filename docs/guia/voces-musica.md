@@ -140,6 +140,31 @@ Para elegirla, moverla y recortarla escuchando el video, usa el [estudio](./edit
 
 Alias en el config: `musicas: {intro: {archivo: './musica/intro.mp3', volumen: 0.8}}`.
 
+### Música famosa
+
+Piezas que todos reconocen, de dominio público o CC0: no piden crédito.
+
+```bash
+npx morfeo musica                        # la lista, por emoción
+npx morfeo musica buscar "persecución"   # las que le quedan a tu escena
+npx morfeo musica oir can-can            # escucharla
+```
+
+```js
+music: 'famosa:can-can'
+music: {famosa: 'can-can', volumen: 0.9, inicio: 12}
+```
+
+Se descarga la primera vez que la usas y queda guardada en tu computadora.
+
+Otras piezas gratuitas obligan a poner el crédito en la descripción de cada publicación, por eso vienen apagadas. Si lo
+vas a poner, agrega `musicaConCredito: true` en `morfeo.config.mjs`; Morfeo escribe el crédito en el texto del post.
+
+::: tip Si YouTube la reclama
+A veces marca por error música clásica libre. `salida/creditos.md` guarda el enlace a la licencia para disputarlo. Los
+éxitos de artistas actuales no se pueden incluir gratis: agrégalos dentro de TikTok, Reels o Shorts al publicar.
+:::
+
 ## Efectos por acción
 
 Desde 3.3 los efectos salen de lo que pasa en pantalla: pasos al correr, patada, red y ovación en un gol, silbato

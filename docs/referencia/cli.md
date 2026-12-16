@@ -12,6 +12,8 @@ npx morfeo <comando> [opciones]
 |---|---|
 | `nuevo <carpeta>` | Crea un proyecto con videos de ejemplo |
 | `nuevo-video <id>` | Crea un video desde una base que ya renderiza. `--look 2d`, `3d`, `serie`, `mito`, `escalada`, `biografia` o `construiste` (o `--formula`) |
+| `ideas "tema"` / `ideas <id>` | Qué herramientas le sirven a cada escena, primero las que no has usado hace poco, y una escena a la medida |
+| `capacidades [familia]` | Todo lo que puedes usar, por intención; con una familia, el detalle con ejemplos. `capacidades buscar "…"`, `--json` |
 | `formulas` | Lista las fórmulas de historia con su gancho de ejemplo |
 | `serie iniciar "Nombre"` / `estado` / `voto <n>` / `terminar` | Serie interactiva: cada parte termina en elección y espera el voto (`--nota "61% en comentarios"`); `terminar` la archiva en `series/` |
 | `costo [ids]` | Cuántos caracteres de voz de pago gastaría el render (lo que está en caché no cuenta). En `render`, `--tope 2000` lo detiene si se pasa |
@@ -20,15 +22,17 @@ npx morfeo <comando> [opciones]
 | `serie "tema"` | Varios videos encadenados (`--partes 4`), cada uno abre recordando el anterior y cierra pidiendo el siguiente. `--ia`, `--investigar`, `--voz` |
 | `carrusel <id>` | Del video hecho: carrusel de imágenes de los momentos clave (`--formato 9:16`, `--max 8`) e hilo para X/Threads |
 | `plantillas [buscar "x"]` | Tu [biblioteca de elementos](../guia/elementos-propios) (lugares, piezas, escenarios, personajes, capas). `--tipo ambiente` |
+| `plantilla nueva <tipo> <nombre>` | Crea una [pieza propia](../guia/elementos-propios#empezar-una-pieza-con-plantilla-nueva) que ya funciona: `escena` (`--base juego`, `transforma`, `corte` o `libre`), `lugar`, `pieza`, `escenario`, `pantalla`, `rotulo` o `prenda` |
 | `plantilla guardar <nombre>` | Guarda un elemento del proyecto en la biblioteca: `--palabras "a, b"`, `--descripcion`, `--vista imagen.png`, `--como otro-nombre`, `--reemplazar` |
 | `plantilla usar <nombre>` | Copia uno de la biblioteca al proyecto para cambiarlo y lo registra en `morfeo.config.mjs` |
 | `plantilla editar <nombre>` | Guarda una copia y dice qué archivo cambiar; `plantilla deshacer <nombre>` la regresa |
 | `plantilla variante <base> <nueva>` | Otra versión con nombre propio (de noche, en ruinas…); la original no cambia |
-| `skills` | Instala o actualiza las [guías para tu IA](../guia/skills) en `.claude/skills/` (`--lista` solo las muestra) |
+| `skills` | Instala o actualiza las [guías para tu IA](../guia/skills) en `.claude/skills/` y `.agents/skills/`, y la parte de Morfeo en tu `AGENTS.md` (`--lista` solo las muestra) |
 | `clonar <video.mp4>` | Mide un video que te gusta (cortes, color, texto, voz, lugar, hora y protagonista) y lo vuelve un estilo (`estilos/<nombre>.json`), un guion borrador con su ritmo y su lugar, y un reporte. Solo guarda medidas: nada del video original. `--nombre mi-clon`, `--sin-voz`. Ver [Clonar un estilo](../guia/estilos#clonar-el-estilo-de-un-video) |
 | `ajustar <id>` | Qué tanto se parece el video hecho a su estilo (0–100) y el grado de color que lo acercaría; lo guarda para los siguientes videos de ese estilo. También pasa solo al terminar `render` o `animatica`. Ver [Que el estilo aprenda](../guia/estilos#que-el-estilo-aprenda-con-cada-video) |
 | `aprobar <id>` / `rechazar <id>` | Tu voto: aprobar vuelve ese video referencia de su estilo y fija su grado; rechazar deja de usar lo aprendido de él |
 | `estilo` | Abre la página para crear tu estilo (guarda `estilo.json`). `--desde https://tusitio.com` toma los colores y la letra de tu web |
+| `musica` | [Música famosa](../guia/voces-musica#musica-famosa) sin copyright: `musica buscar "persecución"`, `musica oir <nombre>` |
 | `voces` | Las voces gratis; `--elevenlabs` lista las más usadas de su biblioteca en español con su ID (`--acento mexicano`, `--genero mujer`, `--muestras 5` genera una muestra de cada una; `--tono nervioso`, `--edad joven`, `--uso personajes`, `--buscar "texto"`, `--detalle`) |
 | `previa <id>` | Solo el gancho (~8 s) para aprobarlo, con la voz gratis de borrador. `--hasta 5`, `--voz-final` |
 | `studio [id]` | Editor en el navegador: música, audio, textos y render. `--puerto 4000`, `--sin-abrir`. Ver [Editar a mano en el estudio](../guia/editor) |

@@ -40,6 +40,28 @@ export default defineConfig({
 });
 ```
 
+## Empezar una pieza con `plantilla nueva`
+
+```bash
+npx morfeo plantilla nueva escena MiEscena --base transforma
+npx morfeo plantilla nueva lugar faro
+```
+
+Crea el archivo, lo registra en `morfeo.config.mjs` y lo deja funcionando: cambias el dibujo por el de tu historia. Los tipos
+son `escena`, `lugar`, `pieza`, `escenario`, `pantalla`, `rotulo` y `prenda`.
+
+| Base de escena | Para |
+|---|---|
+| `juego` | Algo que se juega en pantalla |
+| `transforma` | Un objeto que cambia en la palabra clave |
+| `corte` | Un lugar visto por dentro, cuarto por cuarto |
+| `libre` | Empezar casi en blanco |
+
+Las escenas usan el kit de acabado de `morfeo/kit`: `EscenaPulida` (fondo con luz y profundidad), `PanelPulido`,
+`TextoAjustado` (la letra del video, sin salirse de su caja), `BloqueVolumen` y `Figura2D`.
+
+Si la escena llena el cuadro en un video con lugares 3D, ponle `ambiente: false`; así el último lugar no se asoma detrás.
+
 ## Un lugar 3D propio
 
 Un lugar propio tiene todo lo de los de fábrica: planos con nombre, persona, gente, fila, letrero, objeto, hora, clima,

@@ -15,6 +15,34 @@ npm install morfeo@latest
 <Versiones enlaces="misma" />
 </div>
 
+## 5.9.0 {#v5-9-0}
+
+<p class="fecha-version">15 de diciembre de 2026</p>
+
+Tu IA conoce todo lo que trae Morfeo, crea lo que falta y los videos salen más pulidos.
+
+- **Ideas para cada historia:** `npx morfeo ideas "tema"` (o `ideas <id>` con el guion hecho) propone, escena por escena,
+  qué herramientas le sirven a lo que dice la voz. Da prioridad a lo que no has usado en tus últimos videos y siempre
+  sugiere una escena a la medida.
+- **Catálogo por intención:** `npx morfeo capacidades` responde a "mostrar una cifra" o "ver algo por dentro"; con una familia
+  (`capacidades lugar`) o `capacidades buscar "…"` da el detalle con ejemplos listos para pegar.
+- **Piezas propias que ya funcionan:** `npx morfeo plantilla nueva escena MiEscena` deja una escena registrada y animada. También
+  hay bases de lugar, pieza, escenario, pantalla, rótulo y prenda, y un
+  [kit de acabado](/guia/elementos-propios#empezar-una-pieza-con-plantilla-nueva).
+- **Música famosa sin copyright:** piezas como *Can-can*, *En la gruta del rey de la montaña* o *The Entertainer* con
+  `music: 'famosa:can-can'`. Las que piden crédito vienen apagadas. Ver [Música famosa](/guia/voces-musica#musica-famosa).
+- **Muchos menos choques:** quien camina rodea a los demás, dos personas ya no comparten asiento y los adornos le dejan su
+  lugar al objeto de la escena.
+- **`revisar` ayuda más:** avisa de campos mal escritos ("¿quisiste decir…?"), de lo que repites entre videos, de arranques
+  oscuros o quietos y de escenas propias con zonas lisas o letra muy chica.
+- **Guías al día:** `npx morfeo skills` también actualiza la parte de Morfeo en tu `AGENTS.md`, sin borrar lo que escribiste.
+- **Arreglos:** varios lugares salían quemados por exceso de luz, la gorra de policía y la de piloto quedaban dentro de la
+  cabeza, y las escenas a la medida aparecían en miniatura por un instante en algunos cortes.
+
+Al volver a renderizar un video anterior, algunas personas o adornos pueden salir en otro lugar. En un proyecto
+que ya tienes, corre `npx morfeo skills --agentes` después de instalar: cambia tu `AGENTS.md` por la guía nueva y guarda una
+copia del anterior.
+
 ## 5.8.1 {#v5-8-1}
 
 <p class="fecha-version">15 de diciembre de 2026</p>

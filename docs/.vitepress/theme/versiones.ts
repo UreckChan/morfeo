@@ -10,6 +10,13 @@ export type Version = {
 
 export const VERSIONES: Version[] = [
 	{
+		v: '5.9.0',
+		fecha: '2026-12-15',
+		titulo: 'Ideas para cada historia, piezas propias y música famosa sin copyright',
+		resumen: 'morfeo ideas propone qué usar en cada escena y una escena a la medida, capacidades busca por intención, plantilla nueva crea piezas que ya funcionan, hay música clásica famosa libre de derechos y personas, consolas y objetos chocan mucho menos.',
+		tipo: 'menor',
+	},
+	{
 		v: '5.8.1',
 		fecha: '2026-12-15',
 		titulo: 'Rediseño completo de Morfeo Estudio con la identidad de la documentación',
