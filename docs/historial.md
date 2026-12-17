@@ -15,6 +15,35 @@ npm install morfeo@latest
 <Versiones enlaces="misma" />
 </div>
 
+## 6.2.0 {#v6-2-0}
+
+<p class="fecha-version">17 de diciembre de 2026</p>
+
+Historias de videojuegos, héroes y monstruos, en 3D y en 2D:
+
+<figure><img src="/img/v62-niveles-poderes.jpg" alt="Niveles de plataformas en 3D y 2D, un hombre lobo gigante, monstruos dibujados y una transformación de ángel" loading="lazy" style="width:100%;border-radius:12px"><figcaption>Niveles, poderes, transformaciones y monstruos 2D</figcaption></figure>
+
+- **Niveles de plataformas:** ambiente `mundo-plataformas` en 3D y capa `plataformas` en 2D. Hay 8 temas, 14 plataformas, 8 trampas, 12 objetos y enemigos. Se arman solos o con tus `piezas`, y el personaje llega a la meta o se cae.
+- **14 poderes:** `poder: 'rayo'` en la escena (3D) o capa `poder` (2D). En 3D arrancan cuando la voz los dice, suenan solos y eligen una toma de cuerpo entero.
+- **11 transformaciones:** `transformacion: 'gigante'` en la escena o capa `transformacion`. En 3D siguen en las escenas siguientes de esa misma persona.
+- **Los 23 monstruos en 2D:** capa `monstruo2d`.
+- **Objetos de juego en cualquier lugar 3D:** cofres, banderas o trampas con `piezas` en el ambiente.
+- **Para tu IA:** todo está en `morfeo ideas` y `morfeo capacidades`, con una guía nueva dentro de las skills.
+
+Ejemplos para copiar: [Niveles, poderes y transformaciones](/guia/niveles-y-poderes).
+
+## 6.1.0 {#v6-1-0}
+
+<p class="fecha-version">16 de diciembre de 2026</p>
+
+Salto de calidad visual, fluidez y coreografía real en 3D desde el primer intento:
+
+- **Texturas PBR procedurales reales** (`map` + `roughnessMap` + `bumpMap`): papel tapiz húmedo de los Backrooms con patrón geométrico y manchas, alfombra mojada con charcos reflectantes, plafón acústico con cuadrícula y goteras, concreto agrietado, tapiz oscuro envejecido, tela plisada sucia y haces de luz volumétricos suaves.
+- **Monstruos 3D más orgánicos y animados:** `entidadBackrooms` con columna/costillas de cables, rodillas invertidas, garras y marcha acechante; `espectro` con 8 tiras de sudario ondulantes, brazos esqueléticos y cráneo encapuchado; `sonrisaOscura` humanoide encorvada con garras y 15 dientes afilados; `llorona` y `parca` con tela PBR en capas y sombra de contacto real.
+- **Linterna siempre orientada al frente y materiales mejorados:** `Persona3D` compensa automáticamente la muñeca de `linterna` para apuntar hacia donde mira el personaje en cualquier acción (caminar, correr, parado o alumbrar) con haz en doble cono aditivo y luz puntual; casco `hazmat` sellado con visor reflectante; polvo vivo, sombras reales y balanceo orgánico de cámara en mano (`mano`).
+- **Piezas cinematográficas listas en `morfeo/kit` + movimiento real en `figuras`:** nuevas piezas exportadas para escenas multi-acto (`PuertaSalida3D` con letrero luminoso `EXIT`, `PuertaSeguridad3D` con cierre, cerrojo metálico deslizante y mirilla, `MonitorApagon3D` con colapso CRT en línea blanca a pantalla negra, `TunelCaida3D` de caída libre vertical, además de `Monstruo3D` y `Animal3D`); y trayectorias/comportamientos en `figuras` (`hastaPos`, `comportamiento: 'acechar' | 'perseguir' | 'abalanzar' | 'parpadeo-acerca' | 'cruzar'`).
+- **Sincronía exacta con la voz y revisión más inteligente:** todos los componentes personalizados reciben ahora `progreso` (`0..1` exacto de la escena) junto a `dur` y `cuando('palabra')`; `morfeo revisar` avisa si una `mirilla` fija en `en: 0` taparía acciones previas o posteriores narradas en la escena; y las skills (`morfeo-3d`, `morfeo-animacion`, `morfeo-video`) guían a la IA desde el principio en orientación 3D, persecuciones, caídas y escenas multi-acto.
+
 ## 6.0.0 {#v6-0-0}
 
 <p class="fecha-version">16 de diciembre de 2026</p>

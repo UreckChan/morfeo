@@ -10,6 +10,20 @@ export type Version = {
 
 export const VERSIONES: Version[] = [
 	{
+		v: '6.2.0',
+		fecha: '2026-12-17',
+		titulo: 'Niveles de plataformas, poderes, transformaciones y monstruos en 2D',
+		resumen: 'Niveles de plataformas en 3D y 2D con 8 temas, trampas, objetos y enemigos; 14 poderes y 11 transformaciones que arrancan con la voz; los 23 monstruos también en 2D; y cofres, trampas o banderas en cualquier lugar 3D.',
+		tipo: 'menor',
+	},
+	{
+		v: '6.1.0',
+		fecha: '2026-12-16',
+		titulo: '3D PBR cinematográfico, piezas multi-acto en el kit, linterna corregida y sincronía exacta por voz',
+		resumen: '6 texturas PBR procedurales + monstruos orgánicos rediseñados; linterna en Persona3D compensada para apuntar siempre al frente con doble haz suave; 4 piezas animadas nuevas en morfeo/kit (PuertaSalida3D, PuertaSeguridad3D con cerrojo, MonitorApagon3D con colapso CRT y TunelCaida3D) + Monstruo3D/Animal3D; cámara en mano (`mano`) y movimiento real en `figuras` (`hastaPos`, `comportamiento`); prop `progreso` (0..1) automático en componentes; aviso en `morfeo revisar` contra mirillas que tapan acciones; y skills actualizadas para dirigir bien desde el primer render.',
+		tipo: 'menor',
+	},
+	{
 		v: '6.0.0',
 		fecha: '2026-12-16',
 		titulo: 'Suite de Terror, Monstruos y Suspenso + nuevo motor de Miniaturas y Portadas (8 estilos)',

@@ -386,6 +386,11 @@ ambiente: {nombre: 'estadio-capas', opciones: {capas: {gradas: 2, vigas: 5, tech
 
 Las `etiquetas` de cada escena salen solo en su escena, aunque varias escenas compartan el lugar.
 
+### Niveles de plataformas (6.2)
+
+`mundo-plataformas` es un nivel de videojuego que la persona recorre saltando, y `piezas` pone cofres, trampas o banderas en
+cualquier otro lugar 3D. Ver [Niveles, poderes y transformaciones](./niveles-y-poderes).
+
 ### Actores: lo que se mueve cuando lo dice la voz (4.8)
 
 `actores` en una escena pone carros, personas o animales del lugar que arrancan, frenan o cruzan en su palabra:

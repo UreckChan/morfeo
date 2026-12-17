@@ -231,6 +231,7 @@ Las piezas que más retienen en los videos que funcionan: tests, comparaciones, 
 
 ## Más
 
+- `plataformas`, `poder`, `transformacion` y `monstruo2d`: ver [Niveles, poderes y transformaciones](./niveles-y-poderes).
 - `personaje`: ver [Series y personajes](./series#personajes).
 - `modelo` y `escena3d`: ver [3D](./3d).
 - `componente`: ver [Componentes propios](./componentes).
