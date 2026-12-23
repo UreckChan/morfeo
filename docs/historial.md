@@ -15,6 +15,20 @@ npm install morfeo@latest
 <Versiones enlaces="misma" />
 </div>
 
+## 7.2.0 {#v7-2-0}
+
+<p class="fecha-version">23 de diciembre de 2026</p>
+
+Motor de lotes masivos con rotación anti-repetición, aceleración por hardware en FFmpeg, flujo híbrido de B-roll IA, Shorts 2.0 en bucle y escenas coreografiadas 3D:
+
+- **Motor de lotes de alto volumen (`npx morfeo lote <archivo>`):** lee listas de temas desde `.txt`, `.csv`, `.json` o `calendario.md` y crea todos los guiones listos para renderizar rotando automáticamente estilos (priorizando los 2D turbo en `--modo cantidad`), grados de color, estilos de rótulo y voces gratis (`--rotar-voces`) para producir a escala sin repetir plantillas. Con `--render` los renderiza en cadena y guarda un manifiesto en `.morfeo/lote-resumen.json`.
+- **Hardware encoding automático en FFmpeg + Frame-Skipping:** el motor propio ahora detecta automáticamente `h264_videotoolbox` (Apple Silicon), `h264_nvenc` (NVIDIA), `h264_amf` (AMD) o `h264_qsv` (Intel), con fallback transparente a `libx264` CPU (controlable con `MORFEO_CODIFICADOR=cpu|auto`). Además, en modo `cantidad` y escenas 2D estáticas/tarjetas de capítulo reutiliza los cuadros idénticos sin volver a capturarlos en Chrome.
+- **Benchmark integrado (`npx morfeo doctor --rendimiento`):** muestra el codificador acelerado disponible y ejecuta una prueba de 60 cuadros `1080×1920` reportando fps reales y tiempo estimado por minuto.
+- **Flujo híbrido con B-roll / clips generativos IA:** la capa y fondo `{tipo: 'video'}` ahora soportan igualación de color (`grado`), movimiento cinematográfico (`kenBurns`, `zoom`), velo oscuro (`oscurecer`), recorte inteligente (`posicion`, `pantallaCompleta`), modo de mezcla (`mezcla`), espejo y etiqueta superior (`etiqueta`) para combinar clips de Veo, Kling, Runway o stock con los datos y subtítulos exactos de Morfeo.
+- **Shorts derivados 2.0 (`bucle` + gancho sugerido):** `morfeo shorts <id> --proponer --bucle` sugiere un gancho de 2–3 s y un cierre en bucle viral (`bucle: true` o frase puente propia) manteniendo en cero el costo de la voz ya generada del video largo.
+- **6 escenas coreografiadas 3D en `morfeo/kit`:** `CoreoPersecucion`, `CoreoCaida`, `CoreoDebateMesa`, `CoreoEntrevista`, `CoreoJuicio` y `CoreoRecorridoMapa` con movimiento físico real de personajes y objetos.
+- **Instalación más ligera:** `@anthropic-ai/sdk` y `xatlas-web` pasan a `optionalDependencies`.
+
 ## 7.1.0 {#v7-1-0}
 
 <p class="fecha-version">23 de diciembre de 2026</p>

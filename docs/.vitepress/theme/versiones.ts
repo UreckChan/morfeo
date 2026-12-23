@@ -10,6 +10,13 @@ export type Version = {
 
 export const VERSIONES: Version[] = [
 	{
+		v: '7.2.0',
+		fecha: '2026-12-23',
+		titulo: 'Motor de lotes (`morfeo lote`), aceleración HW (VideoToolbox/NVENC), frame-skipping, B-roll híbrido IA y 6 coreografías 3D',
+		resumen: 'Nuevo comando `morfeo lote` para generar y renderizar lotes desde `.txt`, `.csv`, `.json` o `calendario.md` rotando estilos, grados, rótulos y voces gratis; codificación H.264 acelerada por hardware (`h264_videotoolbox`, `h264_nvenc`, `h264_amf`, `h264_qsv` con fallback CPU) y reutilización de cuadros 2D idénticos; benchmark en `morfeo doctor --rendimiento`; capa/fondo `video` mejorada para B-roll híbrido IA (`grado`, `kenBurns`, `oscurecer`, `etiqueta`, `pantallaCompleta`); Shorts derivados 2.0 con cierre en bucle viral (`bucle: true`) y gancho sugerido; 6 escenas 3D coreografiadas en `morfeo/kit`; y `@anthropic-ai/sdk` + `xatlas-web` en `optionalDependencies`.',
+		tipo: 'menor',
+	},
+	{
 		v: '7.1.0',
 		fecha: '2026-12-23',
 		titulo: 'Modos Calidad vs. Cantidad, perfiles con rotación de estilos, portadas 16:9 y foley automático',
