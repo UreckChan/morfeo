@@ -25,6 +25,10 @@ There are night and day settings. In the night ones, with a dark-text style (suc
 |---|---|---|
 | `cuarto-gamer` | Desk with the TV on, console and controller, gaming chair, shelf with games, posters, LED strip, rainy window, bed, dust in the light | `general`, `persona`, `escritorio`, `tele`, `consola`, `estante`, `ventana`, `contrapicado`, `cenital` |
 | `sala` | Couch facing the TV, coffee table, floor lamp, plants, pictures, rainy window and a breathing cat | `general`, `persona`, `espalda`, `tele`, `sillon`, `gato`, `ventana`, `lampara` |
+| `casa-abuela` | Living room and kitchen of grandma's house (7.4) | the ones in `sala`, `cocina`, `cocina-dentro`, `estufa` |
+| `casa-abuela-recamara` | Her bedroom: bed, wardrobe, mirror and window | `general`, `persona`, `cama`, `puerta`, `ventana`, `ropero`, `espejo`, `pov` |
+| `casa-abuela-pasillo` | The hallway with doors on both sides | `general`, `persona`, `espalda`, `fondo`, `puerta-izq`, `puerta-der` |
+| `casa-abuela-fachada` | The house from outside, with the street and a water tank | `general`, `persona`, `puerta`, `ventana`, `calle`, `tinaco` |
 | `arcade` | Rows of arcade machines with animated screens, glowing carpet, neon signs and ceiling spots | `general`, `persona`, `maquina`, `espalda`, `pasillo`, `contrapicado` |
 | `taller` | Repair bench with an open controller, a smoking soldering iron, magnifier on an arm, tool board, arm lamp and a shelf with boxes | `general`, `persona`, `mesa`, `control`, `tablero`, `repisa`, `cenital` |
 | `oficina` | Two desks with monitors, a sunset window over the city, whiteboard with a chart, water cooler and plants | `general`, `persona`, `monitor`, `ventana`, `pizarron`, `companero` |
@@ -441,6 +445,8 @@ window, dust floats in the light.
 - **Cuts on the key word**: if a scene lasts more than 3.5 s, the camera cuts hard to another angle of the same set
   on the first of its `claves` (in those over 7 s without key words, halfway through). `cortes: [2.1]` sets them and
   `cortes: false` turns them off. Each cut has a soft whoosh.
+- **The person, at a good size** (7.4): in the `general` shot Morfeo picks on its own, the camera moves in until the person takes up
+  about 40% of the height. If you write `plano: 'general'` yourself, the wide shot is respected.
 - **Clear lens**: if something ends up right against the camera (a head or a piece of furniture), the camera moves forward past it.
 - **Emphasis hit**: when a `sello` or `pixel` title drops, the whole frame does a small shaking zoom.
   `golpe: false` on the scene removes it, and `golpe: true` adds it to any title.

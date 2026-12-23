@@ -25,6 +25,10 @@ Hay ambientes de noche y de día. En los de noche, con un estilo de texto oscuro
 |---|---|---|
 | `cuarto-gamer` | Escritorio con tele encendida, consola y control, silla gamer, estante con juegos, pósters, tira LED, ventana con lluvia, cama, polvo en la luz | `general`, `persona`, `escritorio`, `tele`, `consola`, `estante`, `ventana`, `contrapicado`, `cenital` |
 | `sala` | Sillón frente a la tele, mesa de centro, lámpara de pie, plantas, cuadros, ventana con lluvia y un gato que respira | `general`, `persona`, `espalda`, `tele`, `sillon`, `gato`, `ventana`, `lampara` |
+| `casa-abuela` | Sala y cocina de la casa de la abuela (7.4) | los de `sala`, `cocina`, `cocina-dentro`, `estufa` |
+| `casa-abuela-recamara` | Su recámara: cama, ropero, espejo y ventana | `general`, `persona`, `cama`, `puerta`, `ventana`, `ropero`, `espejo`, `pov` |
+| `casa-abuela-pasillo` | El pasillo con puertas a los lados | `general`, `persona`, `espalda`, `fondo`, `puerta-izq`, `puerta-der` |
+| `casa-abuela-fachada` | La casa por fuera, con calle y tinaco | `general`, `persona`, `puerta`, `ventana`, `calle`, `tinaco` |
 | `arcade` | Filas de maquinitas con pantallas animadas, alfombra que brilla, letreros de neón y focos de techo | `general`, `persona`, `maquina`, `espalda`, `pasillo`, `contrapicado` |
 | `taller` | Mesa de reparación con un control abierto, cautín humeando, lupa con brazo, tablero de herramientas, lámpara de brazo y repisa con cajas | `general`, `persona`, `mesa`, `control`, `tablero`, `repisa`, `cenital` |
 | `oficina` | Dos escritorios con monitor, ventanal de atardecer con la ciudad, pizarrón con gráfica, garrafón y plantas | `general`, `persona`, `monitor`, `ventana`, `pizarron`, `companero` |
@@ -441,6 +445,8 @@ ventana, flota polvo en la luz.
 - **Cortes en la palabra clave**: si una escena dura más de 3,5 s, la cámara corta en seco a otro ángulo del mismo set
   en la primera de sus `claves` (en las de más de 7 s sin claves, a la mitad). `cortes: [2.1]` los fija y
   `cortes: false` los apaga. Cada corte suena con un whoosh suave.
+- **La persona, a buen tamaño** (7.4): en la toma `general` que Morfeo elige solo, la cámara avanza hasta que la persona ocupe
+  cerca del 40 % del alto. Si tú escribes `plano: 'general'`, se respeta la toma abierta.
 - **Lente despejado**: si algo queda pegado a la cámara (una cabeza o un mueble), la cámara avanza hasta pasarlo.
 - **Golpe de énfasis**: cuando cae un rótulo `sello` o `pixel`, todo el cuadro da un pequeño zoom con sacudida.
   `golpe: false` en la escena lo quita, y `golpe: true` lo pone en cualquier rótulo.

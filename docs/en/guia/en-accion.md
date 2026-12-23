@@ -64,6 +64,21 @@ jugadas: {
 },
 ```
 
+### How a match is filmed (7.4) {#como-se-graba-un-partido}
+
+In scenes without `jugada` the match goes on live and the camera follows whoever has the ball. Alternate the views so two scenes in a row don't look alike:
+
+| `plano` | What you see |
+|---|---|
+| `partido` | Close to whoever has the play |
+| `general` | The play with the stadium around it |
+| `tribuna`, `duela`, `home`, `fondo`, `riel`… | Another close angle, depending on the place |
+
+- Ask for the big moment with `jugada` (`{tipo: 'penal', en: 'penal', equipo: 'local'}`): it happens exactly when the voice says it, and the score goes up on its own.
+- Don't add another scoreboard on top: `partido` already brings its own.
+- Leave the stadium's light alone. Save `iluminacion` for a single moment.
+- Take one or two scenes off the court (the living room with the TV, the locker room, the street). `npx morfeo revisar` warns you if any of this is missing.
+
 ## Workplaces {#lugares-de-trabajo}
 
 For company or “how it works” videos: places with people **working**, each at their station and in a loop

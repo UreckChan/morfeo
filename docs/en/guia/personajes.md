@@ -40,6 +40,7 @@ ambiente: {nombre: 'oficina', persona: {estilo: 'bloques'}}
 | `chibi` | A huge head, a small body. |
 | `estilizado` | Tall and slim, more realistic. |
 | `comic` | 3D cartoon: a huge head, big eyes and rosy cheeks (for comic-style stories with `onomatopeya`). |
+| `muneco` | A clay-like toy figure (7.4): big head, doll eyes and smooth skin. Ideal for stories. |
 | `clasico` | The body from versions 2.x, unchanged. |
 
 Also: `altura` (0.6 to 1.5), `cuerpo` (`delgado`, `flaco`, `normal`, `robusto`, `gordo`,

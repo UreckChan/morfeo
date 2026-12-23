@@ -15,6 +15,28 @@ npm install morfeo@latest
 <Versiones enlaces="misma" />
 </div>
 
+## 7.4.0 {#v7-4-0}
+
+<p class="fecha-version">December 23, 2026</p>
+
+A review of every 3D place and title, one by one:
+
+- **Matches seen up close:** in a live match the camera follows whoever has the play (soccer, basketball, baseball, tennis, American football, racing, skate, swimming and the universal stadium). Shots used to be fixed and far away: tiny players and a lot of grass. `plano: 'partido'`, `'general'` and the place's own shots give three different views. [See how](/en/guia/en-accion#como-se-graba-un-partido).
+- **Stadiums with color:** a blue and purple night sky instead of black, colored stands, defined shadows and a crowd behind the hoops too. Cinematic lights (`dramatica`, `contraluz`…) no longer turn the whole stadium off.
+- **Cleaner places:** no gray veil darkening the top, smooth walls and floors, livelier colors and blue nights. Light beams fade out (they looked like triangles) and the campfire has flames and sparks, without rock-like smoke.
+- **The person, bigger:** when a place is shown in `general` without you asking for it, the camera moves in until the person is clearly visible.
+- **Titles that are always readable:** the letters and the highlighted word change color depending on their background, in light styles too. Subtitles do the same on light backgrounds (`cultural`, `maqueta`). In vertical, `cine` no longer adds black bars.
+- **Toy-like characters:** `estilo: 'muneco'` on the person gives clay-like figures with a big head and doll eyes. There is also a `llorando` (crying) expression.
+- **Grandma's house:** four places that are the same house (`casa-abuela`, `-recamara`, `-pasillo`, `-fachada`).
+- **Live screen:** the phone or camcorder in the hand shows what its lens really sees (normal, night vision or VHS), and a figure with
+  `soloCamara` only appears on that screen.
+- **`revisar` knows about framing:** it warns about signs over the subject, too much text at once, empty places, courts without `partido` or `jugada`, hand-placed scoreboards, stacked dark lights and too many looks.
+- **The render warns about overlapping texts:** it measures what is on screen in each scene and says what is covered, and by how many pixels to separate it.
+- **Guides for the AI:** `morfeo-3d` starts with the recipe that works and how to ask for sports.
+- **Fixes:** the batter no longer jumps back to home plate mid-run, and tennis players don't jump from side to side; a library template no longer
+  breaks the project because it can't find `react`; the speaker's name and the channel mark no longer overlap the HUD clock, and `capitulo`
+  has its own background.
+
 ## 7.3.2 {#v7-3-2}
 
 <p class="fecha-version">December 23, 2026</p>

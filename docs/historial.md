@@ -15,6 +15,28 @@ npm install morfeo@latest
 <Versiones enlaces="misma" />
 </div>
 
+## 7.4.0 {#v7-4-0}
+
+<p class="fecha-version">23 de diciembre de 2026</p>
+
+Revisión de todos los lugares 3D y los rótulos, uno por uno:
+
+- **Partidos que se ven de cerca:** en un partido en vivo la cámara persigue a quien lleva la jugada (fútbol, básquet, béisbol, tenis, americano, carreras, skate, natación y el estadio universal). Antes las tomas eran fijas y lejanas: jugadores chiquitos y mucho pasto. `plano: 'partido'`, `'general'` y las tomas del lugar dan tres vistas distintas. [Ver cómo](/guia/en-accion#como-se-graba-un-partido).
+- **Estadios con color:** cielo de noche azul y morado en vez de negro, gradas de color, sombras definidas y público también detrás de los aros. Las luces de cine (`dramatica`, `contraluz`…) ya no apagan todo el estadio.
+- **Lugares más limpios:** sin el velo gris que oscurecía la parte de arriba, con muros y pisos lisos, colores más vivos y noches azules. Los haces de luz se desvanecen (parecían triángulos) y la fogata tiene llamas y chispas, sin humo de piedra.
+- **La persona, más grande:** cuando un lugar se enseña en `general` sin pedirlo, la cámara se acerca hasta que la persona se vea bien.
+- **Rótulos que siempre se leen:** la letra y la palabra resaltada cambian de color según su fondo, también en estilos claros. Los subtítulos hacen lo mismo sobre fondos claros (`cultural`, `maqueta`). `cine` en vertical ya no pone franjas negras.
+- **Personajes de muñeco:** `estilo: 'muneco'` en la persona da figuras tipo plastilina, con cabeza grande y ojos de muñeco. También hay expresión `llorando`.
+- **La casa de la abuela:** cuatro lugares que son la misma casa (`casa-abuela`, `-recamara`, `-pasillo`, `-fachada`).
+- **Pantalla en vivo:** el celular o la videocámara en la mano enseña lo que ve su lente de verdad (normal, nocturna o VHS), y una figura con
+  `soloCamara` solo aparece en esa pantalla.
+- **`revisar` conoce el encuadre:** avisa de letreros sobre el sujeto, demasiado texto a la vez, lugares sin nadie, canchas sin `partido` ni `jugada`, marcadores a mano, luces oscuras apiladas y demasiados looks.
+- **El render avisa de textos encimados:** mide lo que hay en pantalla en cada escena y dice qué se tapa, con cuántos píxeles separarlo.
+- **Guías para la IA:** `morfeo-3d` empieza con la receta que funciona y cómo pedir deportes.
+- **Arreglos:** el bateador ya no regresa a home a media carrera y los tenistas no brincan de lado a lado; una plantilla de la biblioteca ya no
+  rompe el proyecto por no encontrar `react`; el nombre de quien habla y la marca del canal ya no se enciman con la hora del HUD, y `capitulo`
+  lleva fondo propio.
+
 ## 7.3.2 {#v7-3-2}
 
 <p class="fecha-version">23 de diciembre de 2026</p>

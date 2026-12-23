@@ -40,6 +40,7 @@ ambiente: {nombre: 'oficina', persona: {estilo: 'bloques'}}
 | `chibi` | Cabeza enorme, cuerpo chico. |
 | `estilizado` | Alto y delgado, más realista. |
 | `comic` | Caricatura 3D: cabeza enorme, ojos grandes y mejillas rosadas (para historias tipo cómic con `onomatopeya`). |
+| `muneco` | Muñeco de juguete tipo plastilina (7.4): cabeza grande, ojos de muñeco y piel lisa. Ideal para historias. |
 | `clasico` | El cuerpo de las versiones 2.x, igualito. |
 
 Además: `altura` (0.6 a 1.5), `cuerpo` (`delgado`, `flaco`, `normal`, `robusto`, `gordo`,

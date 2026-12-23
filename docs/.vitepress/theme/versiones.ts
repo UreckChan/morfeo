@@ -11,6 +11,13 @@ export type Version = {
 
 export const VERSIONES: Version[] = [
 	{
+		v: '7.4.0',
+		fecha: '2026-12-23',
+		titulo: 'El 3D, a fondo: partidos con cámara que sigue la jugada, colores limpios, noches de color y avisos de encuadre',
+		resumen: 'La cámara persigue a quien lleva la bola en los partidos, los lugares 3D salen con colores limpios y sin velo gris, las noches son azules en vez de negras, los rótulos siempre se leen sobre su fondo, y `revisar` y el render avisan de textos encimados, luces apiladas y canchas sin `partido`.',
+		tipo: 'menor',
+	},
+	{
 		v: '7.3.2',
 		fecha: '2026-12-23',
 		titulo: 'Revisión de 7.1 a 7.3: opciones que se ignoraban, Full HD en modo cantidad, lote, MCP y coreografías',

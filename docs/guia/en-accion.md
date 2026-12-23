@@ -64,6 +64,21 @@ jugadas: {
 },
 ```
 
+### Cómo se graba un partido (7.4) {#como-se-graba-un-partido}
+
+En las escenas sin `jugada` el partido sigue en vivo y la cámara persigue a quien lleva la bola. Alterna las vistas para que dos escenas seguidas no se parezcan:
+
+| `plano` | Qué se ve |
+|---|---|
+| `partido` | Cerca de quien trae la jugada |
+| `general` | La jugada con el estadio alrededor |
+| `tribuna`, `duela`, `home`, `fondo`, `riel`… | Otro ángulo cercano, según el lugar |
+
+- Pide el momento fuerte con `jugada` (`{tipo: 'penal', en: 'penal', equipo: 'local'}`): se ve justo cuando lo dice la voz y el marcador sube solo.
+- No pongas otro marcador encima: `partido` ya trae el suyo, arriba.
+- Deja la luz del estadio. `iluminacion` se guarda para un solo momento.
+- Saca una o dos escenas de la cancha (la sala con la tele, el vestidor, la calle). `npx morfeo revisar` avisa si falta algo de esto.
+
 ## Lugares de trabajo
 
 Para videos de empresa o de "cómo funciona": lugares con la gente **trabajando**, cada quien en su puesto y en bucle
