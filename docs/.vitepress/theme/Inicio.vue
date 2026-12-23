@@ -1,29 +1,31 @@
 <script setup lang="ts">
 import {computed, onMounted, onBeforeUnmount, ref} from 'vue';
 import {withBase} from 'vitepress';
+import {useIdioma} from './idioma';
 import Icono from './Icono.vue';
 import Versiones from './Versiones.vue';
 import Apoyo from './Apoyo.vue';
 import DonarModal from './DonarModal.vue';
 import {VERSIONES} from './versiones';
 
+const {t, tx, ir, ingles} = useIdioma();
 const actual = VERSIONES[0].v;
 const b = (p: string) => withBase(p);
 const modalDonar = ref(false);
 
 // Prompt animado en la portada (muestra cómo se pide cualquier video con una frase)
-const PROMPTS = [
+const PROMPTS = tx([
 	'Hazme un relato de terror a las 3 AM con zoom al rostro y cámara CCTV…',
 	'Crea un explicador estilo papel con stickers sobre cómo funciona el Wi-Fi…',
 	'Narra un partido de Fórmula 1 con marcador TV y rebase en la última vuelta…',
 	'Haz un storytime estilo Roblox sobre el origen secreto de Minecraft…',
 	'Crea un video claroscuro viral con subtítulos cinéticos y hotspots 3D…',
-];
+]);
 const promptTexto = ref(PROMPTS[0]);
 let relojPrompt: ReturnType<typeof setInterval> | undefined;
 
 // el titular se "dice" palabra por palabra, como los subtítulos de Morfeo
-const TITULAR = ['Escribe', 'el', 'guion.', 'Morfeo', 'hace', 'el', 'video.'];
+const TITULAR = t('Escribe el guion. Morfeo hace el video.').split(' ');
 const palabra = ref(-1);
 let reloj: ReturnType<typeof setInterval> | undefined;
 
@@ -35,7 +37,7 @@ const REPO = 'https://github.com/UreckChan/morfeo';
 const NPM = 'https://www.npmjs.com/package/morfeo';
 const descargas = ref(5487);
 const estrellas = ref(1);
-const miles = (n: number) => n.toLocaleString('es-MX');
+const miles = (n: number) => n.toLocaleString(ingles() ? 'en-US' : 'es-MX');
 async function contadores() {
 	try {
 		const r = await fetch('https://api.npmjs.org/downloads/point/last-year/morfeo');
@@ -59,7 +61,7 @@ async function copiar() {
 // video de la presentación (5.6.1): capítulos que saltan a cada parte
 const presentacion = ref<HTMLVideoElement | null>(null);
 const tiempo = ref(0);
-const CAPITULOS = [
+const CAPITULOS = tx([
 	{t: 0, titulo: 'Qué es Morfeo 5.6'},
 	{t: 6.6, titulo: 'Lip-sync real y pantallas 2D vivas', nuevo: true},
 	{t: 13.2, titulo: '31 estilos, 97 mundos 3D y deportes'},
@@ -67,7 +69,7 @@ const CAPITULOS = [
 	{t: 25.6, titulo: 'Con Antigravity, Claude Code y Codex'},
 	{t: 33.3, titulo: 'Voces gratis (Edge/TikTok) o ElevenLabs'},
 	{t: 40.4, titulo: 'Cómo instalar gratis en un comando'},
-];
+]);
 const mmss = (t: number) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
 const capituloActual = () => {
 	let k = 0;
@@ -84,7 +86,7 @@ function irA(t: number) {
 }
 
 // el mismo video en otro look: se cambia solo hasta que la persona elige uno (11 looks en 5.6)
-const LOOKS = [
+const LOOKS = tx([
 	{id: 'holograma', nombre: 'Holograma'},
 	{id: 'normal', nombre: 'Normal'},
 	{id: 'comic', nombre: 'Cómic'},
@@ -96,7 +98,7 @@ const LOOKS = [
 	{id: 'papel', nombre: 'Papel'},
 	{id: 'boceto', nombre: 'Boceto'},
 	{id: 'ps2', nombre: 'PS2'},
-];
+]);
 const look = ref('holograma');
 let rotaLooks: ReturnType<typeof setInterval> | undefined;
 function elegirLook(id: string) {
@@ -105,7 +107,7 @@ function elegirLook(id: string) {
 	rotaLooks = undefined;
 }
 
-const ESTILOS = [
+const ESTILOS = tx([
 	{nombre: 'terror', desc: 'Relatos nocturnos, grano de cine y subtítulos temblorosos', clip: 'hero-terror', cat: 'historias'},
 	{nombre: 'papel', desc: 'Collage táctil punteado con stickers recortados y sombra dura', clip: 'hero-papel', cat: 'virales'},
 	{nombre: 'sombra', desc: 'Claroscuro obsidiana con halo neón y subtítulos cinéticos', clip: 'hero-sombra', cat: 'virales'},
@@ -142,9 +144,9 @@ const ESTILOS = [
 	{nombre: 'acuarela', desc: 'Papel, manchas de color y bordes suaves', img: 'estilo-acuarela', cat: 'historias'},
 	{nombre: 'manual', desc: 'Instructivo técnico de líneas limpias', img: 'estilo-manual', cat: 'datos'},
 	{nombre: 'radiografia', desc: 'Todo se vuelve placa de rayos X', img: 'estilo-radiografia', cat: 'datos'},
-];
+]);
 
-const ECOSISTEMA = [
+const ECOSISTEMA = tx([
 	'Antigravity',
 	'Claude Code',
 	'Codex',
@@ -153,40 +155,40 @@ const ECOSISTEMA = [
 	'Whisper',
 	'Three.js',
 	'Shorts · TikTok · Reels',
-];
+]);
 
-const FLUJO_PASOS = [
+const FLUJO_PASOS = tx([
 	{num: '01', titulo: 'Pide la idea o escribe el guion', texto: 'Dile a tu IA qué video quieres (o escribe un archivo .mjs). Morfeo define el mundo, el reparto y el gancho en segundos.'},
 	{num: '02', titulo: 'Dirige 3D, 2D, voz y lip-sync', texto: 'Genera la narración, sincroniza palabras con Whisper, mueve bocas y parpadeos, anima pantallas 2D y dispara efectos en cada golpe.'},
 	{num: '03', titulo: 'Exporta 1080p, miniatura y texto', texto: 'Revisa estructura y cuadros automáticamente y entrega el MP4 listo para Shorts, TikTok o Reels con portada y descripción.'},
-];
+]);
 
-const FAQS = [
+const FAQS = tx([
 	{q: '¿De verdad es 100 % gratis? ¿Puedo monetizar mis videos?', a: 'Sí. Morfeo no tiene suscripción, no pone marca de agua ni cobra comisión. Puedes publicar y monetizar todos los videos que hagas en YouTube Shorts, TikTok, Reels o para clientes. El apoyo con un café es completamente opcional.'},
 	{q: '¿También hace videos horizontales y largos?', a: 'Sí. Lo normal es vertical y corto, pero con formato horizontal haces videos de varios minutos por capítulos, en Full HD, 2K o 4K, y sacas shorts verticales del mismo video.'},
 	{q: '¿Necesito pagar ElevenLabs u otras APIs para empezar?', a: 'No. Morfeo ya instala gratis de fábrica voces locales (Kokoro) y voces neuronales virales en español (Edge Neural y TikTok TTS) más música y efectos sin derechos. Si ya tienes cuenta de ElevenLabs, también la conectas en un comando por API key, CLI u OAuth vía MCP.'},
 	{q: '¿En qué se diferencia de los packs de prompts de Remotion?', a: 'Morfeo no es un texto con prompts: es un motor completo en npm (sin Remotion, 0 avisos de auditoría) con 109 sets 3D listos, lip-sync real, 21 pantallas 2D animadas, 36 estilos, 35 rótulos, partidos en vivo y revisión visual automática. Además es extensible con tus propios mundos, juegos y pantallas.'},
 	{q: '¿Qué necesito en mi computadora y con qué IA funciona?', a: 'Node.js en macOS, Windows o Linux. Funciona tanto escribiendo guiones a mano como acompañado de Antigravity, Claude Code, Codex o cualquier agente de programación gracias a sus 7 skills integradas y al comando npx morfeo capacidades.'},
-];
-const FILTROS_ESTILO = [
+]);
+const FILTROS_ESTILO = tx([
 	{id: 'todos', nombre: 'Todos (36)'},
 	{id: 'virales', nombre: 'Virales'},
 	{id: 'historias', nombre: 'Terror e Historias'},
 	{id: '3d', nombre: '3D y Maqueta'},
 	{id: 'deportes', nombre: 'Deportes'},
 	{id: 'datos', nombre: 'Datos y Tech'},
-];
+]);
 const filtroEstilo = ref('todos');
 const estilosFiltrados = computed(() => (filtroEstilo.value === 'todos' ? ESTILOS : ESTILOS.filter((e) => e.cat === filtroEstilo.value)));
 
-const NOVEDADES_56 = [
+const NOVEDADES_56 = tx([
 	{tag: 'LIP-SYNC + ZOOM', titulo: 'Rostros que gesticulan cada palabra', texto: 'Visemas en español (A/E/O/M/F/L) sincronizados con Whisper + primer plano automático `plano: \'rostro\'` y `\'terror-zoom\'` en todos los ambientes.'},
 	{tag: 'PANTALLAS 2D VIVAS', titulo: 'Teles y monitores que sí se mueven', texto: 'Presentadores 2D hablando en noticieros y talk shows, gamer streams con facecam, código con scroll, editor NLE, CCTV nocturno y tele embrujada.'},
 	{tag: 'TERROR E HISTORIAS', titulo: 'Primero el mundo, luego la historia', texto: 'Define reglas y atmósfera en `mundoHistoria`, fija la ropa y cara en `reparto` sin perder continuidad, y usa la fórmula `terror` con rehooks.'},
 	{tag: 'DINAMISMO VIRAL', titulo: 'Ritmo de 1.3 s y capas de retención', texto: 'Activa `energia: \'viral\'` o `\'extrema\'`, suma `hotspot`, `pip`, `avatar-esquina`, 35 rótulos (`rotuloEstilo: \'auto\'`) y 17 subtítulos (`sticker`, `cinetico`, `terror`).'},
-];
+]);
 
-const LUGARES = [
+const LUGARES = tx([
 	{clip: 'isla', nombre: 'isla', desc: 'Palmeras, mar y un barco, con cámara de dron'},
 	{clip: 'montana', nombre: 'montana', desc: 'Cima nevada, pinos y nieve que cae'},
 	{clip: 'laboratorio', nombre: 'laboratorio', desc: 'Matraces que burbujean; la persona con su nombre'},
@@ -197,27 +199,27 @@ const LUGARES = [
 	{clip: 'estudio', nombre: 'estudio', desc: 'Pedestal de exhibición para el objeto protagonista'},
 	{clip: 'inundacion', nombre: 'desastre', desc: 'Tormenta, inundación, incendio, sismo, volcán…'},
 	{clip: 'otono', nombre: 'estacion', desc: 'Primavera, otoño o invierno cambian todo el set'},
-];
+]);
 
 // 3.3–4.1: lo que dice la voz pasa en pantalla
-const PASA = [
+const PASA = tx([
 	{clip: 'jugada', titulo: 'Dice «gol» y es gol', codigo: "say: '…y es gol', ambiente: 'cancha-futbol'"},
 	{clip: 'restaurante', titulo: 'La gente trabajando', codigo: "ambiente: 'restaurante'"},
 	{clip: 'avion', titulo: 'Dentro del avión', codigo: "ambiente: 'avion'"},
 	{clip: 'volante', titulo: 'Al volante', codigo: "ambiente: 'volante', plano: 'pov'"},
 	{clip: 'metro', titulo: 'En el metro', codigo: "ambiente: 'metro'"},
 	{clip: 'mapa-relieve', titulo: 'El mapa sube por dato', codigo: "ambiente: {nombre: 'mapa3d', opciones: {relieve: true}}"},
-];
+]);
 
-const SE_VE = [
+const SE_VE = tx([
 	{clip: 'juego', titulo: 'El juego, en pantalla', codigo: "{tipo: 'juego', juego: 'tetris'}"},
 	{clip: 'documento', titulo: 'La hoja, con su texto', codigo: "{tipo: 'documento', sello: 'Firmado'}"},
 	{clip: 'banderas', titulo: 'Banderas que ondean', codigo: "{tipo: 'bandera', pais: 'jp'}"},
 	{clip: 'fila', titulo: 'La fila y el letrero', codigo: "fila: 7, letrero: 'VIDEOJUEGOS'"},
 	{clip: 'fantasmas', titulo: 'Varios, no uno solo', codigo: "buscar: 'pac-man', cantidad: 4"},
-];
+]);
 
-const CAPACIDADES = [
+const CAPACIDADES = tx([
 	{icono: 'voz', titulo: 'Voces gratis o ElevenLabs', texto: 'Kokoro local, Edge Neural y TikTok viral gratis incluidos de fábrica, además de ElevenLabs (API, CLI y MCP), OpenAI o tu propia grabación.'},
 	{icono: 'subtitulos', titulo: '17 subtítulos y lip-sync', texto: 'Subtítulos cinéticos, sticker, terror o pop sincronizados con Whisper, y personajes 3D/2D que gesticulan y parpadean.'},
 	{icono: 'musica', titulo: 'Música y efectos', texto: 'Música generada sin derechos (incluye suspenso y terror) y más de 40 efectos grabados (CC0) que suenan solos en cada golpe.'},
@@ -232,9 +234,9 @@ const CAPACIDADES = [
 	{icono: 'ia', titulo: 'Hecho para tu IA', texto: 'Antigravity, Claude Code o Codex investigan, escriben, crean escenas propias y renderizan con las 7 skills y morfeo capacidades.'},
 	{icono: 'revisar', titulo: 'Revisión automática', texto: 'Gancho, ritmo, rótulos repetidos y cierre; que la voz diga el guion; cuadros vacíos, tapados, quietos o con destellos.'},
 	{icono: 'calendario', titulo: 'Publicar todos los días', texto: 'Calendario de temas que no se repiten, series encadenadas, historias con mundoHistoria y carrusel con hilo de cada video.'},
-];
+]);
 
-const CHAT = [
+const CHAT = tx([
 	{quien: 'tu', texto: 'Hazme una historia de terror de 40 s sobre un cartucho usado con cámara CCTV'},
 	{
 		quien: 'ia',
@@ -246,9 +248,9 @@ const CHAT = [
 	},
 	{quien: 'tu', texto: 'Sí, dale con energía viral'},
 	{quien: 'ia', pasos: ['Renderizado y revisado sin avisos ✔', 'MP4 1080p, miniatura y descripción listos en salida/']},
-];
+]);
 
-const SKILLS = [
+const SKILLS = tx([
 	{nombre: 'morfeo-guion', titulo: 'Guion', texto: 'Varios ganchos de arquetipos distintos, biblia del mundo, escalada en regla de tres y cierre concreto.'},
 	{nombre: 'morfeo-animacion', titulo: 'Animación', texto: 'Tiempos, energía viral, curvas y escalonado; cada capa entra en la palabra exacta.'},
 	{nombre: 'morfeo-3d', titulo: '3D', texto: 'Luz, materiales, lip-sync, encuadre rostro y cámara vertical para mundos y piezas.'},
@@ -256,21 +258,21 @@ const SKILLS = [
 	{nombre: 'morfeo-explica', titulo: 'Cómo funciona', texto: 'Qué vista elegir, en qué orden y cómo escribir la voz para enseñar algo por dentro.'},
 	{nombre: 'morfeo-largo', titulo: 'Videos largos', texto: 'Horizontales por capítulos, con ritmo para diez minutos y shorts del mismo video.'},
 	{nombre: 'morfeo-plantillas', titulo: 'A la medida', texto: 'Crea mundos 3D, pantallas 2D, escenas de gameplay o piezas propias y guárdalas para reusar.'},
-];
+]);
 
-const CIFRAS = [
+const CIFRAS = tx([
 	{n: '109', de: 'mundos 3D con vida de fondo', nota: 'Incluye 6 ciudades distintas, canchas, laboratorios y museos'},
 	{n: '7.000', de: 'modelos libres al escribir su nombre', nota: 'Kenney, Quaternius y KayKit, sin derechos'},
 	{n: '21', de: 'pantallas 2D animadas en teles', nota: 'Noticias, stream, talk show, código, CCTV y propias'},
 	{n: '28', de: 'fórmulas de historia probadas', nota: 'Terror, misterio, leyenda, test A/B/C, mito…'},
-];
+]);
 const BUSCA = ['tubería', 'ambulancia', 'pac-man', 'placa madre', 'bandera de japón', 'dinosaurio', 'guitarra', 'tetris', 'cerebro', 'refinería', 'control', 'cable submarino'];
 
-const PASOS = [
+const PASOS = tx([
 	{cmd: 'npx morfeo nuevo mi-canal', nota: 'Proyecto con videos de ejemplo en 2D y 3D'},
 	{cmd: 'npx morfeo instalar', nota: 'Una vez por computadora: voces, Python y navegador'},
 	{cmd: 'npx morfeo render', nota: 'Los .mp4 con su título, miniatura y descripción'},
-];
+]);
 
 // los videos de la tira solo corren cuando se ven (ahorra batería y datos)
 const tira = ref<HTMLElement | null>(null);
@@ -329,52 +331,52 @@ onBeforeUnmount(() => {
 		<section class="portada">
 			<div class="grano" aria-hidden="true" />
 			<div class="portada-texto">
-				<a :href="b('/historial')" class="aviso">
+				<a :href="ir('/historial')" class="aviso">
 					<span class="aviso-punto" />
 					<span>v{{ actual }}</span>
 					<span class="aviso-sep" />
-					<span>Ver el historial de versiones</span>
+					<span>{{ t('Ver el historial de versiones') }}</span>
 					<Icono nombre="flecha" class="aviso-flecha" />
 				</a>
-				<h1 class="titular" aria-label="Escribe el guion. Morfeo hace el video.">
+				<h1 class="titular" :aria-label="t('Escribe el guion. Morfeo hace el video.')">
 					<template v-for="(w, i) in TITULAR" :key="i">
 						<br v-if="i === 3" />
 						<span :class="['w', {dicha: i === palabra, acento: i >= 3}]" aria-hidden="true">{{ w }}</span>
 					</template>
 				</h1>
 				<p class="bajada">
-					El motor programable de videos animados, verticales u horizontales, para <b>Antigravity</b>, <b>Claude Code</b> y <b>Codex</b>. Tú escribes la idea; Morfeo pone el mundo 3D, lip-sync, pantallas 2D vivas, voz, música, subtítulos y miniatura.
+					{{ t('El motor programable de videos animados, verticales u horizontales, para') }} <b>Antigravity</b>, <b>Claude Code</b> {{ t('y') }} <b>Codex</b>{{ t('. Tú escribes la idea; Morfeo pone el mundo 3D, lip-sync, pantallas 2D vivas, voz, música, subtítulos y miniatura.') }}
 				</p>
-				<div class="prompt-vivo" aria-label="Ejemplo de instrucción a tu IA">
+				<div class="prompt-vivo" :aria-label="t('Ejemplo de instrucción a tu IA')">
 					<span class="prompt-ico">✦</span>
 					<span class="prompt-txt">{{ promptTexto }}<i class="prompt-cur" /></span>
 				</div>
 				<div class="acciones">
-					<button type="button" class="boton principal" @click="modalDonar = true">Instalar gratis <Icono nombre="flecha" /></button>
-					<button class="comando" type="button" @click="copiar" :aria-label="`Copiar: ${comando}`">
+					<button type="button" class="boton principal" @click="modalDonar = true">{{ t('Instalar gratis') }} <Icono nombre="flecha" /></button>
+					<button class="comando" type="button" @click="copiar" :aria-label="`${t('Copiar')}: ${comando}`">
 						<span class="prompt">$</span>
 						<code>{{ comando }}</code>
 						<span class="copiar"><Icono :nombre="copiado ? 'listo' : 'copiar'" /></span>
 					</button>
-					<button type="button" class="boton-apoyo-mini" @click="modalDonar = true">☕ Apoyar</button>
+					<button type="button" class="boton-apoyo-mini" @click="modalDonar = true">{{ t('☕ Apoyar') }}</button>
 				</div>
 				<div class="cuentas">
 					<a :href="NPM" target="_blank" rel="noopener" class="cuenta">
 						<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
-						<b>{{ miles(descargas) }}</b><span>descargas en npm</span>
+						<b>{{ miles(descargas) }}</b><span>{{ t('descargas en npm') }}</span>
 					</a>
 					<a :href="REPO" target="_blank" rel="noopener" class="cuenta estrella">
 						<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.5 2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8L12 3.5Z" fill="currentColor" /></svg>
-						<b>{{ miles(estrellas) }}</b><span>{{ estrellas === 1 ? 'estrella' : 'estrellas' }} · Dale una en GitHub</span>
+						<b>{{ miles(estrellas) }}</b><span>{{ estrellas === 1 ? t('estrella') : t('estrellas') }} · {{ t('Dale una en GitHub') }}</span>
 					</a>
 				</div>
 				<ul class="datos">
-					<li><b>36</b><span>estilos virales</span></li>
-					<li><b>109</b><span>mundos 3D</span></li>
-					<li><b>35</b><span>estilos de rótulo</span></li>
-					<li><b>21</b><span>pantallas 2D vivas</span></li>
+					<li><b>36</b><span>{{ t('estilos virales') }}</span></li>
+					<li><b>109</b><span>{{ t('mundos 3D') }}</span></li>
+					<li><b>35</b><span>{{ t('estilos de rótulo') }}</span></li>
+					<li><b>21</b><span>{{ t('pantallas 2D vivas') }}</span></li>
 				</ul>
-				<p class="gratis"><b>100 % gratis</b>, sin suscripción ni pagos obligatorios. Incluso para uso comercial.</p>
+				<p class="gratis"><b>{{ t('100 % gratis') }}</b>{{ t(', sin suscripción ni pagos obligatorios. Incluso para uso comercial.') }}</p>
 			</div>
 
 			<div class="escenario" aria-hidden="true">
@@ -387,15 +389,15 @@ onBeforeUnmount(() => {
 				<div class="tel tel-der">
 					<video :src="b('/clips/hero-terror.mp4')" :poster="b('/clips/hero-terror.jpg')" muted loop playsinline preload="metadata" />
 				</div>
-				<span class="marca m1">LIP-SYNC 3D</span>
-				<span class="marca m2">PANTALLAS 2D</span>
-				<span class="marca m3">RITMO VIRAL</span>
+				<span class="marca m1">{{ t('LIP-SYNC 3D') }}</span>
+				<span class="marca m2">{{ t('PANTALLAS 2D') }}</span>
+				<span class="marca m3">{{ t('RITMO VIRAL') }}</span>
 			</div>
 		</section>
 
 		<!-- COMPATIBILIDAD (ecosistema reconocible) -->
-		<section class="ecosistema" aria-label="Herramientas compatibles">
-			<p class="eco-etiqueta">Funciona directo con tus herramientas</p>
+		<section class="ecosistema" :aria-label="t('Herramientas compatibles')">
+			<p class="eco-etiqueta">{{ t('Funciona directo con tus herramientas') }}</p>
 			<div class="eco-lista">
 				<span v-for="item in ECOSISTEMA" :key="item" class="eco-pill">{{ item }}</span>
 			</div>
@@ -408,9 +410,9 @@ onBeforeUnmount(() => {
 					<video ref="presentacion" class="con-sonido" :src="b('/clips/que-es-morfeo.mp4')" :poster="b('/clips/que-es-morfeo.jpg')" controls playsinline preload="none" @timeupdate="tiempo = ($event.target as HTMLVideoElement).currentTime" />
 				</div>
 				<div class="presentacion-texto">
-					<p class="ceja">En 48 segundos · v{{ actual }}</p>
-					<h2>Qué es Morfeo y qué hace por ti</h2>
-					<p class="presentacion-bajada">Un motor completo para crear videos verticales animados desde tu IA o desde código: lip-sync real, pantallas 2D vivas, 36 estilos, 109 mundos 3D y voces gratis. Este video también lo renderizó Morfeo 5.6.</p>
+					<p class="ceja">{{ t('En 48 segundos') }} · v{{ actual }}</p>
+					<h2>{{ t('Qué es Morfeo y qué hace por ti') }}</h2>
+					<p class="presentacion-bajada">{{ t('Un motor completo para crear videos verticales animados desde tu IA o desde código: lip-sync real, pantallas 2D vivas, 36 estilos, 109 mundos 3D y voces gratis. Este video también lo renderizó Morfeo 5.6.') }}</p>
 					<ol class="capitulos">
 						<li v-for="(c, i) in CAPITULOS" :key="c.t">
 							<button type="button" :class="['capitulo', {activo: tiempo > 0 && capituloActual() === i}]" @click="irA(c.t)">
@@ -427,9 +429,9 @@ onBeforeUnmount(() => {
 		<!-- CÓMO FUNCIONA EN 3 PASOS + GUION 5.6 -->
 		<section class="bloque guion">
 			<div class="encabezado">
-				<p class="ceja">Cómo funciona</p>
-				<h2>De una frase a un video terminado en 3 pasos.</h2>
-				<p>Pídelo en Antigravity, Claude Code o Codex — o escribe un guion en JS. Cada capa, jugada, zoom al rostro y subtítulo cae en la palabra exacta.</p>
+				<p class="ceja">{{ t('Cómo funciona') }}</p>
+				<h2>{{ t('De una frase a un video terminado en 3 pasos.') }}</h2>
+				<p>{{ t('Pídelo en Antigravity, Claude Code o Codex — o escribe un guion en JS. Cada capa, jugada, zoom al rostro y subtítulo cae en la palabra exacta.') }}</p>
 			</div>
 			<div class="flujo-grid">
 				<div v-for="p in FLUJO_PASOS" :key="p.num" class="flujo-card">
@@ -447,7 +449,7 @@ onBeforeUnmount(() => {
   scenes: [
     { ambiente: <span class="s">'sala-computo'</span>, programa: <span class="s">'codigo'</span>,
       rotulo: <span class="s">'MODO *SOMBRA*'</span>, rotuloEstilo: <span class="s">'cinetico'</span>,
-      say: <span class="s">'Claroscuro viral y código vivo en pantalla.'</span>,
+      say: <span class="s">{{ t(`'Claroscuro viral y código vivo en pantalla.'`) }}</span>,
       capas: [{ tipo: <span class="s">'hotspot'</span>, texto: <span class="s">'CÓDIGO VIVO'</span> }] },
     { ambiente: <span class="s">'cancha-futbol'</span>, jugada: <span class="s">'gol'</span>,
       rotulo: <span class="s">'*GOL* EN VIVO'</span>, rotuloEstilo: <span class="s">'fondo-gigante'</span>,
@@ -469,17 +471,17 @@ onBeforeUnmount(() => {
 		<section class="bloque looks">
 			<div class="looks-par">
 				<div class="looks-texto">
-					<p class="ceja">Looks de render</p>
-					<h2>Un video, once looks.</h2>
-					<p>El mismo guion y el mismo mundo 3D, en otro estilo visual — incluyendo holograma, cómic, neón, plastilina o tinta china. Una línea en el guion, o varias variantes desde la terminal.</p>
-					<div class="looks-botones" role="radiogroup" aria-label="Look de render">
+					<p class="ceja">{{ t('Looks de render') }}</p>
+					<h2>{{ t('Un video, once looks.') }}</h2>
+					<p>{{ t('El mismo guion y el mismo mundo 3D, en otro estilo visual — incluyendo holograma, cómic, neón, plastilina o tinta china. Una línea en el guion, o varias variantes desde la terminal.') }}</p>
+					<div class="looks-botones" role="radiogroup" :aria-label="t('Look de render')">
 						<button v-for="l in LOOKS" :key="l.id" type="button" role="radio" :aria-checked="look === l.id" :class="['look-boton', {activo: look === l.id}]" @click="elegirLook(l.id)">{{ l.nombre }}</button>
 					</div>
 					<div class="codigo codigo-chico">
 						<div class="codigo-barra"><span /><span /><span /><em>terminal</em></div>
 						<pre><code>npx morfeo render mi-video <span class="s">--looks {{ look === 'normal' ? 'holograma,comic,neon' : look }}</span></code></pre>
 					</div>
-					<a :href="b('/guia/looks')" class="enlace">Ver los 11 looks <Icono nombre="flecha" /></a>
+					<a :href="ir('/guia/looks')" class="enlace">{{ t('Ver los 11 looks') }} <Icono nombre="flecha" /></a>
 				</div>
 				<div class="looks-tel">
 					<div class="tel tel-look">
@@ -497,19 +499,19 @@ onBeforeUnmount(() => {
 					<div class="tel tel-medida">
 						<video :src="b('/clips/estadio.mp4')" :poster="b('/clips/estadio.jpg')" muted loop playsinline preload="none" />
 					</div>
-					<span class="medida-sello">Hecho a la medida</span>
+					<span class="medida-sello">{{ t('Hecho a la medida') }}</span>
 				</div>
 				<div class="medida-texto">
-					<p class="ceja">Caja de herramientas abierta</p>
-					<h2>Si no existe, tu IA lo construye.</h2>
-					<p>Lo que trae Morfeo es la base, no el límite. ¿Una pelea de videojuego en vivo, una cámara CCTV, un estadio que se arma pieza por pieza o una pantalla 2D propia? Tu IA lo programa dentro del proyecto con las piezas del kit y lo guarda en tu biblioteca para reusarlo.</p>
+					<p class="ceja">{{ t('Caja de herramientas abierta') }}</p>
+					<h2>{{ t('Si no existe, tu IA lo construye.') }}</h2>
+					<p>{{ t('Lo que trae Morfeo es la base, no el límite. ¿Una pelea de videojuego en vivo, una cámara CCTV, un estadio que se arma pieza por pieza o una pantalla 2D propia? Tu IA lo programa dentro del proyecto con las piezas del kit y lo guarda en tu biblioteca para reusarlo.') }}</p>
 					<ol class="medida-pasos">
-						<li><b>Explora</b><code>npx morfeo capacidades</code></li>
-						<li><b>Construye</b><code>defineAmbiente({ planos, Set })</code></li>
-						<li><b>Guarda</b><code>npx morfeo plantilla guardar estadio</code></li>
-						<li><b>Varía</b><code>npx morfeo plantilla variante estadio estadio-noche</code></li>
+						<li><b>{{ t('Explora') }}</b><code>npx morfeo capacidades</code></li>
+						<li><b>{{ t('Construye') }}</b><code>defineAmbiente({ planos, Set })</code></li>
+						<li><b>{{ t('Guarda') }}</b><code>npx morfeo plantilla guardar estadio</code></li>
+						<li><b>{{ t('Varía') }}</b><code>npx morfeo plantilla variante estadio estadio-noche</code></li>
 					</ol>
-					<a :href="b('/guia/elementos-propios')" class="enlace">Elementos a la medida <Icono nombre="flecha" /></a>
+					<a :href="ir('/guia/elementos-propios')" class="enlace">{{ t('Elementos a la medida') }} <Icono nombre="flecha" /></a>
 				</div>
 			</div>
 		</section>
@@ -517,12 +519,12 @@ onBeforeUnmount(() => {
 		<!-- CON TU IA -->
 		<section class="bloque">
 			<div class="encabezado">
-				<p class="ceja">Con tu IA</p>
-				<h2>Pídelo con una frase.</h2>
-				<p>Abre tu proyecto en Antigravity, Claude Code o Codex. Morfeo trae 7 skills de oficio que tu IA sigue para investigar, escribir el guion, animar y revisar la hoja visual antes de entregarte el MP4.</p>
+				<p class="ceja">{{ t('Con tu IA') }}</p>
+				<h2>{{ t('Pídelo con una frase.') }}</h2>
+				<p>{{ t('Abre tu proyecto en Antigravity, Claude Code o Codex. Morfeo trae 7 skills de oficio que tu IA sigue para investigar, escribir el guion, animar y revisar la hoja visual antes de entregarte el MP4.') }}</p>
 			</div>
 			<div class="ia-par">
-				<div class="chat" aria-label="Ejemplo de conversación">
+				<div class="chat" :aria-label="t('Ejemplo de conversación')">
 					<div class="codigo-barra"><span /><span /><span /><em>mi-canal</em></div>
 					<div class="chat-cuerpo">
 						<template v-for="(m, i) in CHAT" :key="i">
@@ -534,12 +536,12 @@ onBeforeUnmount(() => {
 					</div>
 				</div>
 				<div class="skills">
-					<a v-for="k in SKILLS" :key="k.nombre" :href="b('/guia/skills')" class="skill">
+					<a v-for="k in SKILLS" :key="k.nombre" :href="ir('/guia/skills')" class="skill">
 						<code>{{ k.nombre }}</code>
 						<h3>{{ k.titulo }}</h3>
 						<p>{{ k.texto }}</p>
 					</a>
-					<a :href="b('/guia/skills')" class="enlace skills-mas">Cómo funcionan las skills <Icono nombre="flecha" /></a>
+					<a :href="ir('/guia/skills')" class="enlace skills-mas">{{ t('Cómo funcionan las skills') }} <Icono nombre="flecha" /></a>
 				</div>
 			</div>
 		</section>
@@ -548,11 +550,11 @@ onBeforeUnmount(() => {
 		<section class="bloque novedades-56">
 			<div class="encabezado fila-enc">
 				<div>
-					<p class="ceja">Nuevo en v5.6</p>
-					<h2>Dinamismo de video viral, sin pagar packs cerrados.</h2>
-					<p class="sub-enc">Rostros con lip-sync real, teles y monitores con programas 2D animados, modo terror con biblia de mundo y una caja de herramientas abierta que tu IA puede extender.</p>
+					<p class="ceja">{{ t('Nuevo en v5.6') }}</p>
+					<h2>{{ t('Dinamismo de video viral, sin pagar packs cerrados.') }}</h2>
+					<p class="sub-enc">{{ t('Rostros con lip-sync real, teles y monitores con programas 2D animados, modo terror con biblia de mundo y una caja de herramientas abierta que tu IA puede extender.') }}</p>
 				</div>
-				<a :href="b('/historial#v5-6-1')" class="enlace">Ver todo lo de 5.6.1 <Icono nombre="flecha" /></a>
+				<a :href="ir('/historial#v5-6-1')" class="enlace">{{ t('Ver todo lo de 5.6.1') }} <Icono nombre="flecha" /></a>
 			</div>
 			<div class="novedades-grid">
 				<div v-for="n in NOVEDADES_56" :key="n.tag" class="nov-card">
@@ -563,33 +565,33 @@ onBeforeUnmount(() => {
 			</div>
 			<div class="comparativa">
 				<div class="comp-card">
-					<span class="comp-sub">Editor freelance</span>
-					<b>$300–$1,000 / mes</b>
+					<span class="comp-sub">{{ t('Editor freelance') }}</span>
+					<b>{{ t('$300–$1,000 / mes') }}</b>
 					<ul>
-						<li>Entregas lentas y costos recurrentes</li>
-						<li>Cambiar un dato cuesta otra revisión</li>
-						<li>Sin escalabilidad diaria</li>
+						<li>{{ t('Entregas lentas y costos recurrentes') }}</li>
+						<li>{{ t('Cambiar un dato cuesta otra revisión') }}</li>
+						<li>{{ t('Sin escalabilidad diaria') }}</li>
 					</ul>
 				</div>
 				<div class="comp-card">
-					<span class="comp-sub">Packs de prompts de pago</span>
-					<b>$15–$30 USD</b>
+					<span class="comp-sub">{{ t('Packs de prompts de pago') }}</span>
+					<b>{{ t('$15–$30 USD') }}</b>
 					<ul>
-						<li>Plantillas cerradas sobre Remotion</li>
-						<li>Sin motor propio ni 109 sets 3D listos</li>
-						<li>Sin lip-sync ni pantallas 2D animadas</li>
+						<li>{{ t('Plantillas cerradas sobre Remotion') }}</li>
+						<li>{{ t('Sin motor propio ni 109 sets 3D listos') }}</li>
+						<li>{{ t('Sin lip-sync ni pantallas 2D animadas') }}</li>
 					</ul>
 				</div>
 				<div class="comp-card pro">
-					<span class="comp-badge">GRATIS · MOTOR PROPIO</span>
+					<span class="comp-badge">{{ t('GRATIS · MOTOR PROPIO') }}</span>
 					<span class="comp-sub">Morfeo v{{ actual }}</span>
-					<b>$0 USD <small>(apoyo opcional)</small></b>
+					<b>{{ t('$0 USD') }} <small>{{ t('(apoyo opcional)') }}</small></b>
 					<ul>
-						<li>36 estilos, 109 mundos 3D, 35 rótulos y 21 pantallas 2D</li>
-						<li>Voces gratis (Edge/TikTok/Kokoro) + ElevenLabs MCP</li>
-						<li>Caja de herramientas abierta (`npx morfeo capacidades`)</li>
+						<li>{{ t('36 estilos, 109 mundos 3D, 35 rótulos y 21 pantallas 2D') }}</li>
+						<li>{{ t('Voces gratis (Edge/TikTok/Kokoro) + ElevenLabs MCP') }}</li>
+						<li>{{ t('Caja de herramientas abierta (`npx morfeo capacidades`)') }}</li>
 					</ul>
-					<button type="button" class="boton principal comp-btn" @click="modalDonar = true">Instalar gratis ahora <Icono nombre="flecha" /></button>
+					<button type="button" class="boton principal comp-btn" @click="modalDonar = true">{{ t('Instalar gratis ahora') }} <Icono nombre="flecha" /></button>
 				</div>
 			</div>
 		</section>
@@ -598,21 +600,21 @@ onBeforeUnmount(() => {
 		<section class="bloque">
 			<div class="encabezado fila-enc">
 				<div>
-					<p class="ceja">Estilos</p>
-					<h2>Treinta y seis estilos, y los tuyos.</h2>
+					<p class="ceja">{{ t('Estilos') }}</p>
+					<h2>{{ t('Treinta y seis estilos, y los tuyos.') }}</h2>
 				</div>
-				<a :href="b('/guia/estilos')" class="enlace">Ver todos los estilos <Icono nombre="flecha" /></a>
+				<a :href="ir('/guia/estilos')" class="enlace">{{ t('Ver todos los estilos') }} <Icono nombre="flecha" /></a>
 			</div>
-			<div class="filtros-estilo" role="tablist" aria-label="Filtrar estilos por categoría">
+			<div class="filtros-estilo" role="tablist" :aria-label="t('Filtrar estilos por categoría')">
 				<button v-for="f in FILTROS_ESTILO" :key="f.id" type="button" :class="['filtro-pill', {activo: filtroEstilo === f.id}]" @click="filtroEstilo = f.id">
 					{{ f.nombre }}
 				</button>
 			</div>
 			<div class="tira" ref="tira">
-				<a v-for="e in estilosFiltrados" :key="e.nombre" :href="b('/guia/estilos')" class="tarjeta-estilo">
+				<a v-for="e in estilosFiltrados" :key="e.nombre" :href="ir('/guia/estilos')" class="tarjeta-estilo">
 					<div class="marco">
 						<video v-if="e.clip" :src="b(`/clips/${e.clip}.mp4`)" :poster="b(`/clips/${e.clip}.jpg`)" muted loop playsinline preload="none" />
-						<img v-else :src="b(`/img/${e.img}.jpg`)" :alt="`Estilo ${e.nombre}`" loading="lazy" />
+						<img v-else :src="b(`/img/${e.img}.jpg`)" :alt="`${t('Estilo')} ${e.nombre}`" loading="lazy" />
 					</div>
 					<code class="nombre-estilo">{{ e.nombre }}</code>
 					<span class="desc-estilo">{{ e.desc }}</span>
@@ -624,14 +626,14 @@ onBeforeUnmount(() => {
 		<section class="bloque">
 			<div class="encabezado fila-enc">
 				<div>
-					<p class="ceja">Lugares</p>
-					<h2>El lugar sigue a la historia.</h2>
-					<p class="sub-enc">Si la voz dice isla, montaña o laboratorio, la escena va ahí. Con clima, estación o desastre cuando la historia lo pide.</p>
+					<p class="ceja">{{ t('Lugares') }}</p>
+					<h2>{{ t('El lugar sigue a la historia.') }}</h2>
+					<p class="sub-enc">{{ t('Si la voz dice isla, montaña o laboratorio, la escena va ahí. Con clima, estación o desastre cuando la historia lo pide.') }}</p>
 				</div>
-				<a :href="b('/guia/ambientes')" class="enlace">Ver los lugares <Icono nombre="flecha" /></a>
+				<a :href="ir('/guia/ambientes')" class="enlace">{{ t('Ver los lugares') }} <Icono nombre="flecha" /></a>
 			</div>
 			<div class="tira">
-				<a v-for="l in LUGARES" :key="l.clip" :href="b('/guia/ambientes')" class="tarjeta-estilo">
+				<a v-for="l in LUGARES" :key="l.clip" :href="ir('/guia/ambientes')" class="tarjeta-estilo">
 					<div class="marco">
 						<video :src="b(`/clips/${l.clip}.mp4`)" :poster="b(`/clips/${l.clip}.jpg`)" muted loop playsinline preload="none" />
 					</div>
@@ -645,14 +647,14 @@ onBeforeUnmount(() => {
 		<section class="bloque">
 			<div class="encabezado fila-enc">
 				<div>
-					<p class="ceja">En acción</p>
-					<h2>Lo que dice la voz, pasa.</h2>
-					<p class="sub-enc">Cuando dice «gol», el balón entra en esa palabra. Cuando dice «cobra» o «prepara», alguien lo hace. Y la historia puede ir en avión, en metro o al volante.</p>
+					<p class="ceja">{{ t('En acción') }}</p>
+					<h2>{{ t('Lo que dice la voz, pasa.') }}</h2>
+					<p class="sub-enc">{{ t('Cuando dice «gol», el balón entra en esa palabra. Cuando dice «cobra» o «prepara», alguien lo hace. Y la historia puede ir en avión, en metro o al volante.') }}</p>
 				</div>
-				<a :href="b('/guia/en-accion')" class="enlace">Ver la guía <Icono nombre="flecha" /></a>
+				<a :href="ir('/guia/en-accion')" class="enlace">{{ t('Ver la guía') }} <Icono nombre="flecha" /></a>
 			</div>
 			<div class="se-ve seis">
-				<a v-for="s in PASA" :key="s.clip" :href="b('/guia/en-accion')" class="se-ve-tarjeta">
+				<a v-for="s in PASA" :key="s.clip" :href="ir('/guia/en-accion')" class="se-ve-tarjeta">
 					<div class="marco">
 						<video :src="b(`/clips/${s.clip}.mp4`)" :poster="b(`/clips/${s.clip}.jpg`)" muted loop playsinline preload="none" />
 					</div>
@@ -666,14 +668,14 @@ onBeforeUnmount(() => {
 		<section class="bloque">
 			<div class="encabezado fila-enc">
 				<div>
-					<p class="ceja">Coherencia</p>
-					<h2>Lo que se dice, se ve.</h2>
-					<p class="sub-enc">Nada de un 3D encimado sobre un cuarto que no tiene que ver: el objeto, el juego, la hoja o la bandera de la que habla la voz.</p>
+					<p class="ceja">{{ t('Coherencia') }}</p>
+					<h2>{{ t('Lo que se dice, se ve.') }}</h2>
+					<p class="sub-enc">{{ t('Nada de un 3D encimado sobre un cuarto que no tiene que ver: el objeto, el juego, la hoja o la bandera de la que habla la voz.') }}</p>
 				</div>
-				<a :href="b('/guia/capas#juegos-documentos-y-banderas')" class="enlace">Juegos, documentos y banderas <Icono nombre="flecha" /></a>
+				<a :href="ir('/guia/capas#juegos-documentos-y-banderas')" class="enlace">{{ t('Juegos, documentos y banderas') }} <Icono nombre="flecha" /></a>
 			</div>
 			<div class="se-ve">
-				<a v-for="s in SE_VE" :key="s.clip" :href="b('/guia/capas#juegos-documentos-y-banderas')" class="se-ve-tarjeta">
+				<a v-for="s in SE_VE" :key="s.clip" :href="ir('/guia/capas#juegos-documentos-y-banderas')" class="se-ve-tarjeta">
 					<div class="marco">
 						<video :src="b(`/clips/${s.clip}.mp4`)" :poster="b(`/clips/${s.clip}.jpg`)" muted loop playsinline preload="none" />
 					</div>
@@ -687,10 +689,10 @@ onBeforeUnmount(() => {
 		<section class="bloque">
 			<div class="encabezado fila-enc">
 				<div>
-					<p class="ceja">Catálogo</p>
-					<h2>Nómbralo y aparece.</h2>
+					<p class="ceja">{{ t('Catálogo') }}</p>
+					<h2>{{ t('Nómbralo y aparece.') }}</h2>
 				</div>
-				<a :href="b('/guia/recursos')" class="enlace">Ver objetos 2D y 3D <Icono nombre="flecha" /></a>
+				<a :href="ir('/guia/recursos')" class="enlace">{{ t('Ver objetos 2D y 3D') }} <Icono nombre="flecha" /></a>
 			</div>
 			<div class="cifras">
 				<div v-for="c in CIFRAS" :key="c.de" class="cifra">
@@ -710,8 +712,8 @@ onBeforeUnmount(() => {
 		<!-- CAPACIDADES -->
 		<section class="bloque">
 			<div class="encabezado">
-				<p class="ceja">Todo incluido</p>
-				<h2>Lo que hace por ti en cada render.</h2>
+				<p class="ceja">{{ t('Todo incluido') }}</p>
+				<h2>{{ t('Lo que hace por ti en cada render.') }}</h2>
 			</div>
 			<div class="rejilla">
 				<div v-for="c in CAPACIDADES" :key="c.titulo" class="capacidad">
@@ -725,14 +727,14 @@ onBeforeUnmount(() => {
 		<!-- VERSIONES + INSTALAR -->
 		<section class="bloque dos">
 			<div>
-				<p class="ceja">Historial</p>
-				<h2>Versiones recientes</h2>
+				<p class="ceja">{{ t('Historial') }}</p>
+				<h2>{{ t('Versiones recientes') }}</h2>
 				<Versiones :limite="4" />
-				<a :href="b('/historial')" class="enlace mas">Historial completo <Icono nombre="flecha" /></a>
+				<a :href="ir('/historial')" class="enlace mas">{{ t('Historial completo') }} <Icono nombre="flecha" /></a>
 			</div>
 			<div class="instalar">
-				<p class="ceja">Empieza en 3 pasos</p>
-				<h2>Tu primer video en minutos</h2>
+				<p class="ceja">{{ t('Empieza en 3 pasos') }}</p>
+				<h2>{{ t('Tu primer video en minutos') }}</h2>
 				<ol class="pasos">
 					<li v-for="(p, i) in PASOS" :key="p.cmd">
 						<span class="paso-num">{{ i + 1 }}</span>
@@ -742,15 +744,15 @@ onBeforeUnmount(() => {
 						</div>
 					</li>
 				</ol>
-				<a :href="b('/guia/primer-video')" class="boton principal">Tu primer video <Icono nombre="flecha" /></a>
+				<a :href="ir('/guia/primer-video')" class="boton principal">{{ t('Tu primer video') }} <Icono nombre="flecha" /></a>
 			</div>
 		</section>
 
 		<!-- PREGUNTAS FRECUENTES -->
 		<section class="bloque faq-bloque">
 			<div class="encabezado">
-				<p class="ceja">Preguntas frecuentes</p>
-				<h2>Todo claro antes de empezar.</h2>
+				<p class="ceja">{{ t('Preguntas frecuentes') }}</p>
+				<h2>{{ t('Todo claro antes de empezar.') }}</h2>
 			</div>
 			<div class="faq-lista">
 				<details v-for="(f, i) in FAQS" :key="f.q" class="faq-item" :open="i === 0">

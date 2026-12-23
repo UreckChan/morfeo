@@ -3,8 +3,10 @@
 // nunca bloquea la instalación — el enlace "No gracias, solo quiero instalar" está siempre visible arriba.
 import {ref, watch} from 'vue';
 import {withBase} from 'vitepress';
+import {useIdioma} from './idioma';
 import Icono from './Icono.vue';
 
+const {t, tx, ir} = useIdioma();
 const props = defineProps<{abierto: boolean}>();
 const emit = defineEmits<{cerrar: []}>();
 
@@ -12,12 +14,12 @@ const b = (p: string) => withBase(p);
 const URL_APOYO = 'https://buymeacoffee.com/ureck';
 const COMANDO = 'npx morfeo nuevo mi-canal';
 
-const OPCIONES = [
+const OPCIONES = tx([
 	{id: 3, etiqueta: '$3 USD', cafes: '1 café', nota: 'Impulsa una tarde creando nuevas piezas 3D y estilos.'},
 	{id: 5, etiqueta: '$5 USD', cafes: '2 cafés', popular: true, nota: 'El favorito de la comunidad: ayuda a mantener el motor gratis.'},
 	{id: 10, etiqueta: '$10 USD', cafes: '3 cafés', nota: 'Financia nuevos ambientes 3D, pantallas 2D y fórmulas virales.'},
 	{id: 25, etiqueta: '$25 USD', cafes: 'Patrocinador', nota: 'Acelera lanzamientos mayores y mejoras para toda la comunidad.'},
-];
+]);
 
 const monto = ref<number | 'otro'>(5);
 const paso = ref<'elegir' | 'instalar'>('elegir');
@@ -34,7 +36,7 @@ watch(
 );
 
 function textoActual() {
-	if (monto.value === 'otro') return 'Tú decides el monto exacto en Buy Me a Coffee. Cualquier apoyo suma muchísimo.';
+	if (monto.value === 'otro') return t('Tú decides el monto exacto en Buy Me a Coffee. Cualquier apoyo suma muchísimo.');
 	return OPCIONES.find((o) => o.id === monto.value)?.nota ?? '';
 }
 
@@ -56,20 +58,20 @@ function abrirApoyo() {
 	<Teleport to="body">
 		<div v-if="abierto" class="itch-fondo" role="dialog" aria-modal="true" aria-labelledby="itch-titulo" @click.self="emit('cerrar')">
 			<div class="itch-caja">
-				<button type="button" class="itch-cerrar" aria-label="Cerrar" @click="emit('cerrar')">×</button>
+				<button type="button" class="itch-cerrar" :aria-label="t('Cerrar')" @click="emit('cerrar')">×</button>
 
 				<template v-if="paso === 'elegir'">
-					<div class="itch-sello">GRATIS · APOYO OPCIONAL</div>
-					<h2 id="itch-titulo" class="itch-titulo">Instalar Morfeo</h2>
+					<div class="itch-sello">{{ t('GRATIS · APOYO OPCIONAL') }}</div>
+					<h2 id="itch-titulo" class="itch-titulo">{{ t('Instalar Morfeo') }}</h2>
 					<p class="itch-bajada">
-						Morfeo es <b>100 % gratis</b> (incluso para canales monetizados y clientes), pero el creador te da la opción de apoyar su desarrollo con lo que gustes:
+						{{ t('Morfeo es') }} <b>{{ t('100 % gratis') }}</b> {{ t('(incluso para canales monetizados y clientes), pero el creador te da la opción de apoyar su desarrollo con lo que gustes:') }}
 					</p>
 
 					<button type="button" class="itch-saltar" @click="paso = 'instalar'">
-						No gracias, llévame directo a instalar Morfeo →
+						{{ t('No gracias, llévame directo a instalar Morfeo →') }}
 					</button>
 
-					<div class="itch-montos" role="radiogroup" aria-label="Monto de apoyo sugerido">
+					<div class="itch-montos" role="radiogroup" :aria-label="t('Monto de apoyo sugerido')">
 						<button
 							v-for="o in OPCIONES"
 							:key="o.id"
@@ -90,8 +92,8 @@ function abrirApoyo() {
 							:class="['itch-chip', {activo: monto === 'otro'}]"
 							@click="monto = 'otro'"
 						>
-							<b>Otro</b>
-							<small>Tú eliges</small>
+							<b>{{ t('Otro') }}</b>
+							<small>{{ t('Tú eliges') }}</small>
 						</button>
 					</div>
 
@@ -100,32 +102,32 @@ function abrirApoyo() {
 					<div class="itch-acciones">
 						<button type="button" class="itch-donar" @click="abrirApoyo">
 							<span>☕</span>
-							<span>Apoyar {{ monto === 'otro' ? 'en Buy Me a Coffee' : `con ${OPCIONES.find((o) => o.id === monto)?.etiqueta}` }} y continuar</span>
+							<span>{{ monto === 'otro' ? t('Apoyar en Buy Me a Coffee y continuar') : `${t('Apoyar con')} ${OPCIONES.find((o) => o.id === monto)?.etiqueta} ${t('y continuar')}` }}</span>
 						</button>
 					</div>
-					<p class="itch-pie">Pago seguro con tarjeta o Apple Pay vía Buy Me a Coffee · Sin suscripción obligatoria.</p>
+					<p class="itch-pie">{{ t('Pago seguro con tarjeta o Apple Pay vía Buy Me a Coffee · Sin suscripción obligatoria.') }}</p>
 				</template>
 
 				<template v-else>
-					<div class="itch-sello listo">¡LISTO PARA CREAR!</div>
-					<h2 id="itch-titulo" class="itch-titulo">Crea tu proyecto en 10 segundos</h2>
-					<p class="itch-bajada">Copia y pega este comando en tu terminal (Node 22+). Funciona en <b>Antigravity</b>, <b>Claude Code</b> y <b>Codex</b>.</p>
+					<div class="itch-sello listo">{{ t('¡LISTO PARA CREAR!') }}</div>
+					<h2 id="itch-titulo" class="itch-titulo">{{ t('Crea tu proyecto en 10 segundos') }}</h2>
+					<p class="itch-bajada">{{ t('Copia y pega este comando en tu terminal (Node 22+). Funciona en') }} <b>Antigravity</b>, <b>Claude Code</b> {{ t('y') }} <b>Codex</b>.</p>
 
 					<button type="button" class="itch-cmd" @click="copiar">
 						<span class="itch-prompt">$</span>
 						<code>{{ COMANDO }}</code>
-						<span class="itch-copy"><Icono :nombre="copiado ? 'listo' : 'copiar'" /> {{ copiado ? 'Copiado' : 'Copiar' }}</span>
+						<span class="itch-copy"><Icono :nombre="copiado ? 'listo' : 'copiar'" /> {{ copiado ? t('Copiado') : t('Copiar') }}</span>
 					</button>
 
 					<div class="itch-pasos-mini">
 						<div><b>1.</b> <code>cd mi-canal && npx morfeo instalar</code></div>
-						<div><b>2.</b> Abre la carpeta en Antigravity, Claude Code o Codex</div>
-						<div><b>3.</b> Pídele: <em>«Hazme un video sobre…»</em></div>
+						<div><b>2.</b> {{ t('Abre la carpeta en Antigravity, Claude Code o Codex') }}</div>
+						<div><b>3.</b> {{ t('Pídele') }}: <em>{{ t('«Hazme un video sobre…»') }}</em></div>
 					</div>
 
 					<div class="itch-acciones fila">
-						<a :href="b('/guia/empezar')" class="itch-guia" @click="emit('cerrar')">Ver guía paso a paso →</a>
-						<a :href="URL_APOYO" target="_blank" rel="noopener" class="itch-cafe-mini">☕ Invitar un café</a>
+						<a :href="ir('/guia/empezar')" class="itch-guia" @click="emit('cerrar')">{{ t('Ver guía paso a paso →') }}</a>
+						<a :href="URL_APOYO" target="_blank" rel="noopener" class="itch-cafe-mini">{{ t('☕ Invitar un café') }}</a>
 					</div>
 				</template>
 			</div>

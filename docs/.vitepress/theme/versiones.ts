@@ -1,5 +1,6 @@
 // Historial de versiones publicadas en npm. Lo usan la portada (últimas) y la página de historial (todas).
 // Al publicar una versión: agrégala arriba y escribe su detalle en docs/historial.md con el ancla {#v0-x-y}.
+// Su inglés va en versiones-en.ts y docs/en/historial.md.
 export type Version = {
 	v: string;
 	fecha: string; // AAAA-MM-DD (hora de México)
@@ -642,7 +643,8 @@ export const VERSIONES: Version[] = [
 export const ancla = (v: string) => 'v' + v.replace(/\./g, '-');
 
 const MESES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
-export const fechaCorta = (f: string) => {
+const MESES_EN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+export const fechaCorta = (f: string, ingles = false) => {
 	const [a, m, d] = f.split('-').map(Number);
-	return `${d} ${MESES[m - 1]} ${a}`;
+	return ingles ? `${MESES_EN[m - 1]} ${d}, ${a}` : `${d} ${MESES[m - 1]} ${a}`;
 };

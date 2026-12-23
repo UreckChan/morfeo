@@ -1,11 +1,13 @@
 <script setup lang="ts">
 import {computed} from 'vue';
-import {withBase} from 'vitepress';
+import {useIdioma} from './idioma';
 import {VERSIONES, ancla, fechaCorta} from './versiones';
+import {VERSIONES_EN} from './versiones-en';
 
 const props = defineProps<{limite?: number; enlaces?: 'misma' | 'historial'}>();
-const lista = computed(() => (props.limite ? VERSIONES.slice(0, props.limite) : VERSIONES));
-const destino = (v: string) => (props.enlaces === 'misma' ? `#${ancla(v)}` : withBase(`/historial#${ancla(v)}`));
+const {t, ir, ingles} = useIdioma();
+const lista = computed(() => (props.limite ? VERSIONES.slice(0, props.limite) : VERSIONES).map((x) => (ingles() ? {...x, ...VERSIONES_EN[x.v]} : x)));
+const destino = (v: string) => (props.enlaces === 'misma' ? `#${ancla(v)}` : ir(`/historial#${ancla(v)}`));
 // `codigo` → <code>codigo</code> (los textos son nuestros, no del usuario)
 const conCodigo = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/`([^`]+)`/g, '<code>$1</code>');
 const ETIQUETA = {mayor: 'Grande', menor: 'Nueva', arreglo: 'Arreglos'};
@@ -18,9 +20,9 @@ const ETIQUETA = {mayor: 'Grande', menor: 'Nueva', arreglo: 'Arreglos'};
 				<span class="punto" aria-hidden="true" />
 				<span class="cabeza">
 					<span class="num">v{{ x.v }}</span>
-					<span class="fecha">{{ fechaCorta(x.fecha) }}</span>
-					<span v-if="i === 0" class="chip actual-chip">Actual</span>
-					<span v-else class="chip">{{ ETIQUETA[x.tipo] }}</span>
+					<span class="fecha">{{ fechaCorta(x.fecha, ingles()) }}</span>
+					<span v-if="i === 0" class="chip actual-chip">{{ t('Actual') }}</span>
+					<span v-else class="chip">{{ t(ETIQUETA[x.tipo]) }}</span>
 				</span>
 				<span class="titulo">{{ x.titulo }}</span>
 				<span class="resumen" v-html="conCodigo(x.resumen)" />

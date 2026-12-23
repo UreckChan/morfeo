@@ -1,8 +1,10 @@
 <script setup lang="ts">
 // Tarjeta estilo itch.io ("Morfeo es gratis — pero puedes apoyar con lo que gustes") para portada y final de cada guía.
 import {ref} from 'vue';
+import {useIdioma} from './idioma';
 
 defineProps<{variante?: 'tarjeta' | 'grande'}>();
+const {t} = useIdioma();
 const URL = 'https://buymeacoffee.com/ureck';
 const MONTOS = [
 	{v: '$3', nota: '1 café · ayuda con nuevas piezas 3D'},
@@ -16,12 +18,12 @@ const elegido = ref('$5');
 <template>
 	<div :class="['apoyo', variante ?? 'tarjeta']">
 		<div class="apoyo-texto">
-			<span class="apoyo-tag">GRATIS PARA TODOS · APOYO OPCIONAL</span>
-			<p class="apoyo-titulo">Morfeo es 100 % gratis — pero si te ahorra horas, puedes apoyar con lo que gustes.</p>
+			<span class="apoyo-tag">{{ t('GRATIS PARA TODOS · APOYO OPCIONAL') }}</span>
+			<p class="apoyo-titulo">{{ t('Morfeo es 100 % gratis — pero si te ahorra horas, puedes apoyar con lo que gustes.') }}</p>
 			<p class="apoyo-sub">
-				Otros cobran $15–$30 USD por un pack de prompts. Morfeo es un motor completo gratis incluso para uso comercial. Si te sirve, invítame un café para seguir creando estilos, mundos 3D y mejoras.
+				{{ t('Otros cobran $15–$30 USD por un pack de prompts. Morfeo es un motor completo gratis incluso para uso comercial. Si te sirve, invítame un café para seguir creando estilos, mundos 3D y mejoras.') }}
 			</p>
-			<div class="apoyo-chips" role="radiogroup" aria-label="Elige un apoyo sugerido">
+			<div class="apoyo-chips" role="radiogroup" :aria-label="t('Elige un apoyo sugerido')">
 				<button
 					v-for="m in MONTOS"
 					:key="m.v"
@@ -34,7 +36,7 @@ const elegido = ref('$5');
 					{{ m.v }} USD
 				</button>
 			</div>
-			<p class="apoyo-nota">{{ MONTOS.find((m) => m.v === elegido)?.nota }}</p>
+			<p class="apoyo-nota">{{ t(MONTOS.find((m) => m.v === elegido)?.nota ?? '') }}</p>
 		</div>
 		<div class="apoyo-col">
 			<a :href="URL" target="_blank" rel="noopener" class="apoyo-boton">
@@ -43,9 +45,9 @@ const elegido = ref('$5');
 					<path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16" />
 					<path d="M8 3.5c0 1 1 1.2 1 2.2M12 3.5c0 1 1 1.2 1 2.2" />
 				</svg>
-				Apoyar con {{ elegido }}
+				{{ t('Apoyar con') }} {{ elegido }}
 			</a>
-			<span class="apoyo-libre">o el monto que tú decidas · sin suscripción</span>
+			<span class="apoyo-libre">{{ t('o el monto que tú decidas · sin suscripción') }}</span>
 		</div>
 	</div>
 </template>
