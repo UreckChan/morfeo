@@ -124,6 +124,34 @@ Hechos en código con Three.js, sin descargas:
 `llave`, `candado`, `casa`, `libro`, `globo`, `medalla`, `escudo`, `pin`, más `moneda`, `billete`, `lingote`, `cubo`
 y `esfera` (estas cinco forman pilas con `cantidad` y `crecer`).
 
+### 251 piezas a tamaño real
+
+Desde la 7.0 hay un catálogo hecho en código, cada pieza con su versión 3D y 2D y su medida real:
+
+| Tema | Ejemplos |
+|---|---|
+| Videojuegos y cómputo (36) | `gabinete`, `silla_gamer`, `volante_juego`, `cofre`, `espada`, `bomba_juego` |
+| Autos y mecánica (35) | `monoplaza`, `deportivo`, `auto_clasico`, `motor_v8`, `bujia`, `semaforo_salida` |
+| Casa (45) | `sofa`, `escritorio`, `candil`, `refrigerador`, `cafetera`, `regadera` |
+| Salud, laboratorio y comida (50) | `corazon_humano`, `craneo`, `microscopio`, `silla_ruedas`, `aguacate` |
+| Deportes (25) | `balon_futbol`, `porteria`, `guantes_box`, `bicicleta_ruta`, `patineta` |
+| Fiestas y estaciones (30) | `pastel`, `pinata`, `ofrenda`, `nacimiento`, `muneco_nieve` |
+| Animales y monstruos (30) | `koala`, `mariposa`, `escorpion`, `momia`, `minotauro` |
+
+<figure><img src="/img/v7-piezas.jpg" alt="Piezas del catálogo de distintos temas" loading="lazy" style="width:100%;border-radius:12px"></figure>
+
+Los objetos van **dentro del lugar**, apoyados y a su tamaño, no encimados sobre el video:
+
+```js
+{say: 'Su primera consola llegó en una caja.', ambiente: 'sala', objeto: {forma: 'consola', junto: ['control', 'cartucho']}}
+{say: 'Así era su cuarto.', ambiente: {nombre: 'cuarto-gamer', piezas: [{tipo: 'silla_gamer', x: -1, z: 0.3, rot: 30}]}}
+```
+
+- Una capa `modelo` en una escena con lugar 3D también se apoya sola. `flotante: true` la deja encima del cuadro.
+- Se quedan quietos. Giran solo con `girar: true`.
+- `dibujo: true` en una capa `modelo` da la misma pieza dibujada en 2D.
+- Búscalas por como las llamas: `npx morfeo capacidades buscar "carro de carreras"`.
+
 ### Construcción
 
 Para videos de plomería, obra o "cómo funciona por dentro":

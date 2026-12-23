@@ -1,6 +1,6 @@
 # Morfeo
 
-**Videos verticales animados desde código.** Escribes las escenas; Morfeo pone la voz, la música, los efectos,
+**Videos animados desde código, verticales u horizontales.** Escribes las escenas; Morfeo pone la voz, la música, los efectos,
 los subtítulos, las animaciones y la miniatura. Para YouTube Shorts, TikTok y Reels.
 
 **Documentación: [morfeo.ureck.dev](https://morfeo.ureck.dev/)** · **[Invítame un café](https://buymeacoffee.com/ureck)**
@@ -17,7 +17,7 @@ Morfeo es gratis. Si te ahorra horas de edición, puedes apoyarlo en [buymeacoff
 
 ## Qué hace
 
-- **28 estilos**, y puedes crear los tuyos:
+- **36 estilos**, y puedes crear los tuyos:
   - datos curiosos, tutoriales, documentales y cultura (`cultural`);
   - deportes, esports y torneos (`deportivo`, `esports`);
   - storytime estilo Roblox (`roblox`), humor 3D (`viral`), misterio (`noir`) y planos técnicos (`blueprint`);
@@ -27,7 +27,9 @@ Morfeo es gratis. Si te ahorra horas de edición, puedes apoyarlo en [buymeacoff
 - **Objetos 2D y 3D:** escribe `buscar: 'tubería'` y Morfeo trae el objeto de bibliotecas libres (Kenney, Poly Haven,
   Iconify), en 3D low-poly, realista o 2D en 17 estilos, con diccionario temático en español. Además, objetos y piezas
   de construcción hechos en código (tuberías con agua, muros, vigas…).
-- **97 lugares 3D vivos:** cuartos, oficinas, laboratorios, bibliotecas, tiendas, cuevas, calles, paisajes, 12 escenarios deportivos (`ring-box`, `cancha-americano`, `pista-carreras`, `skatepark`, `arena-esports`, `alberca-olimpica`, `estadio-arena`…), cultura (`museo`, `concierto`, `templo`), restaurante, obra, hospital, fábrica, avión, metro, al volante, mapa en relieve con datos, calles desde arriba, edificios en corte y set de TV.
+- **62 cosas por dentro:** celular, consola, motor o corazón, con partes, flujos, corte y rayos X que siguen a la voz
+- **Largos y shorts:** horizontales por capítulos en Full HD, 2K o 4K, y shorts verticales del mismo video
+- **109 lugares 3D vivos:** cuartos, oficinas, laboratorios, bibliotecas, tiendas, cuevas, calles, paisajes, 12 escenarios deportivos (`ring-box`, `cancha-americano`, `pista-carreras`, `skatepark`, `arena-esports`, `alberca-olimpica`, `estadio-arena`…), cultura (`museo`, `concierto`, `templo`), restaurante, obra, hospital, fábrica, avión, metro, al volante, mapa en relieve con datos, calles desde arriba, edificios en corte y set de TV.
   `ambiente: 'auto'` elige el lugar de cada escena por lo que dice la voz.
 - **Que se vea pasar:** partidos completos en vivo en cualquier deporte (`partido`, 60 jugadas y marcador TV), lugares de trabajo con gente trabajando, personajes expresivos con parpadeo, cejas articuladas y ropa con confección 3D, y objetos que se abren por dentro.
 - **Escenarios ilustrados:** bosque, cuarto, departamento, túnel y pasillo animados.

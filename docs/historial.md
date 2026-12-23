@@ -15,6 +15,30 @@ npm install morfeo@latest
 <Versiones enlaces="misma" />
 </div>
 
+## 7.0.0 {#v7-0-0}
+
+<p class="fecha-version">23 de diciembre de 2026</p>
+
+Videos horizontales y largos, cosas que se ven por dentro y personajes rehechos. Lo vertical y corto sigue siendo lo normal:
+
+<figure><img src="/img/v7-horizontal.jpg" alt="Cuadros de videos horizontales hechos con Morfeo 7" loading="lazy" style="width:100%;border-radius:12px"><figcaption>Videos horizontales de 1920×1080</figcaption></figure>
+
+- **[Horizontales y largos](/guia/largos):** `formato: 'horizontal'`, capítulos, 11 fórmulas para historias largas y subtítulos `.srt` y `.vtt`. Todos los estilos funcionan en los dos formatos.
+- **Shorts del mismo video:** `npx morfeo shorts <id>` los saca en vertical y la voz ya hecha no se vuelve a pagar. `npx morfeo unir a b c` hace lo contrario.
+- **2K y 4K:** `--2k`, `--4k` o `render.resolucion`. Lo normal sigue siendo Full HD.
+- **30 o 60 fps** en cualquier video: 60 en vertical y 30 en horizontal si no dices nada.
+- **[62 cosas por dentro](/guia/como-funciona):** cómputo, aparatos, videojuegos, mecánica y cuerpo humano, con partes, flujos, corte, rayos X, despiece y esquema.
+- **[Personas nuevas](/guia/personajes):** proporciones naturales, 24 plantillas, 8 juegos de facciones, más ojos, cejas, barbas, cuerpos, peinados y tatuajes, 84 atuendos y 54 animales. En 2D, con volumen y sin contorno negro.
+- **[251 piezas a tamaño real](/guia/recursos#_251-piezas-a-tamano-real):** los objetos se apoyan en el piso o la mesa y ya no giran solos.
+- **Nadie flota ni atraviesa:** quien se sienta tiene asiento y quien está de pie tiene piso, en todos los lugares con gente.
+- **Cinco estilos nuevos:** `grabado`, `archivo`, `acuarela`, `manual` y `radiografia`. Ya son 36.
+- **Dos skills nuevas** para tu IA, `morfeo-explica` y `morfeo-largo`, y `capacidades ver` para que mire las piezas antes de elegir.
+- **[Diseños propios revisados](/guia/elementos-propios):** `plantilla revisar` dibuja tu pieza y dice qué arreglar.
+- **Arreglado:** el rótulo `cinta` mostraba los asteriscos.
+
+**Al actualizar:** los videos se ven distintos porque cambió el personaje normal. Para seguir una serie con el de antes usa
+`persona: {estilo: 'redondo'}` en 3D y `trazo: 'tinta'` en la capa `caricatura`.
+
 ## 6.2.0 {#v6-2-0}
 
 <p class="fecha-version">17 de diciembre de 2026</p>

@@ -137,6 +137,11 @@ const ESTILOS = [
 	{nombre: 'estante', desc: 'Estante de madera, placa y mascota', clip: 'estilo-estante', cat: '3d'},
 	{nombre: 'halo', desc: 'Un objeto grande con luz de borde y halo', img: 'estilo-halo', cat: '3d'},
 	{nombre: 'juego', desc: 'Retos con rayos de sol y colores de dulce', img: 'estilo-juego-v', cat: 'virales'},
+	{nombre: 'grabado', desc: 'Tinta y rayado como lámina antigua', img: 'estilo-grabado', cat: 'historias'},
+	{nombre: 'archivo', desc: 'Película vieja con grano y color gastado', img: 'estilo-archivo', cat: 'historias'},
+	{nombre: 'acuarela', desc: 'Papel, manchas de color y bordes suaves', img: 'estilo-acuarela', cat: 'historias'},
+	{nombre: 'manual', desc: 'Instructivo técnico de líneas limpias', img: 'estilo-manual', cat: 'datos'},
+	{nombre: 'radiografia', desc: 'Todo se vuelve placa de rayos X', img: 'estilo-radiografia', cat: 'datos'},
 ];
 
 const ECOSISTEMA = [
@@ -158,12 +163,13 @@ const FLUJO_PASOS = [
 
 const FAQS = [
 	{q: '¿De verdad es 100 % gratis? ¿Puedo monetizar mis videos?', a: 'Sí. Morfeo no tiene suscripción, no pone marca de agua ni cobra comisión. Puedes publicar y monetizar todos los videos que hagas en YouTube Shorts, TikTok, Reels o para clientes. El apoyo con un café es completamente opcional.'},
+	{q: '¿También hace videos horizontales y largos?', a: 'Sí. Lo normal es vertical y corto, pero con formato horizontal haces videos de varios minutos por capítulos, en Full HD, 2K o 4K, y sacas shorts verticales del mismo video.'},
 	{q: '¿Necesito pagar ElevenLabs u otras APIs para empezar?', a: 'No. Morfeo ya instala gratis de fábrica voces locales (Kokoro) y voces neuronales virales en español (Edge Neural y TikTok TTS) más música y efectos sin derechos. Si ya tienes cuenta de ElevenLabs, también la conectas en un comando por API key, CLI u OAuth vía MCP.'},
-	{q: '¿En qué se diferencia de los packs de prompts de Remotion?', a: 'Morfeo no es un texto con prompts: es un motor completo en npm (sin Remotion, 0 avisos de auditoría) con 97 sets 3D listos, lip-sync real, 21 pantallas 2D animadas, 31 estilos, 35 rótulos, partidos en vivo y revisión visual automática. Además es extensible con tus propios mundos, juegos y pantallas.'},
-	{q: '¿Qué necesito en mi computadora y con qué IA funciona?', a: 'Node.js en macOS, Windows o Linux. Funciona tanto escribiendo guiones a mano como acompañado de Antigravity, Claude Code, Codex o cualquier agente de programación gracias a sus 5 skills integradas y al comando npx morfeo capacidades.'},
+	{q: '¿En qué se diferencia de los packs de prompts de Remotion?', a: 'Morfeo no es un texto con prompts: es un motor completo en npm (sin Remotion, 0 avisos de auditoría) con 109 sets 3D listos, lip-sync real, 21 pantallas 2D animadas, 36 estilos, 35 rótulos, partidos en vivo y revisión visual automática. Además es extensible con tus propios mundos, juegos y pantallas.'},
+	{q: '¿Qué necesito en mi computadora y con qué IA funciona?', a: 'Node.js en macOS, Windows o Linux. Funciona tanto escribiendo guiones a mano como acompañado de Antigravity, Claude Code, Codex o cualquier agente de programación gracias a sus 7 skills integradas y al comando npx morfeo capacidades.'},
 ];
 const FILTROS_ESTILO = [
-	{id: 'todos', nombre: 'Todos (31)'},
+	{id: 'todos', nombre: 'Todos (36)'},
 	{id: 'virales', nombre: 'Virales'},
 	{id: 'historias', nombre: 'Terror e Historias'},
 	{id: '3d', nombre: '3D y Maqueta'},
@@ -174,7 +180,7 @@ const filtroEstilo = ref('todos');
 const estilosFiltrados = computed(() => (filtroEstilo.value === 'todos' ? ESTILOS : ESTILOS.filter((e) => e.cat === filtroEstilo.value)));
 
 const NOVEDADES_56 = [
-	{tag: 'LIP-SYNC + ZOOM', titulo: 'Rostros que gesticulan cada palabra', texto: 'Visemas en español (A/E/O/M/F/L) sincronizados con Whisper + primer plano automático `plano: \'rostro\'` y `\'terror-zoom\'` en los 97 ambientes.'},
+	{tag: 'LIP-SYNC + ZOOM', titulo: 'Rostros que gesticulan cada palabra', texto: 'Visemas en español (A/E/O/M/F/L) sincronizados con Whisper + primer plano automático `plano: \'rostro\'` y `\'terror-zoom\'` en todos los ambientes.'},
 	{tag: 'PANTALLAS 2D VIVAS', titulo: 'Teles y monitores que sí se mueven', texto: 'Presentadores 2D hablando en noticieros y talk shows, gamer streams con facecam, código con scroll, editor NLE, CCTV nocturno y tele embrujada.'},
 	{tag: 'TERROR E HISTORIAS', titulo: 'Primero el mundo, luego la historia', texto: 'Define reglas y atmósfera en `mundoHistoria`, fija la ropa y cara en `reparto` sin perder continuidad, y usa la fórmula `terror` con rehooks.'},
 	{tag: 'DINAMISMO VIRAL', titulo: 'Ritmo de 1.3 s y capas de retención', texto: 'Activa `energia: \'viral\'` o `\'extrema\'`, suma `hotspot`, `pip`, `avatar-esquina`, 35 rótulos (`rotuloEstilo: \'auto\'`) y 17 subtítulos (`sticker`, `cinetico`, `terror`).'},
@@ -218,10 +224,12 @@ const CAPACIDADES = [
 	{icono: 'capas', titulo: 'Motor de capas virales', texto: '35 estilos de rótulo, hotspot radar, tarjetas pip, avatar en esquina, contadores, chats, gráficas y escenas propias de gameplay.'},
 	{icono: 'escudo', titulo: 'Motor propio', texto: 'Sin Remotion: 0 avisos de npm audit, sin licencia de empresa y la mejor GPU de tu computadora (Metal, D3D11, Vulkan u OpenGL).'},
 	{icono: 'rayo', titulo: 'Rápido o ultra', texto: 'Cada escena terminada se guarda en caché: volver a renderizar tarda segundos. Niveles rápido, normal, detallado, cine y ultra.'},
-	{icono: 'cubo', titulo: '2D y 3D sin dibujar', texto: 'Escribe "tubería", "pac-man" o "bandera de japón": 177 piezas propias, 21 pantallas 2D animadas y unos 7.000 modelos libres.'},
-	{icono: 'lugar', titulo: '102 mundos 3D en vivo', texto: 'Con ambiente auto el escenario sigue a la historia: 6 ciudades distintas (Tokio, Europa, Latina, Cyberpunk, Costera, Moderna), canchas con 60 jugadas, museos y laboratorios.'},
+	{icono: 'cubo', titulo: '2D y 3D sin dibujar', texto: 'Escribe "tubería", "pac-man" o "bandera de japón": más de 400 piezas propias, 21 pantallas 2D animadas y unos 7.000 modelos libres.'},
+	{icono: 'lugar', titulo: '109 mundos 3D en vivo', texto: 'Con ambiente auto el escenario sigue a la historia: 6 ciudades distintas (Tokio, Europa, Latina, Cyberpunk, Costera, Moderna), canchas con 60 jugadas, museos y laboratorios.'},
+	{icono: 'revisar', titulo: '62 cosas por dentro', texto: 'Celular, consola, motor, refrigerador, corazón o cerebro: partes, flujos, corte y rayos X que avanzan con la voz.'},
+	{icono: 'capas', titulo: 'Largos y sus shorts', texto: 'Horizontales por capítulos y, del mismo video, shorts verticales con la misma voz. Full HD, 2K o 4K.'},
 	{icono: 'clima', titulo: 'Clima y desastres', texto: 'Lluvia, nieve, tormenta; primavera, otoño, invierno; inundación, incendio, sismo o volcán, con su sonido e iluminación.'},
-	{icono: 'ia', titulo: 'Hecho para tu IA', texto: 'Antigravity, Claude Code o Codex investigan, escriben, crean escenas propias y renderizan con las 5 skills y morfeo capacidades.'},
+	{icono: 'ia', titulo: 'Hecho para tu IA', texto: 'Antigravity, Claude Code o Codex investigan, escriben, crean escenas propias y renderizan con las 7 skills y morfeo capacidades.'},
 	{icono: 'revisar', titulo: 'Revisión automática', texto: 'Gancho, ritmo, rótulos repetidos y cierre; que la voz diga el guion; cuadros vacíos, tapados, quietos o con destellos.'},
 	{icono: 'calendario', titulo: 'Publicar todos los días', texto: 'Calendario de temas que no se repiten, series encadenadas, historias con mundoHistoria y carrusel con hilo de cada video.'},
 ];
@@ -245,11 +253,13 @@ const SKILLS = [
 	{nombre: 'morfeo-animacion', titulo: 'Animación', texto: 'Tiempos, energía viral, curvas y escalonado; cada capa entra en la palabra exacta.'},
 	{nombre: 'morfeo-3d', titulo: '3D', texto: 'Luz, materiales, lip-sync, encuadre rostro y cámara vertical para mundos y piezas.'},
 	{nombre: 'morfeo-video', titulo: 'Ruta completa', texto: 'Del tema al archivo terminado con hoja de contacto y revisión visual antes de entregar.'},
+	{nombre: 'morfeo-explica', titulo: 'Cómo funciona', texto: 'Qué vista elegir, en qué orden y cómo escribir la voz para enseñar algo por dentro.'},
+	{nombre: 'morfeo-largo', titulo: 'Videos largos', texto: 'Horizontales por capítulos, con ritmo para diez minutos y shorts del mismo video.'},
 	{nombre: 'morfeo-plantillas', titulo: 'A la medida', texto: 'Crea mundos 3D, pantallas 2D, escenas de gameplay o piezas propias y guárdalas para reusar.'},
 ];
 
 const CIFRAS = [
-	{n: '102', de: 'mundos 3D con vida de fondo', nota: 'Incluye 6 ciudades distintas, canchas, laboratorios y museos'},
+	{n: '109', de: 'mundos 3D con vida de fondo', nota: 'Incluye 6 ciudades distintas, canchas, laboratorios y museos'},
 	{n: '7.000', de: 'modelos libres al escribir su nombre', nota: 'Kenney, Quaternius y KayKit, sin derechos'},
 	{n: '21', de: 'pantallas 2D animadas en teles', nota: 'Noticias, stream, talk show, código, CCTV y propias'},
 	{n: '28', de: 'fórmulas de historia probadas', nota: 'Terror, misterio, leyenda, test A/B/C, mito…'},
@@ -333,7 +343,7 @@ onBeforeUnmount(() => {
 					</template>
 				</h1>
 				<p class="bajada">
-					El motor programable de videos verticales animados para <b>Antigravity</b>, <b>Claude Code</b> y <b>Codex</b>. Tú escribes la idea; Morfeo pone el mundo 3D, lip-sync, pantallas 2D vivas, voz, música, subtítulos y miniatura.
+					El motor programable de videos animados, verticales u horizontales, para <b>Antigravity</b>, <b>Claude Code</b> y <b>Codex</b>. Tú escribes la idea; Morfeo pone el mundo 3D, lip-sync, pantallas 2D vivas, voz, música, subtítulos y miniatura.
 				</p>
 				<div class="prompt-vivo" aria-label="Ejemplo de instrucción a tu IA">
 					<span class="prompt-ico">✦</span>
@@ -359,8 +369,8 @@ onBeforeUnmount(() => {
 					</a>
 				</div>
 				<ul class="datos">
-					<li><b>31</b><span>estilos virales</span></li>
-					<li><b>102</b><span>mundos 3D</span></li>
+					<li><b>36</b><span>estilos virales</span></li>
+					<li><b>109</b><span>mundos 3D</span></li>
 					<li><b>35</b><span>estilos de rótulo</span></li>
 					<li><b>21</b><span>pantallas 2D vivas</span></li>
 				</ul>
@@ -400,7 +410,7 @@ onBeforeUnmount(() => {
 				<div class="presentacion-texto">
 					<p class="ceja">En 48 segundos · v{{ actual }}</p>
 					<h2>Qué es Morfeo y qué hace por ti</h2>
-					<p class="presentacion-bajada">Un motor completo para crear videos verticales animados desde tu IA o desde código: lip-sync real, pantallas 2D vivas, 31 estilos, 97 mundos 3D y voces gratis. Este video también lo renderizó Morfeo 5.6.</p>
+					<p class="presentacion-bajada">Un motor completo para crear videos verticales animados desde tu IA o desde código: lip-sync real, pantallas 2D vivas, 36 estilos, 109 mundos 3D y voces gratis. Este video también lo renderizó Morfeo 5.6.</p>
 					<ol class="capitulos">
 						<li v-for="(c, i) in CAPITULOS" :key="c.t">
 							<button type="button" :class="['capitulo', {activo: tiempo > 0 && capituloActual() === i}]" @click="irA(c.t)">
@@ -509,7 +519,7 @@ onBeforeUnmount(() => {
 			<div class="encabezado">
 				<p class="ceja">Con tu IA</p>
 				<h2>Pídelo con una frase.</h2>
-				<p>Abre tu proyecto en Antigravity, Claude Code o Codex. Morfeo trae 5 skills de oficio que tu IA sigue para investigar, escribir el guion, animar y revisar la hoja visual antes de entregarte el MP4.</p>
+				<p>Abre tu proyecto en Antigravity, Claude Code o Codex. Morfeo trae 7 skills de oficio que tu IA sigue para investigar, escribir el guion, animar y revisar la hoja visual antes de entregarte el MP4.</p>
 			</div>
 			<div class="ia-par">
 				<div class="chat" aria-label="Ejemplo de conversación">
@@ -566,7 +576,7 @@ onBeforeUnmount(() => {
 					<b>$15–$30 USD</b>
 					<ul>
 						<li>Plantillas cerradas sobre Remotion</li>
-						<li>Sin motor propio ni 97 sets 3D listos</li>
+						<li>Sin motor propio ni 109 sets 3D listos</li>
 						<li>Sin lip-sync ni pantallas 2D animadas</li>
 					</ul>
 				</div>
@@ -575,7 +585,7 @@ onBeforeUnmount(() => {
 					<span class="comp-sub">Morfeo v{{ actual }}</span>
 					<b>$0 USD <small>(apoyo opcional)</small></b>
 					<ul>
-						<li>31 estilos, 102 mundos 3D, 35 rótulos y 21 pantallas 2D</li>
+						<li>36 estilos, 109 mundos 3D, 35 rótulos y 21 pantallas 2D</li>
 						<li>Voces gratis (Edge/TikTok/Kokoro) + ElevenLabs MCP</li>
 						<li>Caja de herramientas abierta (`npx morfeo capacidades`)</li>
 					</ul>
@@ -589,7 +599,7 @@ onBeforeUnmount(() => {
 			<div class="encabezado fila-enc">
 				<div>
 					<p class="ceja">Estilos</p>
-					<h2>Treinta y un estilos, y los tuyos.</h2>
+					<h2>Treinta y seis estilos, y los tuyos.</h2>
 				</div>
 				<a :href="b('/guia/estilos')" class="enlace">Ver todos los estilos <Icono nombre="flecha" /></a>
 			</div>
@@ -618,7 +628,7 @@ onBeforeUnmount(() => {
 					<h2>El lugar sigue a la historia.</h2>
 					<p class="sub-enc">Si la voz dice isla, montaña o laboratorio, la escena va ahí. Con clima, estación o desastre cuando la historia lo pide.</p>
 				</div>
-				<a :href="b('/guia/ambientes')" class="enlace">Ver los 97 lugares <Icono nombre="flecha" /></a>
+				<a :href="b('/guia/ambientes')" class="enlace">Ver los lugares <Icono nombre="flecha" /></a>
 			</div>
 			<div class="tira">
 				<a v-for="l in LUGARES" :key="l.clip" :href="b('/guia/ambientes')" class="tarjeta-estilo">

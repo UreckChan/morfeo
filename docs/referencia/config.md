@@ -44,6 +44,7 @@ export default defineConfig({
 | `personajes` | Personajes con poses. Ver [Personajes](../guia/series#personajes) |
 | `componentes` | Componentes de React. Ver [Componentes](../guia/componentes) |
 | `ambientes` | Lugares 3D propios: `{'estadio-por-partes': './lugares/Estadio.tsx'}`. Ver [Elementos a la medida](../guia/elementos-propios) |
+| `sistemas` | Sistemas propios para explicar [cómo funciona algo](../guia/como-funciona#si-el-tuyo-no-existe) |
 | `piezas` | Objetos 3D propios: `{balanza: './piezas/Balanza.tsx'}` |
 | `escenarios` | Fondos 2D propios: `{glorieta: './escenarios/Glorieta.tsx'}` |
 | `personajes3d` | Personajes 3D propios (un look): `{abuelo: {piel, pelo, ropa, pantalon, peinado}}` |
@@ -56,6 +57,9 @@ export default defineConfig({
 | `render.calidad` | `alta`, `media` o `ligera`. Por defecto `media` en videos con `mundo` (la cámara siempre se mueve y pesarían el doble) y `alta` en los demás |
 | `render.crf` | Fuerza un valor exacto de calidad (menos es mejor; `alta` = 18, `media` = 21, `ligera` = 24) |
 | `render.consejos` | Mostrar al renderizar los consejos de estructura (`npx morfeo revisar`). `false` los apaga |
+| `render.fps` | Cuadros por segundo, 30 o 60: `{vertical: 60, horizontal: 30}` es lo normal; un número vale para los dos |
+| `render.resolucion` | `'1080p'` (Full HD, lo normal), `'2k'` o `'4k'`. Ver [resolución](../guia/largos#full-hd-2k-y-4k) |
+| `render.subtitulosArchivo` | `false` quita los `.srt` y `.vtt` que acompañan a los videos largos |
 | `render.gl` | `angle` usa la tarjeta de video (por defecto en Mac con Apple Silicon y en Windows, unas 4 veces más rápido) y `swangle` funciona en cualquier computadora. Si la GPU falla, reintenta solo con `swangle` |
 | `render.concurrencia` | Cuadros en paralelo. Por defecto Morfeo elige un valor seguro y, si el navegador truena, reintenta con menos |
 | `render.miniatura` | Generar el `.jpg` de cada video |
@@ -102,6 +106,11 @@ salen así salvo que uno diga su propio `estilo`, `voice` o `speed`.
 | `mundo` | Escenario que dura todo el video y la cámara recorre con la `toma` de cada escena. Ver [Mundo](../guia/mundo) |
 | `lugares` | Varios mundos `{nombre: [...]}`; cada escena elige uno con `lugar`. Ver [Historias](../guia/historias#varios-lugares-en-un-video) |
 | `serie` | Pastilla fija arriba para series: `'MI SERIE · EP. 2'` |
+| `formato` | `'vertical'` (lo normal) u `'horizontal'`. Ver [videos largos](../guia/largos) |
+| `fps`, `resolucion` | 30 o 60; `'1080p'`, `'2k'` o `'4k'` |
+| `capitulos` | `[{titulo, scenes, musica}]` en vez de `scenes`, para videos largos |
+| `shorts` | Tramos del largo que también salen como shorts verticales |
+| `horaDeVoz` | `false` apaga que «esa noche» o «empezó a llover» cambien la hora y el clima del lugar |
 | `calidad` | Calidad de este video (`alta`, `media`, `ligera`) |
 | `scenes` | Las escenas. Ver [Escenas](../guia/escenas) |
 | `miniaturaEn` | Segundo para la miniatura (por defecto, cuando termina de armarse la primera escena). Sale sin subtítulos |

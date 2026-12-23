@@ -1,5 +1,5 @@
 ---
-description: 'Personajes de Morfeo 3.0: cuatro estilos de cuerpo, ropa y accesorios por piezas, 56 oficios, piel, rasgos, barbas, acciones animadas (gol, canasta, remate…), modelos animados y 33 animales.'
+description: 'Personajes de Morfeo: cuerpo con proporciones naturales, 24 plantillas de mujeres y hombres, facciones, ojos, cejas, barbas, tatuajes, ropa por piezas, 84 atuendos, acciones animadas y 54 animales, en 3D y en 2D.'
 ---
 
 # Personajes, ropa y acciones
@@ -8,7 +8,23 @@ Desde la 3.0 cada persona se arma por piezas. Nada es fijo: el oficio, la ropa, 
 se eligen en el guion, y lo que no digas lo pone Morfeo **distinto en cada video** y acorde al lugar (formal en la
 oficina, ligera en la playa, abrigada en la nieve).
 
-<figure><img src="/img/personajes-3.jpg" alt="Personas al azar en los cuatro estilos y oficios" loading="lazy" style="width:100%;border-radius:12px"><figcaption>Personas al azar en los cuatro estilos (redondo, bloques, chibi y estilizado) y 56 oficios</figcaption></figure>
+<figure><img src="/img/personajes-3.jpg" alt="Personas al azar en los cuatro estilos y oficios" loading="lazy" style="width:100%;border-radius:12px"><figcaption>Personas al azar en cuatro estilos (redondo, bloques, chibi y estilizado) y sus oficios</figcaption></figure>
+
+## Rápido: una plantilla
+
+```js
+persona: 'mujer-rizada'
+persona: {personaje: 'hombre-barbon', atuendo: 'chef'}   // lo que digas aparte manda
+```
+
+<figure><img src="/img/v7-personajes.jpg" alt="Plantillas de mujeres y hombres con distintos cuerpos, peinados y rasgos" loading="lazy" style="width:100%;border-radius:12px"><figcaption>Algunas de las 24 plantillas, en 3D y en 2D</figcaption></figure>
+
+- **Mujeres:** `mujer-rizada`, `mujer-pelirroja`, `mujer-rubia`, `mujer-afro`, `mujer-atleta`, `mujer-gotica`, `mujer-ejecutiva`,
+  `mujer-gordita`, `mujer-tatuada`, `mujer-asiatica`, `mujer-embarazada`, `mujer-canosa`.
+- **Hombres:** `hombre-barbon`, `hombre-fuerte`, `hombre-flaco`, `hombre-gordo`, `hombre-calvo`, `hombre-rubio`, `hombre-rastas`,
+  `hombre-tatuado`, `hombre-asiatico`, `hombre-bigoton`, `hombre-vikingo`, `hombre-intelectual`.
+
+Todo lo de esta página vale también en la capa 2D `caricatura`. Para verlos: `npx morfeo capacidades ver mujer-rizada hombre-vikingo`.
 
 ## Estilos de cuerpo
 
@@ -18,14 +34,16 @@ ambiente: {nombre: 'oficina', persona: {estilo: 'bloques'}}
 
 | Estilo | Cómo se ve |
 |---|---|
-| `redondo` | El de siempre (por defecto). |
+| `natural` | El normal desde la 7.0: proporciones humanas, codos, rodillas y manos con dedos. |
+| `redondo` | El de las versiones 3 a 6. Úsalo para seguir una serie que ya empezó así. |
 | `bloques` | Cuerpo y cabeza de cubo, tipo juguete de bloques. |
 | `chibi` | Cabeza enorme, cuerpo chico. |
 | `estilizado` | Alto y delgado, más realista. |
 | `comic` | Caricatura 3D: cabeza enorme, ojos grandes y mejillas rosadas (para historias tipo cómic con `onomatopeya`). |
 | `clasico` | El cuerpo de las versiones 2.x, igualito. |
 
-Además: `altura` (0.6 a 1.5), `cuerpo` (`delgado`, `normal`, `robusto`, `atletico`) y `edad` (`bebe`, `nino`,
+Además: `altura` (0.6 a 1.5), `cuerpo` (`delgado`, `flaco`, `normal`, `robusto`, `gordo`,
+`panzon`, `atletico`, `musculoso`, `fornido`, `espigado`, `curvilineo`, `embarazada`) y `edad` (`bebe`, `nino`,
 `joven`, `adulto`, `mayor`, `anciano`).
 
 ## Ropa y accesorios por piezas
@@ -67,7 +85,7 @@ persona: {
 persona: {atuendo: 'doctor', pies: 'tenis', lentes: 'redondos'}
 ```
 
-De fábrica hay 58: ranchero, ranchera (sombrero de palma, rebozo), policía, enfermera, obrero, escolar, payaso, monja, chef, pijama, abrigo, vestido, militar, traje,
+De fábrica hay 84. Algunas: ranchero, ranchera (sombrero de palma, rebozo), policía, enfermera, obrero, escolar, payaso, monja, chef, pijama, abrigo, vestido, militar, traje,
 deportivo, vaquero, bombero, doctor, sacerdote, repartidor, charro, futbolista, basquetbolista, beisbolista, tenista,
 voleibolista, árbitro, piloto, astronauta, mecánico, científico, programador, maestro, oficinista, ejecutiva, mesero,
 granjero, surfista, skater, rapero, rockero, gamer, pirata, mago, rey, reina, superhéroe, caballero, hada, ángel,
@@ -104,6 +122,9 @@ con ese nombre (en `personajes3d`) gana al de fábrica.
 
 <figure><img src="/img/rasgos-modelos-3.jpg" alt="Rasgos, barbas y modelos animados" loading="lazy" style="width:100%;border-radius:12px"><figcaption>Rasgos, barbas, bigotes y tonos de piel; modelos animados de Kenney y KayKit</figcaption></figure>
 
+**Juegos de facciones:** `facciones: 'finas'`, `marcadas`, `dulces`, `rudas`, `redondas`, `elegantes`, `cansadas` o `villano` ponen
+de una vez cara, ojos, cejas, nariz y labios. Cualquier rasgo que escribas aparte manda.
+
 ```js
 persona: {piel: 'morena', ojos: 'almendrados', colorOjos: 'miel', cejas: 'pobladas', nariz: 'aguilena', barba: 'chivo', bigote: 'manubrio'}
 ```
@@ -114,8 +135,12 @@ persona: {piel: 'morena', ojos: 'almendrados', colorOjos: 'miel', cejas: 'poblad
   pobladas, arqueadas, unicejas), `nariz` (chica, grande, respingada, ancha, aguilena), `labios` (delgados, gruesos) y
   `colorLabios`, `orejas` (chicas, grandes, puntiagudas), `pestanas`, `lunar`, `pecas`, `cicatriz`, `arrugas`,
   `maquillaje`.
-- `barba`: corta, completa, larga, candado, chivo, patillas, tres-dias · `bigote`: normal, grueso, manubrio, lapiz,
-  herradura · `colorBarba`.
+- `barba`: corta, completa, larga, candado, chivo, patillas, tres-dias, perilla, degradada, lenador, vikinga, balbo, mosca ·
+  `bigote`: normal, grueso, manubrio, lapiz, herradura, dali, morsa, chevron, imperial, ralo · `colorBarba`.
+- Desde la 7.0: `rostro` (redondo, ovalado, alargado, cuadrado, corazon, diamante, ancho), `mejillas`, `menton`, `colorCejas`,
+  `piercing` y `tatuajes` (`[{tipo: 'rosa', donde: 'antebrazo-der'}]`; la manga larga los tapa).
+- Los colores aceptan nombre o código: `colorPelo: 'pelirrojo'`, `colorOjos: 'miel'`, `colorLabios: '#B03A48'`.
+- Hay más ojos, cejas, narices, labios, peinados y prendas de los que caben aquí: `npx morfeo capacidades persona`.
 
 ### Expresiones vivas y confección de ropa (5.5)
 

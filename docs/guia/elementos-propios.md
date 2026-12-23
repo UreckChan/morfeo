@@ -4,7 +4,7 @@ description: 'Lugares 3D, objetos, fondos 2D y personajes hechos a la medida del
 
 # Elementos a la medida y biblioteca
 
-Los 59 lugares, los ~250 objetos, los 20 fondos 2D y los 22 personajes que trae Morfeo son **la base, no el límite**.
+Los 109 lugares, los cientos de objetos, los 20 fondos 2D y los personajes que trae Morfeo son **la base, no el límite**.
 Los videos que más retienen tienen un mundo hecho para su tema: el estadio que se construye pieza por pieza, la cárcel
 vista en corte, la glorieta desde arriba, la balanza con los goles de cada jugador. Cuando el tema pide algo que la base
 no tiene, tu IA (Claude Code, Codex u otra) lo **crea** con las piezas del kit, lo revisa y lo **guarda en tu
@@ -48,7 +48,7 @@ npx morfeo plantilla nueva lugar faro
 ```
 
 Crea el archivo, lo registra en `morfeo.config.mjs` y lo deja funcionando: cambias el dibujo por el de tu historia. Los tipos
-son `escena`, `lugar`, `pieza`, `escenario`, `pantalla`, `rotulo` y `prenda`.
+son `escena`, `lugar`, `pieza`, `sistema`, `escenario`, `pantalla`, `rotulo`, `prenda`, `personaje`, `especie` y `atuendo`.
 
 | Base de escena | Para |
 |---|---|
@@ -59,6 +59,18 @@ son `escena`, `lugar`, `pieza`, `escenario`, `pantalla`, `rotulo` y `prenda`.
 
 Las escenas usan el kit de acabado de `morfeo/kit`: `EscenaPulida` (fondo con luz y profundidad), `PanelPulido`,
 `TextoAjustado` (la letra del video, sin salirse de su caja), `BloqueVolumen` y `Figura2D`.
+
+### Revísala antes de usarla
+
+```bash
+npx morfeo plantilla nueva pieza baul --metros 0.8     # lo que mide de verdad
+npx morfeo plantilla revisar baul
+```
+
+`plantilla revisar` dibuja tu pieza en vertical y horizontal, de frente, girada y puesta en un lugar, y dice qué arreglar. Si la
+cambias después, el render te avisa que falta revisarla.
+
+¿Es algo que solo tiene sentido en un video? Agrega `--solo <id>` al crearla: Morfeo no la elegirá por su cuenta en otros.
 
 Si la escena llena el cuadro en un video con lugares 3D, ponle `ambiente: false`; así el último lugar no se asoma detrás.
 

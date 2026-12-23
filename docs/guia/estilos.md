@@ -1,5 +1,5 @@
 ---
-description: 'Los 31 estilos visuales de Morfeo para Shorts, TikTok y Reels: terror, papel, sombra, roblox, deportivo, esports, cultural, viral, noir, blueprint, maqueta, 3D y más.'
+description: 'Los 36 estilos visuales de Morfeo para Shorts, TikTok y Reels: terror, papel, sombra, roblox, deportivo, esports, cultural, viral, noir, blueprint, maqueta, 3D y más.'
 ---
 
 # Estilos
@@ -42,6 +42,11 @@ Se elige por video (`estilo: 'documental'`) o para todo el proyecto en `morfeo.c
 | ![](/img/estilo-terror.jpg) | **`terror`** | Relatos nocturnos, creepypastas y misterio: grano de cine, viñeta intensa, rótulos `terror` / `susurro` / `cinta-vhs` y subtítulos temblorosos (`mundoHistoria` + `reparto`) |
 | ![](/img/estilo-papel.jpg) | **`papel`** | Collage táctil sobre papel punteado crema: stickers recortados con borde negro y sombra dura (`burbuja`, `pip`, `avatar-esquina`) |
 | ![](/img/estilo-sombra.jpg) | **`sombra`** | Claroscuro viral en obsidiana con halo carmesí/neón, subtítulos `cinetico`, `hotspot` y cortes de alto impacto (`zoom-golpe`) |
+| ![](/img/estilo-grabado.jpg) | **`grabado`** | Historia y biografías: tinta y rayado como lámina antigua, en 2D y en los lugares 3D |
+| ![](/img/estilo-archivo.jpg) | **`archivo`** | Hechos del siglo XX: película vieja, grano y color gastado |
+| ![](/img/estilo-acuarela.jpg) | **`acuarela`** | Cuentos e historia: papel, manchas de color y bordes suaves |
+| ![](/img/estilo-manual.jpg) | **`manual`** | Cómo funciona o cómo se arma: instructivo técnico de líneas limpias |
+| ![](/img/estilo-radiografia.jpg) | **`radiografia`** | Ver por dentro: todo se vuelve placa de rayos X. Va con [Cómo funciona](/guia/como-funciona) |
 
 </div>
 

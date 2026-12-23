@@ -11,7 +11,7 @@ head:
 
 ## ¿Qué es Morfeo?
 
-Un **generador de videos verticales animados** para TikTok, YouTube Shorts y Reels que corre en tu computadora.
+Un **generador de videos animados** para TikTok, YouTube Shorts, Reels y YouTube que corre en tu computadora.
 Escribes el guion, o se lo pides a tu IA, y Morfeo pone la voz, la música, los subtítulos, las animaciones 2D y 3D y la
 miniatura. Sale un MP4 listo para subir.
 
@@ -33,9 +33,9 @@ navegador). Ver [instalación](/guia/empezar).
 
 ## ¿Qué tipo de videos hace?
 
-Videos de 1080×1920: datos curiosos, historias con personajes, explicadores, tops, series, biografías, "un día en la
-vida" y más, en 2D o 3D. Tiene 16 [estilos](/guia/estilos), [personajes](/guia/personajes) por piezas,
-[lugares 3D](/guia/ambientes), [objetos que se abren por dentro](/guia/textos#por-dentro) y
+Verticales de 1080×1920 y, si lo pides, [horizontales y largos](/guia/largos) de 1920×1080 (también en 2K y 4K): datos curiosos, historias con personajes, explicadores, tops, series, biografías, "un día en la
+vida" y más, en 2D o 3D. Tiene 36 [estilos](/guia/estilos), [personajes](/guia/personajes) por piezas,
+[lugares 3D](/guia/ambientes), [62 sistemas que enseñan cómo funcionan las cosas](/guia/como-funciona) y
 [fórmulas de historia](/guia/historias).
 
 ## ¿En qué se diferencia de Remotion?

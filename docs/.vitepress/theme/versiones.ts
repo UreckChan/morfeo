@@ -10,6 +10,13 @@ export type Version = {
 
 export const VERSIONES: Version[] = [
 	{
+		v: '7.0.0',
+		fecha: '2026-12-23',
+		titulo: 'Videos horizontales y largos, 62 cosas por dentro y personajes nuevos',
+		resumen: 'Videos horizontales por capítulos y shorts del mismo video, 2K y 4K opcionales; 62 sistemas que enseñan cómo funciona algo por dentro; personas con proporciones naturales, 24 plantillas y muchos más rasgos; 251 piezas a tamaño real puestas dentro del lugar; 5 estilos nuevos y 2 skills más.',
+		tipo: 'mayor',
+	},
+	{
 		v: '6.2.0',
 		fecha: '2026-12-17',
 		titulo: 'Niveles de plataformas, poderes, transformaciones y monstruos en 2D',

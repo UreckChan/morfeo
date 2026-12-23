@@ -11,9 +11,13 @@ npx morfeo <comando> [opciones]
 | Comando | Qué hace |
 |---|---|
 | `nuevo <carpeta>` | Crea un proyecto con videos de ejemplo |
-| `nuevo-video <id>` | Crea un video desde una base que ya renderiza. `--look 2d`, `3d`, `serie`, `mito`, `escalada`, `biografia` o `construiste` (o `--formula`) |
+| `nuevo-video <id>` | Crea un video desde una base que ya renderiza. `--formato horizontal --formula como-funciona` empieza un [largo por capítulos](../guia/largos). `--look 2d`, `3d`, `serie`, `mito`, `escalada`, `biografia` o `construiste` (o `--formula`) |
 | `ideas "tema"` / `ideas <id>` | Qué herramientas le sirven a cada escena, primero las que no has usado hace poco, y una escena a la medida |
-| `capacidades [familia]` | Todo lo que puedes usar, por intención; con una familia, el detalle con ejemplos. `capacidades buscar "…"`, `--json` |
+| `capacidades [familia]` | Todo lo que puedes usar, por intención; con una familia, el detalle con ejemplos. `capacidades buscar "…"`, `capacidades ver balanza museo` (imagen de cómo se ven), `--formato horizontal`, `--json` |
+| `sistemas [id]` | Lo que se puede explicar [por dentro](../guia/como-funciona); con un id, sus partes, pasos, fallas y fuentes |
+| `shorts <id>` | Shorts verticales de un [video largo](../guia/largos#shorts-del-mismo-video). `--proponer` busca tramos que se entienden solos |
+| `unir a b c --nombre x` | Junta shorts en un largo horizontal, un capítulo por cada uno |
+| `limpiar` | Dice qué se puede borrar (pruebas y caché vieja) y cuánto libera; pregunta antes. `--borrar 1,3`, `--todo` |
 | `formulas` | Lista las fórmulas de historia con su gancho de ejemplo |
 | `serie iniciar "Nombre"` / `estado` / `voto <n>` / `terminar` | Serie interactiva: cada parte termina en elección y espera el voto (`--nota "61% en comentarios"`); `terminar` la archiva en `series/` |
 | `costo [ids]` | Cuántos caracteres de voz de pago gastaría el render (lo que está en caché no cuenta). En `render`, `--tope 2000` lo detiene si se pasa |
@@ -23,6 +27,7 @@ npx morfeo <comando> [opciones]
 | `carrusel <id>` | Del video hecho: carrusel de imágenes de los momentos clave (`--formato 9:16`, `--max 8`) e hilo para X/Threads |
 | `plantillas [buscar "x"]` | Tu [biblioteca de elementos](../guia/elementos-propios) (lugares, piezas, escenarios, personajes, capas). `--tipo ambiente` |
 | `plantilla nueva <tipo> <nombre>` | Crea una [pieza propia](../guia/elementos-propios#empezar-una-pieza-con-plantilla-nueva) que ya funciona: `escena` (`--base juego`, `transforma`, `corte` o `libre`), `lugar`, `pieza`, `escenario`, `pantalla`, `rotulo` o `prenda` |
+| `plantilla revisar <nombre>` | Lámina de tu pieza en vertical y horizontal, con qué arreglar antes de usarla |
 | `plantilla guardar <nombre>` | Guarda un elemento del proyecto en la biblioteca: `--palabras "a, b"`, `--descripcion`, `--vista imagen.png`, `--como otro-nombre`, `--reemplazar` |
 | `plantilla usar <nombre>` | Copia uno de la biblioteca al proyecto para cambiarlo y lo registra en `morfeo.config.mjs` |
 | `plantilla editar <nombre>` | Guarda una copia y dice qué archivo cambiar; `plantilla deshacer <nombre>` la regresa |
@@ -40,7 +45,7 @@ npx morfeo <comando> [opciones]
 | `instalar` | Prepara la computadora: Python, voces, navegador y Whisper (opcional). `--si`, `--whisper`, `--sin-whisper` |
 | `doctor` | Revisa qué está instalado y qué falta |
 | `lista` | Muestra los videos del proyecto y cuáles ya están hechos |
-| `render [id...]` | Genera los que faltan, o los que indiques. `--todos` regenera todos, `--gpu` usa la tarjeta de video, `--solo-fallidos` reintenta los que fallaron en el último lote, `--cambiados` rehace solo los videos cuyo guion o componentes cambiaron desde su último render, `--revisar` saca la hoja y revisa cada video al terminar, `--escenas 5-7` solo esas escenas (para corregir una toma) `--borrador` lo hace con la voz gratis de borrador. `--looks comic,pixel,neon` saca una variante por [look](../guia/looks) (también en `animatica`). `--nivel rapido\|normal\|detallado\|cine\|ultra` y `--niveles` ([niveles](../guia/looks#rapido-o-detallado)); `--muestras 8` las pasadas por cuadro del nivel `ultra`. Las escenas que no cambiaron salen de la caché (`MORFEO_SIN_CACHE=1` la apaga). |
+| `render [id...]` | Genera los que faltan, o los que indiques. `--todos` regenera todos, `--gpu` usa la tarjeta de video, `--solo-fallidos` reintenta los que fallaron en el último lote, `--cambiados` rehace solo los videos cuyo guion o componentes cambiaron desde su último render, `--revisar` saca la hoja y revisa cada video al terminar, `--escenas 5-7` solo esas escenas (para corregir una toma) `--capitulo 2` solo ese capítulo, `--continuar` sigue un render cortado, `--2k` y `--4k` dan más píxeles, `--borrador` lo hace con la voz gratis de borrador. `--looks comic,pixel,neon` saca una variante por [look](../guia/looks) (también en `animatica`). `--nivel rapido\|normal\|detallado\|cine\|ultra` y `--niveles` ([niveles](../guia/looks#rapido-o-detallado)); `--muestras 8` las pasadas por cuadro del nivel `ultra`. Las escenas que no cambiaron salen de la caché (`MORFEO_SIN_CACHE=1` la apaga). |
 | `revisar [id...]` | Revisa la estructura (gancho, ritmo, preguntas, rótulos, cierre), la voz, la zona segura, el riesgo de "diapositiva" y, si ya está el MP4, cuadros negros, tapados, lisos o quietos. `--sin-cuadros` salta lo último. Ver [Estructura](../guia/mundo#revisar-la-estructura) |
 | `hoja <id>` | Hoja de contacto PNG para revisar un video de un vistazo. `--desde 8 --hasta 11`, `--cols 5 --filas 3`, `--zona` (zonas que tapan las apps) |
 | `guion "tema"` | Claude escribe un video. `--formula serie` sigue una fórmula; `--investigar` busca cada dato con su fuente. Ver [Guiones](../guia/ia#guiones) |
@@ -56,7 +61,7 @@ Todos aceptan `--proyecto <carpeta>` para trabajar con un proyecto que no está 
 
 ```
 salida/
-├─ cafe.mp4        el video (1080×1920, H.264, 30 fps)
+├─ cafe.mp4        el video (1080×1920 a 60 fps, o 1920×1080 a 30 fps; H.264)
 ├─ cafe.jpg        la miniatura
 └─ resumen.json    título, archivo y duración de cada video
 .morfeo/           trabajo interno (voz, mezcla, caché): no lo subas a git
