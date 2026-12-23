@@ -15,6 +15,24 @@ npm install morfeo@latest
 <Versiones enlaces="misma" />
 </div>
 
+## 7.3.0 {#v7-3-0}
+
+<p class="fecha-version">23 de diciembre de 2026</p>
+
+Ecosistema agéntico nativo (servidor MCP), Explorador Visual en Morfeo Studio 2.0 y auditoría automática de contraste:
+
+- **Servidor MCP oficial de Morfeo (`npx morfeo mcp-server`):** servidor JSON-RPC 2.0 sobre stdio sin dependencias externas listo para conectarse directo a Antigravity, Claude Code y Codex. Expone 8 herramientas nativas:
+  - `buscar_piezas` (busca piezas 3D, lugares, sistemas, estilos, coreografías y capas con snippets listos)
+  - `listar_sistemas` (los 62 sistemas por dentro con sus partes, flujos y procesos)
+  - `listar_estilos` (los 36 estilos con insignia de velocidad y filtro `solo_rapidos`)
+  - `revisar_guion` (validación estructural, de zona segura y de campos)
+  - `estimar_costo` (cálculo exacto de caracteres de voz descontando la caché)
+  - `ver_lamina` (ficha y PNG base64 de la pieza/lugar/sistema directo para el agente)
+  - `hoja_contacto` (entrega la hoja de contacto PNG del MP4 para inspección visual)
+  - `render_escena` (render rápido de un rango puntual de escenas)
+- **Morfeo Studio 2.0 — Explorador Visual Interactivo:** nueva pestaña **Catálogo** dentro de `morfeo studio` conectada a `GET /api/catalogo`, con búsqueda en tiempo real y filtros por categoría (`Estilos`, `Sistemas`, `Piezas`, `Lugares`, `Coreos`, `Capas`), insignias de velocidad (`⚡ 2D turbo`, `◆ 3D`, `★ 3D cine`) y botón **Copiar** para llevar cualquier snippet al guion en 1 clic.
+- **Auditoría visual automática de contraste (`morfeo revisar`):** `revisarCuadros` ahora inspecciona la legibilidad de la zona de subtítulos y la marca de esquina sobre los cuadros reales del MP4, avisando si el texto se lava contra un fondo demasiado claro o sin contraste.
+
 ## 7.2.0 {#v7-2-0}
 
 <p class="fecha-version">23 de diciembre de 2026</p>

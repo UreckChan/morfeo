@@ -10,6 +10,13 @@ export type Version = {
 
 export const VERSIONES: Version[] = [
 	{
+		v: '7.3.0',
+		fecha: '2026-12-23',
+		titulo: 'Servidor MCP nativo (`morfeo mcp-server`), Morfeo Studio 2.0 con Explorador Visual y auditoría de contraste',
+		resumen: 'Servidor MCP oficial local sobre stdio con 8 herramientas para Antigravity, Claude Code y Codex (`buscar_piezas`, `listar_sistemas`, `listar_estilos`, `revisar_guion`, `estimar_costo`, `ver_lamina`, `hoja_contacto`, `render_escena`); nueva pestaña Catálogo en Morfeo Studio (`GET /api/catalogo`) para explorar piezas, sistemas, lugares, estilos y coreografías con copia de snippet en 1 clic; y auditoría automática de contraste en `morfeo revisar` sobre el MP4.',
+		tipo: 'menor',
+	},
+	{
 		v: '7.2.0',
 		fecha: '2026-12-23',
 		titulo: 'Motor de lotes (`morfeo lote`), aceleración HW (VideoToolbox/NVENC), frame-skipping, B-roll híbrido IA y 6 coreografías 3D',
