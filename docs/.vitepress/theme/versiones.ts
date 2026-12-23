@@ -10,6 +10,13 @@ export type Version = {
 
 export const VERSIONES: Version[] = [
 	{
+		v: '7.3.1',
+		fecha: '2026-12-23',
+		titulo: 'Arreglos 7.3: rotación de estilos solo motor moderno y revisar_guion limpio en MCP',
+		resumen: '`--estilo rapidos` / `rotar` y `morfeo lote` excluyen el estilo clásico `datos-curiosos` para evitar conflictos con guiones de `mundo`/`capas`, y `revisar_guion` por `id` en `morfeo mcp-server` ya no marca campos internos normalizados.',
+		tipo: 'arreglo',
+	},
+	{
 		v: '7.3.0',
 		fecha: '2026-12-23',
 		titulo: 'Servidor MCP nativo (`morfeo mcp-server`), Morfeo Studio 2.0 con Explorador Visual y auditoría de contraste',

@@ -15,6 +15,15 @@ npm install morfeo@latest
 <Versiones enlaces="misma" />
 </div>
 
+## 7.3.1 {#v7-3-1}
+
+<p class="fecha-version">23 de diciembre de 2026</p>
+
+Correcciones tras pruebas en vivo de 7.3.0:
+
+- **Rotación de estilos (`--estilo rapidos` / `rotar` y `morfeo lote`):** excluye automáticamente el estilo clásico `datos-curiosos` para que todos los guiones generados con `mundo` o `capas` validen siempre a la primera.
+- **`revisar_guion` por `id` en `morfeo mcp-server`:** evita avisos falsos sobre campos internos normalizados (como `gradoAuto`) al revisar videos ya cargados del proyecto.
+
 ## 7.3.0 {#v7-3-0}
 
 <p class="fecha-version">23 de diciembre de 2026</p>
