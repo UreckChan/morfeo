@@ -10,6 +10,13 @@ export type Version = {
 
 export const VERSIONES: Version[] = [
 	{
+		v: '7.3.2',
+		fecha: '2026-12-23',
+		titulo: 'Revisión de 7.1 a 7.3: opciones que se ignoraban, Full HD en modo cantidad, lote, MCP y coreografías',
+		resumen: '`--modo`, `--perfil`, `--fps` y `--limite` funcionan con espacio, `--modo cantidad` entrega Full HD, `morfeo lote` lee bien `calendario.md` y no inventa texto, el servidor MCP entrega imágenes, y las coreografías llevan sillas, estrado y mazo.',
+		tipo: 'arreglo',
+	},
+	{
 		v: '7.3.1',
 		fecha: '2026-12-23',
 		titulo: 'Arreglos 7.3: rotación de estilos solo motor moderno y revisar_guion limpio en MCP',

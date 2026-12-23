@@ -15,6 +15,24 @@ npm install morfeo@latest
 <Versiones enlaces="misma" />
 </div>
 
+## 7.3.2 {#v7-3-2}
+
+<p class="fecha-version">23 de diciembre de 2026</p>
+
+Revisión a fondo de lo que trajeron las versiones 7.1 a 7.3, corriendo los comandos de verdad:
+
+- **Opciones que se ignoraban:** `--modo`, `--perfil`, `--fps`, `--limite` y `--calidad` ya funcionan separadas por un espacio (`--modo cantidad`). Antes solo servían con `=`: `render mi-video --modo cantidad` contestaba que no existía el video «cantidad», y `lote` y `nuevo-video` no hacían caso.
+- **`--modo cantidad` entrega Full HD (1080×1920).** Salía en 720×1280 sin avisar. Para la prueba rápida en 720p sigue `--nivel rapido`.
+- **`--modo` y `--perfil` mandan en esa corrida** sobre lo escrito en el video. `balanceado` y `cine` respetan los fps del proyecto. El estilo que le toca a cada video en un perfil depende de su nombre: agregar un video ya no les cambia el look a los demás.
+- **`morfeo lote` lee `calendario.md` por columnas** (creaba videos llamados «jueves» o de temas ya hechos). Cada escena lleva un lugar, el desarrollo se parte en una idea por escena, y lo que falte queda entre paréntesis para escribirlo: ya no inventa un texto de relleno igual para todos, y `--render` se salta los incompletos.
+- **Servidor MCP:** `ver_lamina` y `hoja_contacto` entregan la imagen (y `capacidades ver` ya no falla en un proyecto con el estilo inicial), `render_escena` ya no mezcla su avance con los mensajes del protocolo, y los renders van de uno en uno.
+- **Catálogo:** los ejemplos se pueden pegar tal cual, la búsqueda entiende intenciones («ver algo por dentro», «casa embrujada») y las tarjetas del estudio ya no se cortan.
+- **Coreografías:** en el debate hay sillas; el juez se sienta tras un estrado hueco y golpea con el mazo en la mano sobre su base; quien habla mueve las manos; las personas ya no salen idénticas. Hay herramienta nueva, `sostiene: 'mazo'`, y el martillo se empuña hacia adelante en vez de quedar metido en el antebrazo.
+- **Sistemas del cuerpo:** el cuerpo de vidrio se distingue también sobre fondos claros, y en horizontal las etiquetas ya no tapan el nombre del canal.
+- **Contraste en `morfeo revisar`:** mide el renglón donde de verdad va el subtítulo, según el estilo y el formato. La versión de 7.3.0 miraba otra zona y casi nunca avisaba.
+- **Fondo de video:** `desde` respeta los segundos también a 30 fps.
+- **Guiones con Claude:** el modelo por defecto es `claude-opus-5-6` (se cambia con `MORFEO_MODELO_GUION`). Si el modelo no existe o falta la dependencia opcional, el mensaje dice qué hacer, también en `calendario --ia` y `serie --ia`.
+
 ## 7.3.1 {#v7-3-1}
 
 <p class="fecha-version">23 de diciembre de 2026</p>
@@ -40,7 +58,7 @@ Ecosistema agéntico nativo (servidor MCP), Explorador Visual en Morfeo Studio 2
   - `hoja_contacto` (entrega la hoja de contacto PNG del MP4 para inspección visual)
   - `render_escena` (render rápido de un rango puntual de escenas)
 - **Morfeo Studio 2.0 — Explorador Visual Interactivo:** nueva pestaña **Catálogo** dentro de `morfeo studio` conectada a `GET /api/catalogo`, con búsqueda en tiempo real y filtros por categoría (`Estilos`, `Sistemas`, `Piezas`, `Lugares`, `Coreos`, `Capas`), insignias de velocidad (`⚡ 2D turbo`, `◆ 3D`, `★ 3D cine`) y botón **Copiar** para llevar cualquier snippet al guion en 1 clic.
-- **Auditoría visual automática de contraste (`morfeo revisar`):** `revisarCuadros` ahora inspecciona la legibilidad de la zona de subtítulos y la marca de esquina sobre los cuadros reales del MP4, avisando si el texto se lava contra un fondo demasiado claro o sin contraste.
+- **Auditoría visual automática de contraste (`morfeo revisar`):** `revisarCuadros` ahora inspecciona la zona de subtítulos sobre los cuadros reales del MP4 (corregida en 7.3.2).
 
 ## 7.2.0 {#v7-2-0}
 
