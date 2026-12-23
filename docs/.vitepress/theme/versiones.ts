@@ -10,6 +10,13 @@ export type Version = {
 
 export const VERSIONES: Version[] = [
 	{
+		v: '7.0.1',
+		fecha: '2026-12-23',
+		titulo: 'Arreglos 7.0: portadaFondo en miniatura, marca legible en horizontal, esquemas limpios y modelo de guion',
+		resumen: '`morfeo miniatura` y `portada` ahora respetan `portadaFondo`; la marca del canal ya no sale negra sobre ambientes oscuros en 16:9; las flechas de `EsquemaSistema` pasan detrás de los nombres sin cortar letras; subtítulos `pop` más proporcionados y legibles en horizontal; y modelo por defecto válido en `morfeo guion`.',
+		tipo: 'arreglo',
+	},
+	{
 		v: '7.0.0',
 		fecha: '2026-12-23',
 		titulo: 'Videos horizontales y largos, 62 cosas por dentro y personajes nuevos',

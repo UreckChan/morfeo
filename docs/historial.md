@@ -15,6 +15,18 @@ npm install morfeo@latest
 <Versiones enlaces="misma" />
 </div>
 
+## 7.0.1 {#v7-0-1}
+
+<p class="fecha-version">23 de diciembre de 2026</p>
+
+Correcciones tras el lanzamiento de 7.0.0:
+
+- **`morfeo miniatura` / `portada` respeta `portadaFondo`:** al regenerar la miniatura o portada rápida ahora se usa la escena configurada en `portadaFondo` igual que en el render completo (salvo que indiques `--en` o `--escena`).
+- **Marca legible en videos horizontales oscuros:** el nombre del canal en la esquina ahora detecta ambientes globales (`mundo` y `lugares`) y se pinta en blanco con sombra fuerte en lugar de negro.
+- **Esquemas 2D más limpios (`sistema`):** las flechas y partículas de flujo ahora pasan por detrás de los rótulos y los textos llevan un halo oscuro sutil para que ninguna línea corte las letras.
+- **Subtítulos más cómodos en 16:9:** los subtítulos `pop` en horizontal usan un tamaño más proporcional, mayor margen útil para caber en un solo renglón y mejor contraste en palabras pendientes (lo vertical no cambia).
+- **Modelo por defecto en `morfeo guion`:** corregido el identificador de modelo de Anthropic (`claude-sonnet-4-6`, personalizable con `MORFEO_MODELO_GUION`).
+
 ## 7.0.0 {#v7-0-0}
 
 <p class="fecha-version">23 de diciembre de 2026</p>
