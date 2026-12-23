@@ -10,6 +10,13 @@ export type Version = {
 
 export const VERSIONES: Version[] = [
 	{
+		v: '7.1.0',
+		fecha: '2026-12-23',
+		titulo: 'Modos Calidad vs. Cantidad, perfiles con rotación de estilos, portadas 16:9 y foley automático',
+		resumen: 'Tres modos de producción (`cantidad`, `balanceado`, `cine`), `perfiles` reutilizables con rotación de estilos en `morfeo.config.mjs`, banderas `--tipo`, `--modo`, `--perfil`, `--estilo rapidos` y `--voz gratis` en `nuevo-video` y `render`, filtro `estilos --rapidos`; dos portadas 16:9 nativas (`documental-16x9` y `explica-16x9`); silueta corporal translúcida en sistemas anatómicos, pose de reposo 3D con respiración natural y silueta `organico` en 2D/3D; foley mecánico automático en capas `sistema` y auto-ducking suavizado tipo broadcast.',
+		tipo: 'menor',
+	},
+	{
 		v: '7.0.1',
 		fecha: '2026-12-23',
 		titulo: 'Arreglos 7.0: portadaFondo en miniatura, marca legible en horizontal, esquemas limpios y modelo de guion',

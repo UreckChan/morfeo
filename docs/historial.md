@@ -15,6 +15,24 @@ npm install morfeo@latest
 <Versiones enlaces="misma" />
 </div>
 
+## 7.1.0 {#v7-1-0}
+
+<p class="fecha-version">23 de diciembre de 2026</p>
+
+Perfiles de producción (calidad vs. cantidad), portadas 16:9 nativas, mejoras 2D/3D y foley mecánico automático:
+
+- **Modos de producción (`--modo cantidad | balanceado | cine`):** ahora puedes decidir si priorizas volumen rápido o máximo acabado desde `morfeo.config.mjs` (`render.modo`), por video (`modo: 'cantidad'`), o directo en la CLI (`npx morfeo render <id> --modo cantidad`). El modo `cantidad` (`rapido`) usa 30 fps, nivel rápido y compresión ligera; `cine` (`estudio`) activa detalle máximo y alta calidad; sin pedir nada se mantienen los valores de siempre (60 fps vertical / 30 fps horizontal).
+- **Perfiles reutilizables y rotación de estilos (`perfiles`):** define configuraciones completas en `morfeo.config.mjs` (como `volumen`, `documental` o `diario`) con modo, formato, voz y una lista de `estilos: [...]` que rota automáticamente entre videos para no repetir el mismo look.
+- **Nuevas opciones en `morfeo nuevo-video` y `morfeo estilos`:**
+  - `npx morfeo nuevo-video <id> --tipo noticia --modo cantidad --estilo rapidos --voz gratis --fps 30` (11 tipos preconfigurados: `short`, `largo`, `explica`, `historia`, `terror`, `top`, `versus`, `noticia`, `deportes`, `plataformas`, `tutorial`).
+  - `npx morfeo estilos --rapidos` filtra los estilos 2D sin WebGL más veloces para producción en volumen, y `morfeo estilos` muestra insignias de velocidad (`⚡ 2D turbo`, `◆ 3D`, `★ 3D cine`).
+- **Portadas 16:9 nativas para YouTube:** dos nuevos estilos (`documental-16x9` y `explica-16x9`) con composición lateral asimétrica que dejan limpio al sujeto 3D o sistema a la derecha y se eligen automáticamente en videos horizontales.
+- **Salto visual en 3D y 2D:**
+  - Silueta anatómica de vidrio translúcido en sistemas del cuerpo humano (`Tronco`, `Circulacion`, `Digestion`) para que los órganos destaquen con limpieza.
+  - Pose de reposo 3D más natural con separación cómoda de brazos y respiración vertical sutil.
+  - Nueva silueta `cuerpo: 'organico'` en 2D y 3D con contornos editoriales suaves.
+- **Foley mecánico automático + auto-ducking broadcast:** las capas `sistema` ahora disparan efectos mecánicos discretos al abrirse en despiece/corte, recorrer pasos o entrar en falla (desactivable con `foley: false`), y la mezcla de música usa una envolvente suavizada tipo broadcast que baja 65 % al hablar y regresa sin escalones en las pausas.
+
 ## 7.0.1 {#v7-0-1}
 
 <p class="fecha-version">23 de diciembre de 2026</p>
