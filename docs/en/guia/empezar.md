@@ -2,7 +2,9 @@
 description: 'Install Morfeo and create your first project of animated vertical videos: Node, Python, free voices and rendering on your computer.'
 ---
 
-# Installation
+# Install with commands
+
+<Pide guia="empezar" />
 
 You need **Node.js 22 or newer** ([nodejs.org](https://nodejs.org), LTS version). Python too, but the installer
 helps you get it.
@@ -85,7 +87,7 @@ mi-canal/
 ├─ videos.mjs          videos written by hand
 ├─ guiones/            one file per video (`morfeo guion` writes here)
 ├─ assets/             your images, videos and 3D models
-├─ escenas/            tus componentes de React (opcional)
-├─ .env                tus claves (ElevenLabs, OpenAI, Anthropic), nunca a git
+├─ escenas/            your React components (optional)
+├─ .env                your keys (ElevenLabs, OpenAI, Anthropic), never in git
 └─ salida/             the finished videos
 ```

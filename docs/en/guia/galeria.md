@@ -4,6 +4,8 @@ description: 'Morfeo gallery: styles, 3D places, the 20 2D backgrounds, uniforms
 
 # Gallery
 
+<Pide guia="galeria" />
+
 Everything Morfeo can draw, in one place. Every image comes from a real render (sample project, free Kokoro
 voice).
 
@@ -26,6 +28,26 @@ voice).
 <figure><img src="/img/estilo-corporativo.jpg" alt="corporativo" loading="lazy"><figcaption><code>corporativo</code></figcaption></figure>
 <figure><img src="/img/estilo-pizarra.jpg" alt="pizarra" loading="lazy"><figcaption><code>pizarra</code></figcaption></figure>
 <figure><img src="/img/estilo-datos.jpg" alt="datos" loading="lazy"><figcaption><code>datos</code></figcaption></figure>
+<figure><img src="/img/estilo-halo.jpg" alt="halo" loading="lazy"><figcaption><code>halo</code></figcaption></figure>
+<figure><img src="/img/estilo-tech.jpg" alt="tech" loading="lazy"><figcaption><code>tech</code></figcaption></figure>
+<figure><img src="/img/estilo-leyenda.jpg" alt="leyenda" loading="lazy"><figcaption><code>leyenda</code></figcaption></figure>
+<figure><img src="/img/estilo-estante.jpg" alt="estante" loading="lazy"><figcaption><code>estante</code></figcaption></figure>
+<figure><img src="/img/estilo-juego-v.jpg" alt="juego" loading="lazy"><figcaption><code>juego</code></figcaption></figure>
+<figure><img src="/img/estilo-deportivo.jpg" alt="deportivo" loading="lazy"><figcaption><code>deportivo</code></figcaption></figure>
+<figure><img src="/img/estilo-viral.jpg" alt="viral" loading="lazy"><figcaption><code>viral</code></figcaption></figure>
+<figure><img src="/img/estilo-noir.jpg" alt="noir" loading="lazy"><figcaption><code>noir</code></figcaption></figure>
+<figure><img src="/img/estilo-blueprint.jpg" alt="blueprint" loading="lazy"><figcaption><code>blueprint</code></figcaption></figure>
+<figure><img src="/img/estilo-esports.jpg" alt="esports" loading="lazy"><figcaption><code>esports</code></figcaption></figure>
+<figure><img src="/img/estilo-cultural.jpg" alt="cultural" loading="lazy"><figcaption><code>cultural</code></figcaption></figure>
+<figure><img src="/img/estilo-roblox.jpg" alt="roblox" loading="lazy"><figcaption><code>roblox</code></figcaption></figure>
+<figure><img src="/img/estilo-terror.jpg" alt="terror" loading="lazy"><figcaption><code>terror</code></figcaption></figure>
+<figure><img src="/img/estilo-papel.jpg" alt="papel" loading="lazy"><figcaption><code>papel</code></figcaption></figure>
+<figure><img src="/img/estilo-sombra.jpg" alt="sombra" loading="lazy"><figcaption><code>sombra</code></figcaption></figure>
+<figure><img src="/img/estilo-grabado.jpg" alt="grabado" loading="lazy"><figcaption><code>grabado</code></figcaption></figure>
+<figure><img src="/img/estilo-archivo.jpg" alt="archivo" loading="lazy"><figcaption><code>archivo</code></figcaption></figure>
+<figure><img src="/img/estilo-acuarela.jpg" alt="acuarela" loading="lazy"><figcaption><code>acuarela</code></figcaption></figure>
+<figure><img src="/img/estilo-manual.jpg" alt="manual" loading="lazy"><figcaption><code>manual</code></figcaption></figure>
+<figure><img src="/img/estilo-radiografia.jpg" alt="radiografia" loading="lazy"><figcaption><code>radiografia</code></figcaption></figure>
 </div>
 
 Details of each one in [Styles](/en/guia/estilos).
@@ -34,7 +56,7 @@ Details of each one in [Styles](/en/guia/estilos).
 
 ![The 35 3D places](/img/lugares-3d.jpg)
 
-35 of the 109 `ambiente` places: rooms, shops, streets, a laboratory, a classroom, landscapes (island, mountain, beach, desert,
+35 of the 113 `ambiente` places: rooms, shops, streets, a laboratory, a classroom, landscapes (island, mountain, beach, desert,
 forest, snow, ocean, city), a cave, a studio, a minibus, a campsite, a bedroom, courts and fields for five sports, an auditorium,
 a theater, a conference, a meeting room and a vlog. All by day or night, with weather and with background people
 (`publico: 'vacio' | 'poco' | 'normal' | 'lleno'`). See [Settings](/en/guia/ambientes).

@@ -2,7 +2,9 @@
 description: 'Explain how something works from the inside: 62 ready-made systems in Morfeo (computer, phone, console, engine, house, heart, brain…) with parts, flows, steps that follow the voice, X-rays, cutaways, exploded views and faults.'
 ---
 
-# How it works: seeing things from the inside
+# How things work inside
+
+<Pide guia="como-funciona" />
 
 Ask for “how a refrigerator works” and Morfeo already has it: its named parts, what runs inside, the steps in order and
 what stops when something fails. There are **62 systems**, in 3D and as 2D diagrams, vertical and horizontal.
@@ -70,6 +72,46 @@ scenes: [
 Each data sheet says what was simplified and lists its sources. Put them in the video's `fuentes`. The body systems explain how
 it works; they are not for diagnosis.
 :::
+
+## From the inside {#por-dentro}
+
+<figure><img src="/img/adentro-3.jpg" alt="Open objects with one piece highlighted" loading="lazy" style="width:100%;border-radius:12px"><figcaption>Cartridge, console, controller, phone, TV, car, house, a clock with custom pieces and a rocket that comes apart</figcaption></figure>
+
+When the voice says what is inside something, the object opens and the piece being named glows, moves closer and carries its
+label:
+
+```js
+{say: 'Dentro de cada cartucho va una pila de reloj.', objeto: {forma: 'cartucho'}}   // opens by itself
+{say: 'El motor del carro.', objeto: {forma: 'carro', adentro: {resaltar: 'motor'}}}
+{say: 'La soldadura del chip.', objeto: {forma: 'consola', adentro: {modo: 'rayos', resaltar: 'soldadura'}}}
+```
+
+If the voice says “dentro”, “adentro” (inside) or “componentes” (components), it opens by itself and highlights the piece it names (`adentro: false`
+turns it off). Modes: `abrir` (the casing lifts; default), `rayos` (becomes transparent) and `despiece` (the pieces
+separate). Also: `en` (when it opens), `resaltarEn` (by default, when the voice names the piece), `etiqueta`
+(text or `false`) and `color`.
+
+| Object | Pieces |
+|---|---|
+| `cartucho` | placa, juego (the chip), memoria (the saved game), pila, controlador, reloj, contactos, capacitor |
+| `consola` | placa, procesador, grafica, soldadura, disipador, ventilador, fuente, disco, lector, memoria |
+| `control` | placa, procesador, palancas, botones, vibracion, pilas, gatillos |
+| `celular`, `tableta` | bateria, placa, procesador, memoria, camara, bocina, conector, vibracion |
+| `tele`, `monitor` | panel, luces (LED), placa, procesador, fuente, bocinas |
+| `carro` | motor, bateria, radiador, transmision, flecha, tanque, escape, frenos, amortiguadores, llantas, asientos, volante, chasis |
+| `casa` | cimientos, castillos, varillas, muros (bricks), losa, tuberia, cables, piso |
+
+It accepts synonyms (“batería”, “ladrillos”, “cableado”). Any other object comes apart by itself, or builds its interior with
+Morfeo's 3D pieces:
+
+```js
+objeto: {forma: 'reloj', adentro: {
+	piezas: [{nombre: 'engrane', forma: 'engrane', pos: [0, 0, 0], escala: 0.35}, {nombre: 'resorte', forma: 'resorte', pos: [0.4, -0.3, 0], escala: 0.2}],
+	resaltar: 'engrane',
+}}
+```
+
+It works the same way in `modelo` layers.
 
 ## If yours doesn't exist {#si-el-tuyo-no-existe}
 

@@ -4,6 +4,8 @@ description: 'Objetos 2D y 3D sin dibujar: escribe "tubería" o "pizza" y Morfeo
 
 # Objetos 2D y 3D
 
+<Pide guia="recursos" />
+
 Para ilustrar un video no hace falta dibujar nada. Usa, en este orden:
 
 1. **Recursos de la biblioteca**: miles de objetos 2D y 3D buscados por palabra, en español.
@@ -126,7 +128,7 @@ y `esfera` (estas cinco forman pilas con `cantidad` y `crecer`).
 
 ### 251 piezas a tamaño real
 
-Desde la 7.0 hay un catálogo hecho en código, cada pieza con su versión 3D y 2D y su medida real:
+Hay un catálogo hecho en código, cada pieza con su versión 3D y 2D y su medida real:
 
 | Tema | Ejemplos |
 |---|---|
@@ -170,3 +172,26 @@ Para videos de plomería, obra o "cómo funciona por dentro":
 | `suelo` | `capas: [[color, alto], ...]`: corte de terreno (pasto, tierra, roca) |
 
 Para escenas completas de Blender, ver [3D](./3d).
+
+## Dinero y mano {#piezas-nuevas}
+
+- `pila_dinero`: una moneda que se duplica hasta torres de fajos, con billetes cayendo (`ritmo`, `max`).
+- `mano`: mano abierta; con `rayos: true` la piel se vuelve transparente y los huesos brillan; `cerrar: 'bucle'` la
+  abre y la cierra; `resaltar` (un dedo, 0 a 4, o `'muneca'`).
+
+```js
+{say: 'Si ahorras un peso que se duplica cada día…', ambiente: 'estudio', objeto: 'pila_dinero'}
+{say: 'Así se ven los huesos de tu mano.', ambiente: 'estudio', objeto: {forma: 'mano', opciones: {rayos: true}}}
+```
+
+## Objetos gastados o rotos {#objetos-nuevos-usados-o-rotos}
+
+```js
+{say: 'Así quedó la tele.', objeto: {forma: 'tele', estado: 'roto'}}
+{say: 'Y el celular se cayó.', objeto: {forma: 'celular', romper: {en: 'cayó', tipo: 'estrellar'}}}
+```
+
+Estados: `nuevo`, `usado`, `gastado`, `sucio`, `oxidado`, `quemado`, `maltratado`, `roto`, `destrozado`. Golpes:
+`estrellar`, `romper`, `aplastar`, `choque`, `explotar`, `caer`, `quemar` (con pedazos, chispas, humo y su sonido).
+Sirve con cualquier objeto: piezas de Morfeo, modelos de la biblioteca, tus piezas y, en tus mundos, envolviendo lo que
+sea con `<Desgaste>` (un coche que choca, una pantalla que se estrella).

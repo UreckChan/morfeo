@@ -2,9 +2,11 @@
 description: 'Lugares 3D, objetos, fondos 2D y personajes hechos a la medida del tema de cada video, guardados en una biblioteca que sirve en todos tus proyectos. Tu IA los crea cuando Morfeo no trae lo que el video pide.'
 ---
 
-# Elementos a la medida y biblioteca
+# Piezas propias y biblioteca
 
-Los 109 lugares, los cientos de objetos, los 20 fondos 2D y los personajes que trae Morfeo son **la base, no el límite**.
+<Pide guia="elementos-propios" />
+
+Los 113 lugares, los cientos de objetos, los 20 fondos 2D y los personajes que trae Morfeo son **la base, no el límite**.
 Los videos que más retienen tienen un mundo hecho para su tema: el estadio que se construye pieza por pieza, la cárcel
 vista en corte, la glorieta desde arriba, la balanza con los goles de cada jugador. Cuando el tema pide algo que la base
 no tiene, tu IA (Claude Code, Codex u otra) lo **crea** con las piezas del kit, lo revisa y lo **guarda en tu
@@ -25,11 +27,11 @@ biblioteca**. La próxima vez ya existe, en cualquier proyecto.
 | Un fondo ilustrado (pasillo, mapa, aula de otro país) | escenario 2D | `escenarios` | `fondo: {tipo: 'escenario', nombre}`, `fondos: 'auto'` |
 | Alguien de la historia (abuelo, niño, monstruo) | personaje 3D | `personajes3d` | `persona: 'nombre'`, `gente: [{personaje}]` |
 | Un gráfico o panel propio | capa | `componentes` | `{tipo: 'componente', nombre}` |
-| Una profesión o vestuario (salvavidas, astronauta retro) | receta de ropa (3.0) | `atuendos` | `persona: {atuendo: 'nombre'}` |
-| Un movimiento (chilena, voltereta) | acción (3.0) | `animaciones` | `accion: 'nombre'` |
-| Un rótulo con otro diseño (grafiti, pizarra) | rótulo (3.0) | `rotulos` | `rotuloEstilo: 'nombre'` |
-| Ropa, accesorio o parte del cuerpo (casco vikingo, tatuaje, cola) | prenda (3.0.2) | `prendas` | en su ranura o `extras` |
-| Un animal que no existe (ajolote, grifo) | especie (3.0.2) | `especies` | `persona: {especie}` |
+| Una profesión o vestuario (salvavidas, astronauta retro) | receta de ropa | `atuendos` | `persona: {atuendo: 'nombre'}` |
+| Un movimiento (chilena, voltereta) | acción | `animaciones` | `accion: 'nombre'` |
+| Un rótulo con otro diseño (grafiti, pizarra) | rótulo | `rotulos` | `rotuloEstilo: 'nombre'` |
+| Ropa, accesorio o parte del cuerpo (casco vikingo, tatuaje, cola) | prenda | `prendas` | en su ranura o `extras` |
+| Un animal que no existe (ajolote, grifo) | especie | `especies` | `persona: {especie}` |
 
 ```js
 // morfeo.config.mjs

@@ -2,7 +2,9 @@
 description: 'Give Morfeo videos your essence: gustos.md with your rules, your style, voices, pace and formats, so every channel sounds and looks different.'
 ---
 
-# Your essence: tastes and settings
+# Your channel’s essence
+
+<Pide guia="esencia" />
 
 Morfeo ships with craft guides for your AI ([skills](./skills)), but two channels made with Morfeo don't have to
 look alike. What makes the videos yours lives in three places in your project:

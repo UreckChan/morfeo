@@ -2,7 +2,9 @@
 description: 'Morfeo for business, finance, vlogs, sports and biographies: the line style (white on black with pictograms and icons), soccer, basketball, volleyball, baseball and tennis venues, auditorium, theater, conference, meeting room, vlog studio, and life stories where the person grows up and changes clothes.'
 ---
 
-# Business, sports and life stories
+# Business and biographies
+
+<Pide guia="temas-serios" />
 
 Morfeo also works for serious videos: explaining finance, telling a company's story, giving a talk or
 narrating someone's life from childhood until they become famous.
@@ -74,43 +76,6 @@ And three layers that take on the color of any style:
 - `grafica`: `forma` is `barras`, `columnas` (horizontal), `linea`, `area` or `dona`; it grows on entry and abbreviates figures (1.3 M, 38 mil M).
 - `kpi`: the figure counts up and `cambio` shows a green ▲ or a red ▼.
 - `proceso`: numbered circles joined by a line that advances; each step enters in turn or on its word (`en`).
-
-## New places {#lugares-nuevos}
-
-They all work like any other [setting](/en/guia/ambientes): by day or night, with weather, with `persona` and with
-`ambiente: 'auto'`, which picks them on its own when the script mentions them.
-
-| Setting | Shots | The script picks it if it says… |
-|---|---|---|
-| `cancha-futbol` | general, persona, balon, porteria, tribuna, aereo, gradas, centro | futbol, gol, portería, estadio |
-| `cancha-basquet` | general, persona, aro, balon, gradas, duela, marcador | básquet, NBA, canasta, triple |
-| `cancha-voleibol` | general, persona, red, balon, gradas, cancha | voleibol, volley |
-| `cancha-beisbol` | general, persona, home, monticulo, jardin, aereo, gradas | béisbol, jonrón, bateador, pitcher |
-| `cancha-tenis` | general, persona, red, pelota, fondo, gradas | tenis, raqueta, Wimbledon |
-| `auditorio` | general, persona, pantalla, publico, escenario, atril | auditorio, discurso, graduación |
-| `teatro` | general, persona, escenario, telon, palcos, publico, candil | teatro, actor, telón, musical |
-| `conferencia` | general, persona, pantalla, panel, grafica, publico | conferencia, keynote, startup |
-| `sala-juntas` | general, persona, pantalla, mesa, equipo, ventana | inversionistas, socios, ventas, finanzas |
-| `vlog` | frente, cerca, general, lado, mic, repisa | vlog, mi canal, hoy les cuento |
-
-Courts and fields come with stands full of people, players in uniform, a referee, light towers, a scoreboard and their ball.
-
-### Background people {#gente-de-fondo}
-
-No place looks empty unless the video asks for it: the street has people walking, the classroom students, the shop
-customers, and sports venues players and full stands. `publico` changes it:
-
-```js
-ambiente: {nombre: 'salon', publico: 'lleno'}     // 'vacio' | 'poco' | 'normal' (default) | 'lleno'
-```
-
-With `ambiente: 'auto'` it is detected from the script: “el estadio estaba vacío” (the stadium was empty) or “no había nadie” (there was nobody) empty it; “lleno” (full),
-“repleto” (packed) or “miles de personas” (thousands of people) fill it. The auditorium and the conference have a
-screen with a rising chart. The meeting room has four seated colleagues (change them with `gente`), and in
-the vlog the person talks to you face on.
-
-For 2D videos there are illustrated backgrounds of the same places: `fondo: {tipo: 'escenario', nombre: 'estadio'}`, and also
-`cancha-basquet`, `teatro`, `auditorio`, `sala-juntas`, `ciudad-noche`, `campo`, `calle`, `oficina` and `mar`.
 
 ## Life stories: the person grows up {#historias-de-vida-la-persona-crece}
 

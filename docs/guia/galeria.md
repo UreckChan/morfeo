@@ -4,6 +4,8 @@ description: 'Galería de Morfeo: estilos, lugares 3D, los 20 fondos 2D, uniform
 
 # Galería
 
+<Pide guia="galeria" />
+
 Todo lo que Morfeo puede dibujar, en un solo lugar. Cada imagen sale de un render real (proyecto de ejemplo, voz
 Kokoro gratuita).
 
@@ -26,6 +28,26 @@ Kokoro gratuita).
 <figure><img src="/img/estilo-corporativo.jpg" alt="corporativo" loading="lazy"><figcaption><code>corporativo</code></figcaption></figure>
 <figure><img src="/img/estilo-pizarra.jpg" alt="pizarra" loading="lazy"><figcaption><code>pizarra</code></figcaption></figure>
 <figure><img src="/img/estilo-datos.jpg" alt="datos" loading="lazy"><figcaption><code>datos</code></figcaption></figure>
+<figure><img src="/img/estilo-halo.jpg" alt="halo" loading="lazy"><figcaption><code>halo</code></figcaption></figure>
+<figure><img src="/img/estilo-tech.jpg" alt="tech" loading="lazy"><figcaption><code>tech</code></figcaption></figure>
+<figure><img src="/img/estilo-leyenda.jpg" alt="leyenda" loading="lazy"><figcaption><code>leyenda</code></figcaption></figure>
+<figure><img src="/img/estilo-estante.jpg" alt="estante" loading="lazy"><figcaption><code>estante</code></figcaption></figure>
+<figure><img src="/img/estilo-juego-v.jpg" alt="juego" loading="lazy"><figcaption><code>juego</code></figcaption></figure>
+<figure><img src="/img/estilo-deportivo.jpg" alt="deportivo" loading="lazy"><figcaption><code>deportivo</code></figcaption></figure>
+<figure><img src="/img/estilo-viral.jpg" alt="viral" loading="lazy"><figcaption><code>viral</code></figcaption></figure>
+<figure><img src="/img/estilo-noir.jpg" alt="noir" loading="lazy"><figcaption><code>noir</code></figcaption></figure>
+<figure><img src="/img/estilo-blueprint.jpg" alt="blueprint" loading="lazy"><figcaption><code>blueprint</code></figcaption></figure>
+<figure><img src="/img/estilo-esports.jpg" alt="esports" loading="lazy"><figcaption><code>esports</code></figcaption></figure>
+<figure><img src="/img/estilo-cultural.jpg" alt="cultural" loading="lazy"><figcaption><code>cultural</code></figcaption></figure>
+<figure><img src="/img/estilo-roblox.jpg" alt="roblox" loading="lazy"><figcaption><code>roblox</code></figcaption></figure>
+<figure><img src="/img/estilo-terror.jpg" alt="terror" loading="lazy"><figcaption><code>terror</code></figcaption></figure>
+<figure><img src="/img/estilo-papel.jpg" alt="papel" loading="lazy"><figcaption><code>papel</code></figcaption></figure>
+<figure><img src="/img/estilo-sombra.jpg" alt="sombra" loading="lazy"><figcaption><code>sombra</code></figcaption></figure>
+<figure><img src="/img/estilo-grabado.jpg" alt="grabado" loading="lazy"><figcaption><code>grabado</code></figcaption></figure>
+<figure><img src="/img/estilo-archivo.jpg" alt="archivo" loading="lazy"><figcaption><code>archivo</code></figcaption></figure>
+<figure><img src="/img/estilo-acuarela.jpg" alt="acuarela" loading="lazy"><figcaption><code>acuarela</code></figcaption></figure>
+<figure><img src="/img/estilo-manual.jpg" alt="manual" loading="lazy"><figcaption><code>manual</code></figcaption></figure>
+<figure><img src="/img/estilo-radiografia.jpg" alt="radiografia" loading="lazy"><figcaption><code>radiografia</code></figcaption></figure>
 </div>
 
 Detalle de cada uno en [Estilos](/guia/estilos).
@@ -34,7 +56,7 @@ Detalle de cada uno en [Estilos](/guia/estilos).
 
 ![Los 35 lugares 3D](/img/lugares-3d.jpg)
 
-35 de los 109 lugares de `ambiente`: cuartos, tiendas, calles, laboratorio, salón, paisajes (isla, montaña, playa, desierto,
+35 de los 113 lugares de `ambiente`: cuartos, tiendas, calles, laboratorio, salón, paisajes (isla, montaña, playa, desierto,
 bosque, nevado, océano, ciudad), cueva, estudio, combi, campamento, recámara, canchas de cinco deportes, auditorio,
 teatro, conferencia, sala de juntas y vlog. Todos de día o de noche, con clima y con gente de fondo
 (`publico: 'vacio' | 'poco' | 'normal' | 'lleno'`). Ver [Ambientes](/guia/ambientes).

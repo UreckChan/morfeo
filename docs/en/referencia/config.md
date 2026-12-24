@@ -4,6 +4,8 @@ description: 'Reference for morfeo.config.mjs and estilo.json: brand, voices, st
 
 # morfeo.config.mjs
 
+<Pide guia="config" />
+
 ```js
 import {defineConfig} from 'morfeo';
 
@@ -125,7 +127,7 @@ Besides `say`, `show`, `type` and `capas` (see [Scenes](../guia/escenas)):
 | `claves` | Words highlighted in the subtitle |
 | `rotulo`, `rotuloEn` | The moment's big text and the word on which it enters |
 | `rotuloEstilo` | `normal`, `contorno`, `pastilla`, `sello`, `paso` (with `rotuloPaso`), `pixel` or `placa` (with `rotuloPie`); `rotuloColor`, `rotuloInclinar`, `rotuloY` |
-| `modo`, `modoEn`, `modoHasta` | `rayosx`, `plano`, `holograma` or `esquema` on a word. See [X-ray](../guia/mundo#rayos-x-plano-y-holograma) |
+| `modo`, `modoEn`, `modoHasta` | `rayosx`, `plano`, `holograma` or `esquema` on a word. See [X-ray](../guia/looks#rayos-x-plano-y-holograma) |
 | `toma` | 2D world camera. See [World](../guia/mundo) |
 | `lugar` | Which of the `lugares` it happens in |
 | `transicion` | How it enters (also when changing place) |

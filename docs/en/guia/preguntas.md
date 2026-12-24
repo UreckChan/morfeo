@@ -4,7 +4,7 @@ description: 'What is Morfeo? A free generator of vertical videos for TikTok, Yo
 head:
   - - script
     - type: application/ld+json
-    - '{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is Morfeo?","acceptedAnswer":{"@type":"Answer","text":"Morfeo is a generator of animated vertical videos (TikTok, YouTube Shorts, Reels) that runs on your computer. You write the script or ask your AI for it, and Morfeo adds the voice, music, subtitles, 2D and 3D animation and the thumbnail."}},{"@type":"Question","name":"Is Morfeo free?","acceptedAnswer":{"@type":"Answer","text":"Yes. It installs from npm at no cost and the voices it ships with (Kokoro) are free too. You only pay if you choose a voice from a provider such as ElevenLabs or OpenAI."}},{"@type":"Question","name":"Do I need to know how to code?","acceptedAnswer":{"@type":"Answer","text":"No. You can ask an AI such as Claude Code or Codex for the video: each project includes instructions and guides so the AI can research the topic, write the script and render the video. If you code, you can write the scenes yourself in JavaScript."}},{"@type":"Question","name":"Which computers does it run on?","acceptedAnswer":{"@type":"Answer","text":"Windows, macOS and Linux, with Node.js 22 or newer. The Morfeo installer sets up the rest (Python, voices and browser)."}},{"@type":"Question","name":"What kind of videos does it make?","acceptedAnswer":{"@type":"Answer","text":"1080×1920 vertical videos: fun facts, stories with characters, explainers, top lists, series, biographies and more, in 2D or 3D, with 20 styles, characters built from pieces, 3D places and story formulas."}},{"@type":"Question","name":"How is it different from Remotion?","acceptedAnswer":{"@type":"Answer","text":"Since 4.0 Morfeo has its own render engine (without Remotion or its company license) and comes with everything assembled: voice, music, subtitles, styles, 3D places, characters and quality review."}}]}'
+    - '{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is Morfeo?","acceptedAnswer":{"@type":"Answer","text":"Morfeo is a generator of animated vertical videos (TikTok, YouTube Shorts, Reels) that runs on your computer. You write the script or ask your AI for it, and Morfeo adds the voice, music, subtitles, 2D and 3D animation and the thumbnail."}},{"@type":"Question","name":"Is Morfeo free?","acceptedAnswer":{"@type":"Answer","text":"Yes. It installs from npm at no cost and the voices it ships with (Kokoro) are free too. You only pay if you choose a voice from a provider such as ElevenLabs or OpenAI."}},{"@type":"Question","name":"Do I need to know how to code?","acceptedAnswer":{"@type":"Answer","text":"No. You can ask an AI such as Claude Code or Codex for the video: each project includes instructions and guides so the AI can research the topic, write the script and render the video. If you code, you can write the scenes yourself in JavaScript."}},{"@type":"Question","name":"Which computers does it run on?","acceptedAnswer":{"@type":"Answer","text":"Windows, macOS and Linux, with Node.js 22 or newer. The Morfeo installer sets up the rest (Python, voices and browser)."}},{"@type":"Question","name":"What kind of videos does it make?","acceptedAnswer":{"@type":"Answer","text":"1080×1920 vertical videos: fun facts, stories with characters, explainers, top lists, series, biographies and more, in 2D or 3D, with 36 styles, characters built from pieces, 3D places and story formulas."}},{"@type":"Question","name":"How is it different from Remotion?","acceptedAnswer":{"@type":"Answer","text":"Morfeo has its own render engine (without Remotion or its company license) and comes with everything assembled: voice, music, subtitles, styles, 3D places, characters and quality review."}}]}'
 ---
 
 # Frequently asked questions
@@ -24,7 +24,7 @@ free too. You only pay if you choose a voice from a provider such as ElevenLabs 
 
 No. You can ask an AI such as **Claude Code** or **Codex** for the video: each project includes instructions and guides
 (skills) so the AI can research the topic with sources, write the script and render the video. See
-[Using it with your AI](/en/guia/ia). If you code, write the scenes yourself in JavaScript ([your first video](/en/guia/primer-video)).
+[Start without coding](/en/guia/sin-programar). If you code, write the scenes yourself in JavaScript ([your first video](/en/guia/primer-video)).
 
 ## Which computers does it run on? {#¿en-que-computadoras-funciona}
 
@@ -40,7 +40,7 @@ life” and more, in 2D or 3D. It has 36 [styles](/en/guia/estilos), [characters
 
 ## How is it different from Remotion? {#¿en-que-se-diferencia-de-remotion}
 
-Since 4.0 Morfeo doesn't use Remotion: it has its own render engine (React and Three.js drawn in Chrome, frame by
+Morfeo doesn't use Remotion: it has its own render engine (React and Three.js drawn in Chrome, frame by
 frame, and encoded with FFmpeg), without Remotion's company license and without security warnings on install. And it
 comes with everything assembled: voice, music, subtitles, styles, 3D places, characters and a quality review that warns about
 blocked frames or overlapping text.

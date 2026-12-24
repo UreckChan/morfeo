@@ -2,9 +2,11 @@
 description: 'Long and horizontal videos with Morfeo: 1920×1080, chapters with their own card, 11 formulas, resuming an interrupted render, 2K and 4K resolution, and vertical shorts taken from the same video without paying for the voice again.'
 ---
 
-# Long and horizontal videos, and their shorts
+# Long videos and their shorts
 
-If you say nothing, Morfeo makes **short vertical** videos. Since 7.0 it also makes horizontal ones several minutes long, with all
+<Pide guia="largos" />
+
+If you say nothing, Morfeo makes **short vertical** videos. It also makes horizontal ones several minutes long, with all
 the styles, places, characters and layers.
 
 ```js

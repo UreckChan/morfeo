@@ -4,6 +4,8 @@ description: 'The 36 visual styles in Morfeo for Shorts, TikTok and Reels: horro
 
 # Styles
 
+<Pide guia="estilos" />
+
 The style defines the background, colors, fonts, subtitle type, transitions and camera movement.
 Choose it per video (`estilo: 'documental'`) or for the whole project in `morfeo.config.mjs`. `npx morfeo estilos` lists them.
 

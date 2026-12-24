@@ -2,7 +2,9 @@
 description: 'Voces y música en Morfeo: voces Kokoro gratis, Microsoft Edge Neural TTS gratis (voz viral estilo Roblox), ElevenLabs, OpenAI o tu grabación, y música generada sin derechos.'
 ---
 
-# Voces y música
+# Voces, música y efectos
+
+<Pide guia="voces-musica" />
 
 ## Voces Kokoro (gratis, en tu computadora)
 
@@ -32,9 +34,15 @@ voces: {narrador: [['em_alex', 0.6], ['am_michael', 0.4]]},
 
 y en el video usa `voice: 'narrador'`.
 
-## Voces gratuitas de Edge Neural TTS y TikTok viral (sin API key)
+## Voces de Edge y de TikTok (gratis, por internet) {#voces-gratuitas-de-edge-neural-tts-y-tiktok-viral-sin-api-key}
 
-Además de Kokoro offline, Morfeo incluye **dos familias más de voces 100% gratuitas sin cuenta ni clave de API** (ambas con caché y usadas directo en `previa` y `animatica`):
+Además de Kokoro, hay dos familias gratuitas sin cuenta ni clave. La diferencia es a dónde va el texto de tu guion:
+
+| Voz | Dónde se genera | Qué pide |
+|---|---|---|
+| Kokoro (`em_alex`, `gratis`…) | en tu computadora | nada; no sale nada de tu equipo |
+| Edge (`edge-…`, `roblox`) | en servidores de Microsoft | internet; Morfeo te avisa al usarla |
+| TikTok (`tiktok-…`) | en el servidor de un tercero, que no es TikTok | tu permiso: `terceros: true` |
 
 ### Microsoft Edge Neural TTS (`edge`) — storytimes Roblox y narradores ultra-naturales
 
@@ -57,8 +65,11 @@ voice: 'tiktok-julio'                                                     // es_
 voice: 'tiktok-mujer'                                                     // es_female_f6 (femenina en español)
 voice: 'tiktok-es'                                                        // es_002 (España)
 voice: 'tiktok-ghostface'                                                 // en_us_ghostface (terror / Scream)
-voice: {proveedor: 'tiktok', voz: 'es_mx_002', tempo: 1.12}               // con ajuste de tempo opcional
+voice: {proveedor: 'tiktok', voz: 'es_mx_002', tempo: 1.12, terceros: true}   // con permiso y tempo opcional
 ```
+
+Sin permiso, el render se detiene y te dice por qué. Puedes darlo en la voz (`terceros: true`) o para todo el proyecto con
+`MORFEO_VOZ_TERCEROS=1` en el `.env`. El servidor puede guardar el texto o dejar de funcionar: no lo uses con guiones privados.
 
 Corre `npx morfeo voces --tiktok` para ver los 15 alias disponibles (`tiktok`, `tiktok-mx`, `tiktok-es`, `tiktok-julio`, `tiktok-mujer`, `tiktok-joven`, `tiktok-mama`, `tiktok-jessie`, `tiktok-narrador`, `tiktok-comedia`, `tiktok-emocion`, `tiktok-ghostface`, `tiktok-stitch`, `tiktok-rocket`, `tiktok-cody`). También puedes elegirlas directo en `npx morfeo estilo`.
 
@@ -167,7 +178,7 @@ A veces marca por error música clásica libre. `salida/creditos.md` guarda el e
 
 ## Efectos por acción
 
-Desde 3.3 los efectos salen de lo que pasa en pantalla: pasos al correr, patada, red y ovación en un gol, silbato
+Los efectos salen de lo que pasa en pantalla: pasos al correr, patada, red y ovación en un gol, silbato
 en un penal, un objeto que aparece o se abre, el toque en una app, las estrellas de una puntuación y el golpe de cada
 rótulo. Cambian un poco de tono cada vez (no suenan repetidos) y bajan cuando habla la voz.
 

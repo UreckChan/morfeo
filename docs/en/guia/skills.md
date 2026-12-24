@@ -2,7 +2,9 @@
 description: 'The seven Morfeo skills for Antigravity, Claude Code and Codex: craft guides on hooks, story, animation, 3D, long videos, how things work and custom templates.'
 ---
 
-# Skills: craft guides for your AI
+# Guides for your AI (skills)
+
+<Pide guia="skills" />
 
 Morfeo ships with seven guides that teach your AI to make better videos: how to open, how to order the story, how
 each thing moves, how to build a 3D world and how to create reusable elements of your own. They come inside the package, so they always match your version.
@@ -59,7 +61,7 @@ whole object from its best side, and a background with something moving.
 
 ## In the review {#en-la-revision}
 
-`npx morfeo revisar` now also looks at the backup hooks:
+`npx morfeo revisar` also looks at the backup hooks:
 
 - It suggests leaving three in `hooks` if there are fewer.
 - It warns if two start the same way or repeat the opening of the main hook: they are the same idea in other words.

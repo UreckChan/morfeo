@@ -2,7 +2,9 @@
 description: 'Del tema al reel terminado con Morfeo y tu IA: estilo propio, investigación con fuentes, previa del gancho, revisión automática y portada.'
 ---
 
-# Del tema al reel terminado
+# Del tema al video terminado
+
+<Pide guia="estudio" />
 
 Morfeo hace el ciclo completo: investiga, escribe, te enseña el gancho, renderiza, se revisa solo y te entrega el
 video con su portada y el texto del post. Puedes hacerlo con tu IA (Claude Code o Codex) o a mano en la terminal.
@@ -16,7 +18,7 @@ con tu IA y escribe:
 - **«Hazme un video sobre la Fórmula 1 en México»**: investiga cada dato con su fuente, elige la fórmula, te enseña el
   guion para aprobarlo, luego el gancho ya animado, renderiza y revisa. Nada se publica solo.
 
-Para hacerlo bien, la IA se apoya en cuatro [skills](./skills) que vienen con Morfeo: guion, animación, 3D y la
+Para hacerlo bien, la IA se apoya en las [skills](./skills) que vienen con Morfeo: guion, animación, 3D y la
 ruta completa del video.
 
 ## Tu estilo
@@ -81,15 +83,33 @@ npx morfeo hoja mi-video --zona
 - **Zona segura**: avisa si un texto o dato queda bajo los botones de TikTok, Reels o Shorts. `hoja --zona` pinta
   en rojo esas zonas sobre los cuadros del video.
 - **Estructura**: gancho, ritmo, preguntas, cierre y lo propio de la [fórmula](./historias).
+- **Lo que se dice, se ve**: avisa si la voz dice una acción fuerte («explota», «se hunde») y nada la enseña.
+- **Historias repetidas**: compara con tus otros guiones y avisa si dos cuentan lo mismo o abren igual.
 - **Ganchos de reserva**: sugiere dejar tres en `hooks` y avisa si repiten el arranque del principal.
 - **Riesgo de "diapositiva"**: escenas con solo el subtítulo, puro texto o sin fondo. La salida es un
   [ambiente](./ambientes).
 - **Cuadros** (cuando ya existe el MP4): cuadros casi negros, tapados (la cámara pegada a una pantalla, una pared o un
   objeto), fondos lisos, tramos de más de 3 s en los que nada se mueve, franjas vacías en los bordes (la imagen no llena
-  el cuadro), tomas casi vacías donde lo importante se ve chico (4.7) y destellos blancos en los cortes entre escenas, con la escena y el segundo exactos.
+  el cuadro), tomas casi vacías donde lo importante se ve chico y destellos blancos en los cortes entre escenas, con la escena y el segundo exactos.
 
 Tu proyecto trae `gustos.md`: escribe ahí las reglas de estilo de tu canal ("siempre fondo con ambiente", "sin
 emojis") y la IA las sigue en todos los videos. Cómo darle tu esencia: [Tu esencia: gustos y configuración](./esencia).
+
+## Revisar la estructura
+
+```bash
+npx morfeo revisar [id]   # gancho y ganchos de reserva, ritmo, preguntas, rótulos y cierre
+npx morfeo hoja <id>      # hoja de contacto PNG en salida/<id>-hoja.png (--desde 8 --hasta 11)
+```
+
+Las reglas salen de medir videos cortos con buen desempeño:
+- Nadie abre con título ni logo: el sujeto está desde el primer cuadro y la voz arranca de inmediato.
+- Gancho en segunda persona ("Imagina que…", "¿Y si tu…?") o con una cifra imposible.
+- Algo nuevo en pantalla cada 2–4 s (o un corte cada 2,5–5 s).
+- Una pregunta antes de revelar el dato fuerte.
+- Duración típica: 30–65 s.
+
+`render` muestra estos consejos al preparar (no detienen nada); se apagan con `render: {consejos: false}` en el config.
 
 ## Lo que te entrega
 

@@ -5,8 +5,10 @@ import {ref, watch} from 'vue';
 import {withBase} from 'vitepress';
 import {useIdioma} from './idioma';
 import Icono from './Icono.vue';
+import Copiar from './Copiar.vue';
+import {INSTALAR} from './mensajes';
 
-const {t, tx, ir} = useIdioma();
+const {t, tx, ir, ingles} = useIdioma();
 const props = defineProps<{abierto: boolean}>();
 const emit = defineEmits<{cerrar: []}>();
 
@@ -110,23 +112,24 @@ function abrirApoyo() {
 
 				<template v-else>
 					<div class="itch-sello listo">{{ t('¡LISTO PARA CREAR!') }}</div>
-					<h2 id="itch-titulo" class="itch-titulo">{{ t('Crea tu proyecto en 10 segundos') }}</h2>
-					<p class="itch-bajada">{{ t('Copia y pega este comando en tu terminal (Node 22+). Funciona en') }} <b>Antigravity</b>, <b>Claude Code</b> {{ t('y') }} <b>Codex</b>.</p>
+					<h2 id="itch-titulo" class="itch-titulo">{{ t('Pega esto en tu IA') }}</h2>
+					<p class="itch-bajada">{{ t('Abre una carpeta vacía en Claude Code, Codex o Antigravity y pega el mensaje. Tu IA instala todo.') }}</p>
+					<div class="itch-mensaje"><Copiar :texto="ingles() ? INSTALAR.en : INSTALAR.es" /></div>
 
-					<button type="button" class="itch-cmd" @click="copiar">
-						<span class="itch-prompt">$</span>
-						<code>{{ COMANDO }}</code>
-						<span class="itch-copy"><Icono :nombre="copiado ? 'listo' : 'copiar'" /> {{ copiado ? t('Copiado') : t('Copiar') }}</span>
-					</button>
-
-					<div class="itch-pasos-mini">
-						<div><b>1.</b> <code>cd mi-canal && npx morfeo instalar</code></div>
-						<div><b>2.</b> {{ t('Abre la carpeta en Antigravity, Claude Code o Codex') }}</div>
-						<div><b>3.</b> {{ t('Pídele') }}: <em>{{ t('«Hazme un video sobre…»') }}</em></div>
-					</div>
+					<details class="itch-comandos">
+						<summary>{{ t('Prefiero la terminal') }}</summary>
+						<button type="button" class="itch-cmd" @click="copiar">
+							<span class="itch-prompt">$</span>
+							<code>{{ COMANDO }}</code>
+							<span class="itch-copy"><Icono :nombre="copiado ? 'listo' : 'copiar'" /> {{ copiado ? t('Copiado') : t('Copiar') }}</span>
+						</button>
+						<div class="itch-pasos-mini">
+							<div><code>cd mi-canal && npm install && npx morfeo instalar</code></div>
+						</div>
+					</details>
 
 					<div class="itch-acciones fila">
-						<a :href="ir('/guia/empezar')" class="itch-guia" @click="emit('cerrar')">{{ t('Ver guía paso a paso →') }}</a>
+						<a :href="ir('/guia/sin-programar')" class="itch-guia" @click="emit('cerrar')">{{ t('Ver guía paso a paso →') }}</a>
 						<a :href="URL_APOYO" target="_blank" rel="noopener" class="itch-cafe-mini">{{ t('☕ Invitar un café') }}</a>
 					</div>
 				</template>
@@ -354,6 +357,33 @@ function abrirApoyo() {
 	font-weight: 700;
 	color: #ffdd00;
 }
+.itch-mensaje {
+	max-height: 300px;
+	overflow-y: auto;
+	padding: 1px;
+	text-align: left;
+}
+.itch-mensaje :deep(button) {
+	position: sticky;
+	bottom: 10px;
+	flex: 1 1 100%;
+	justify-content: center;
+	box-shadow: 0 0 0 10px var(--m-panel);
+	background: var(--m-amarillo);
+	color: #0b0b0f;
+}
+.itch-comandos {
+	margin-top: 16px;
+	text-align: left;
+}
+.itch-comandos summary {
+	cursor: pointer;
+	font-size: 14.5px;
+	color: var(--m-tenue);
+}
+.itch-comandos .itch-cmd {
+	margin-top: 10px;
+}
 .itch-pasos-mini {
 	margin-top: 14px;
 	display: flex;
@@ -375,7 +405,7 @@ function abrirApoyo() {
 	padding: 0 18px;
 	border-radius: 12px;
 	background: var(--m-acento, #6366f1);
-	color: #fff !important;
+	color: #0b0b0f !important;
 	font-weight: 800;
 	font-size: 14.5px;
 	text-decoration: none !important;

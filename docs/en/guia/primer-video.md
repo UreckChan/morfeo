@@ -2,7 +2,9 @@
 description: 'Your first vertical video with Morfeo: write the scenes, render, and get the MP4 with voice, music and subtitles.'
 ---
 
-# Your first video
+# Your first video in code
+
+<Pide guia="primer-video" />
 
 A video is a list of **scenes**. Each scene says something (`say`) and illustrates it on screen.
 

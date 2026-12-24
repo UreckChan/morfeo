@@ -2,9 +2,11 @@
 description: 'Videos largos y horizontales con Morfeo: 1920×1080, capítulos con su tarjeta, 11 fórmulas, retomar un render cortado, resolución 2K y 4K, y shorts verticales sacados del mismo video sin volver a pagar la voz.'
 ---
 
-# Videos largos, horizontales y sus shorts
+# Videos largos y sus shorts
 
-Sin decir nada, Morfeo hace videos **verticales y cortos**. Desde la 7.0 también hace horizontales de varios minutos, con todos
+<Pide guia="largos" />
+
+Sin decir nada, Morfeo hace videos **verticales y cortos**. También hace horizontales de varios minutos, con todos
 los estilos, lugares, personajes y capas.
 
 ```js

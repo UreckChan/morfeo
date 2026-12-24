@@ -111,7 +111,30 @@ body {
 	color: #0b0b0f;
 }
 
-/* barra superior */
+/* barra superior: también se queda arriba en teléfono (VitePress solo la fija en pantallas anchas) */
+@media (max-width: 959px) {
+	.VPNav {
+		position: sticky !important;
+		top: 0 !important;
+	}
+	.VPNavBar {
+		background: color-mix(in srgb, var(--m-fondo) 88%, transparent) !important;
+	}
+	.VPNavBarSearch .DocSearch-Button {
+		border: 0 !important;
+		background: none !important;
+	}
+	.VPNavBar.screen-open {
+		background: var(--m-fondo) !important;
+	}
+	.VPLocalNav {
+		top: var(--vp-nav-height) !important;
+	}
+	/* lo que se abre desde un enlace no queda tapado por las dos barras */
+	html {
+		scroll-padding-top: calc(var(--vp-nav-height) + 56px);
+	}
+}
 .VPNav .VPNavBar {
 	backdrop-filter: saturate(1.4) blur(14px);
 }
@@ -311,14 +334,7 @@ body {
 	max-width: none !important;
 }
 
-/* página de historial */
-.vp-doc .historial-lista {
-	margin: 28px 0 8px;
-	padding: 20px 20px 12px;
-	border-radius: 18px;
-	border: 1px solid var(--m-linea);
-	background: var(--m-panel);
-}
+/* página de versiones */
 .vp-doc .fecha-version {
 	margin: -8px 0 18px;
 	font-family: var(--m-mono);

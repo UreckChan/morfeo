@@ -4,6 +4,8 @@ description: 'Morfeo scenes: what the voice says, what appears on screen, and th
 
 # Scenes
 
+<Pide guia="escenas" />
+
 Every scene has a `say` (what the voice says). `type` picks a ready-made scene; without `type`, the scene is
 just your `capas`. All scenes also accept:
 
@@ -95,6 +97,15 @@ The ending with your brand: avatar, name, a follow button that presses itself, a
 ```js
 {type: 'cta'}                                // says your brand's cta
 {type: 'cta', say: 'Sígueme para la parte dos.'}
+```
+
+## An ending that asks for something {#cierre-que-pide-algo}
+
+```js
+{type: 'cta', pide: 'comenta', palabra: 'CAJA', say: 'Escribe CAJA si todavía las guardas.'}
+{type: 'cta', pide: 'comparte', a: 'tu amigo gamer', say: 'Mándaselo a tu amigo gamer.'}
+{type: 'cta', pide: 'sabias', si: 'PINZA', no: 'CABLE', say: '¿Ya lo sabías? Comenta tu palabra.'}   // “did you already know?”
+{type: 'cta', pide: 'guarda', say: 'Guárdalo para tu próxima compra.'}   // “save it”: useful facts (`sub`, `aviso`)
 ```
 
 ## Classic style scenes {#escenas-del-estilo-clasico}

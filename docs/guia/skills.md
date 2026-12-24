@@ -2,7 +2,9 @@
 description: 'Las siete skills de Morfeo para Antigravity, Claude Code y Codex: guías de oficio sobre ganchos, historia, animación, 3D, videos largos, cómo funcionan las cosas y plantillas a la medida.'
 ---
 
-# Skills: guías de oficio para tu IA
+# Guías para tu IA (skills)
+
+<Pide guia="skills" />
 
 Morfeo trae siete guías que le enseñan a tu IA a hacer mejores videos: cómo abrir, cómo ordenar la historia, cómo
 se mueve cada cosa, cómo armar un mundo 3D y cómo crear elementos propios reutilizables. Vienen dentro del paquete, así que siempre coinciden con tu versión.
@@ -59,7 +61,7 @@ objeto entero y por su cara buena, y un fondo con algo que se mueve.
 
 ## En la revisión
 
-`npx morfeo revisar` ahora también mira los ganchos de reserva:
+`npx morfeo revisar` también mira los ganchos de reserva:
 
 - Sugiere dejar tres en `hooks` si hay menos.
 - Avisa si dos arrancan igual o repiten el arranque del gancho principal: son la misma idea con otras palabras.

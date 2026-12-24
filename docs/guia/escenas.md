@@ -4,6 +4,8 @@ description: 'Escenas de Morfeo: lo que dice la voz, lo que aparece en pantalla 
 
 # Escenas
 
+<Pide guia="escenas" />
+
 Toda escena lleva `say` (lo que dice la voz). El `type` elige una escena lista para usar; sin `type`, la escena es
 solo tus `capas`. Todas las escenas aceptan además:
 
@@ -95,6 +97,15 @@ El cierre con tu marca: avatar, nombre, botón de seguir que se pulsa solo y tus
 ```js
 {type: 'cta'}                                // dice el cta de tu marca
 {type: 'cta', say: 'Sígueme para la parte dos.'}
+```
+
+## Cierre que pide algo
+
+```js
+{type: 'cta', pide: 'comenta', palabra: 'CAJA', say: 'Escribe CAJA si todavía las guardas.'}
+{type: 'cta', pide: 'comparte', a: 'tu amigo gamer', say: 'Mándaselo a tu amigo gamer.'}
+{type: 'cta', pide: 'sabias', si: 'PINZA', no: 'CABLE', say: '¿Ya lo sabías? Comenta tu palabra.'}   // «¿ya lo sabías?»
+{type: 'cta', pide: 'guarda', say: 'Guárdalo para tu próxima compra.'}   // «GUÁRDALO»: datos útiles (`sub`, `aviso`)
 ```
 
 ## Escenas del estilo clásico

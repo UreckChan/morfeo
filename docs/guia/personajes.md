@@ -4,7 +4,9 @@ description: 'Personajes de Morfeo: cuerpo con proporciones naturales, 24 planti
 
 # Personajes, ropa y acciones
 
-Desde la 3.0 cada persona se arma por piezas. Nada es fijo: el oficio, la ropa, los accesorios, la cara y lo que hace
+<Pide guia="personajes" />
+
+Cada persona se arma por piezas. Nada es fijo: el oficio, la ropa, los accesorios, la cara y lo que hace
 se eligen en el guion, y lo que no digas lo pone Morfeo **distinto en cada video** y acorde al lugar (formal en la
 oficina, ligera en la playa, abrigada en la nieve).
 
@@ -34,13 +36,13 @@ ambiente: {nombre: 'oficina', persona: {estilo: 'bloques'}}
 
 | Estilo | Cómo se ve |
 |---|---|
-| `natural` | El normal desde la 7.0: proporciones humanas, codos, rodillas y manos con dedos. |
+| `natural` | El normal: proporciones humanas, codos, rodillas y manos con dedos. |
 | `redondo` | El de las versiones 3 a 6. Úsalo para seguir una serie que ya empezó así. |
 | `bloques` | Cuerpo y cabeza de cubo, tipo juguete de bloques. |
 | `chibi` | Cabeza enorme, cuerpo chico. |
 | `estilizado` | Alto y delgado, más realista. |
 | `comic` | Caricatura 3D: cabeza enorme, ojos grandes y mejillas rosadas (para historias tipo cómic con `onomatopeya`). |
-| `muneco` | Muñeco de juguete tipo plastilina (7.4): cabeza grande, ojos de muñeco y piel lisa. Ideal para historias. |
+| `muneco` | Muñeco de juguete tipo plastilina: cabeza grande, ojos de muñeco y piel lisa. Ideal para historias. |
 | `clasico` | El cuerpo de las versiones 2.x, igualito. |
 
 Además: `altura` (0.6 a 1.5), `cuerpo` (`delgado`, `flaco`, `normal`, `robusto`, `gordo`,
@@ -102,7 +104,7 @@ atuendos: {
 
 Y guárdala en tu biblioteca para otros proyectos (`npx morfeo plantillas guardar salvavidas`).
 
-### Roles: el abuelo, la abuela, el niño (4.8)
+### Roles: el abuelo, la abuela, el niño {#roles-el-abuelo-la-abuela-el-nino-4-8}
 
 En historias de familia basta con decir el papel. `personaje: 'abuela'` (o `persona: 'abuela'`) ya sale como una
 señora mayor con chongo; `abuelo` con bigote y entradas, `niño` de niño:
@@ -138,12 +140,12 @@ persona: {piel: 'morena', ojos: 'almendrados', colorOjos: 'miel', cejas: 'poblad
   `maquillaje`.
 - `barba`: corta, completa, larga, candado, chivo, patillas, tres-dias, perilla, degradada, lenador, vikinga, balbo, mosca ·
   `bigote`: normal, grueso, manubrio, lapiz, herradura, dali, morsa, chevron, imperial, ralo · `colorBarba`.
-- Desde la 7.0: `rostro` (redondo, ovalado, alargado, cuadrado, corazon, diamante, ancho), `mejillas`, `menton`, `colorCejas`,
+- `rostro` (redondo, ovalado, alargado, cuadrado, corazon, diamante, ancho), `mejillas`, `menton`, `colorCejas`,
   `piercing` y `tatuajes` (`[{tipo: 'rosa', donde: 'antebrazo-der'}]`; la manga larga los tapa).
 - Los colores aceptan nombre o código: `colorPelo: 'pelirrojo'`, `colorOjos: 'miel'`, `colorLabios: '#B03A48'`.
 - Hay más ojos, cejas, narices, labios, peinados y prendas de los que caben aquí: `npx morfeo capacidades persona`.
 
-### Expresiones vivas y confección de ropa (5.5)
+### Expresiones vivas y confección de ropa {#expresiones-vivas-y-confeccion-de-ropa-5-5}
 
 <figure><img src="/img/v55-expresiones-ropa.jpg" alt="Expresiones faciales y confección de ropa 3D en redondo, estilizado y bloques" loading="lazy" style="width:100%;border-radius:12px"><figcaption>Parpadeo suave, cejas articuladas en 2 segmentos, dientes apretados y detalles de ropa en personajes redondos, estilizados y de bloques</figcaption></figure>
 
@@ -236,11 +238,11 @@ perro, gato, caballo, unicornio, vaca, cerdo, oveja, conejo, oso, panda, león, 
 cebra, ratón, cocodrilo, tortuga, rana, dinosaurio, dragón, mono, pingüino, gallina, pato, águila, loro, pez, tiburón,
 delfín, ballena y cabra (o `chiva`: cuernos curvos, barbilla y pupila de raya). Caminan, corren, se sientan y saltan. Los de tierra pueden llevar alas; los peces nadan con sus aletas y las aves ya traen sus alas.
 
-Desde 3.3 tienen pelo, escamas o piel con relieve, cuerpo de una pieza (grupa, cintura y pecho), patas con rodilla
+Tienen pelo, escamas o piel con relieve, cuerpo de una pieza (grupa, cintura y pecho), patas con rodilla
 y garras; la ballena es propia (vientre con pliegues, aletas largas, cola que sube y baja y su chorro). Cuando un
 animal es el protagonista, la cámara lo encuadra según su tamaño: un ratón de cerca, una ballena de lejos.
 
-En una figura, `ojos: '#FFD23F'` los hace brillar en la oscuridad (4.8): `{animal: 'cabra', color: '#1E1B1A', ojos: '#FFD23F', ancla: 'corral-frente'}`.
+En una figura, `ojos: '#FFD23F'` los hace brillar en la oscuridad: `{animal: 'cabra', color: '#1E1B1A', ojos: '#FFD23F', ancla: 'corral-frente'}`.
 
 ## Oficios en acción
 

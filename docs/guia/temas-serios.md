@@ -2,7 +2,9 @@
 description: 'Morfeo para negocios, finanzas, vlogs, deportes y biografías: estilo línea (blanco sobre negro con pictogramas e íconos), canchas de futbol, básquet, voleibol, béisbol y tenis, auditorio, teatro, conferencia, sala de juntas, estudio de vlog e historias de vida donde la persona crece y cambia de ropa.'
 ---
 
-# Negocios, deportes e historias de vida
+# Negocios y biografías
+
+<Pide guia="temas-serios" />
 
 Morfeo también sirve para videos serios: explicar finanzas, contar la historia de una empresa, dar una charla o
 narrar la vida de alguien desde niño hasta que se vuelve famoso.
@@ -74,43 +76,6 @@ Y tres capas que toman el color de cualquier estilo:
 - `grafica`: `forma` es `barras`, `columnas` (horizontales), `linea`, `area` o `dona`; crece al entrar y abrevia cifras (1.3 M, 38 mil M).
 - `kpi`: la cifra cuenta y `cambio` pone ▲ verde o ▼ rojo.
 - `proceso`: círculos numerados unidos por una línea que avanza; cada paso entra por turno o en su palabra (`en`).
-
-## Lugares nuevos
-
-Todos funcionan como cualquier [ambiente](/guia/ambientes): de día o de noche, con clima, con `persona` y con
-`ambiente: 'auto'`, que los elige solos cuando el guion los menciona.
-
-| Ambiente | Planos | El guion lo elige si dice… |
-|---|---|---|
-| `cancha-futbol` | general, persona, balon, porteria, tribuna, aereo, gradas, centro | futbol, gol, portería, estadio |
-| `cancha-basquet` | general, persona, aro, balon, gradas, duela, marcador | básquet, NBA, canasta, triple |
-| `cancha-voleibol` | general, persona, red, balon, gradas, cancha | voleibol, volley |
-| `cancha-beisbol` | general, persona, home, monticulo, jardin, aereo, gradas | béisbol, jonrón, bateador, pitcher |
-| `cancha-tenis` | general, persona, red, pelota, fondo, gradas | tenis, raqueta, Wimbledon |
-| `auditorio` | general, persona, pantalla, publico, escenario, atril | auditorio, discurso, graduación |
-| `teatro` | general, persona, escenario, telon, palcos, publico, candil | teatro, actor, telón, musical |
-| `conferencia` | general, persona, pantalla, panel, grafica, publico | conferencia, keynote, startup |
-| `sala-juntas` | general, persona, pantalla, mesa, equipo, ventana | inversionistas, socios, ventas, finanzas |
-| `vlog` | frente, cerca, general, lado, mic, repisa | vlog, mi canal, hoy les cuento |
-
-Las canchas traen gradas con público, jugadores con su uniforme, árbitro, torres de luz, marcador y su balón.
-
-### Gente de fondo
-
-Ningún lugar se ve solo a menos que el video lo pida: la calle tiene gente caminando, el salón alumnos, la tienda
-clientes y las canchas jugadores y gradas llenas. `publico` lo cambia:
-
-```js
-ambiente: {nombre: 'salon', publico: 'lleno'}     // 'vacio' | 'poco' | 'normal' (por defecto) | 'lleno'
-```
-
-Con `ambiente: 'auto'` se detecta del guion: "el estadio estaba vacío" o "no había nadie" lo vacían; "lleno",
-"repleto" o "miles de personas" lo llenan. El auditorio y la conferencia traen una
-pantalla con una gráfica que sube. La sala de juntas trae a cuatro compañeros sentados (cámbialos con `gente`), y en
-el vlog la persona te habla de frente.
-
-Para videos 2D hay fondos ilustrados de los mismos lugares: `fondo: {tipo: 'escenario', nombre: 'estadio'}`, y también
-`cancha-basquet`, `teatro`, `auditorio`, `sala-juntas`, `ciudad-noche`, `campo`, `calle`, `oficina` y `mar`.
 
 ## Historias de vida: la persona crece
 

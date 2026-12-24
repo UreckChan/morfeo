@@ -2,7 +2,9 @@
 description: 'Story formulas for viral videos (interactive series, biography, "you built", myth…) with ready-made bases in Morfeo.'
 ---
 
-# Stories, series and formulas
+# Story formulas
+
+<Pide guia="historias" />
 
 Morfeo ships with **story formulas** measured from reference videos, the **pieces** each one needs
 (phone, call, vote, globe, tickers, crowds, objects that assemble) and a **ready-made base** to start

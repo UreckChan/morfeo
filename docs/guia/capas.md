@@ -4,6 +4,8 @@ description: 'Todas las capas de Morfeo: texto, cifras, tarjetas de datos, telé
 
 # Capas
 
+<Pide guia="capas" />
+
 Una capa es cualquier cosa que aparece en pantalla. Todas comparten la posición y las
 [animaciones](./animacion). Cada tipo agrega sus propios campos.
 

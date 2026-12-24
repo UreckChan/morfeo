@@ -4,6 +4,8 @@ description: 'Los 36 estilos visuales de Morfeo para Shorts, TikTok y Reels: ter
 
 # Estilos
 
+<Pide guia="estilos" />
+
 El estilo define el fondo, los colores, las fuentes, el tipo de subtítulos, las transiciones y el movimiento de cámara.
 Se elige por video (`estilo: 'documental'`) o para todo el proyecto en `morfeo.config.mjs`. `npx morfeo estilos` los lista.
 

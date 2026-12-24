@@ -4,7 +4,9 @@ description: 'Morfeo characters: bodies with natural proportions, 24 templates o
 
 # Characters, clothing and actions
 
-Since 3.0 each person is assembled from pieces. Nothing is fixed: the trade, clothing, accessories, face and what they do
+<Pide guia="personajes" />
+
+Each person is assembled from pieces. Nothing is fixed: the trade, clothing, accessories, face and what they do
 are chosen in the script, and whatever you don't say Morfeo fills in **differently in every video** and to suit the place (formal at the
 office, light at the beach, warm in the snow).
 
@@ -34,13 +36,13 @@ ambiente: {nombre: 'oficina', persona: {estilo: 'bloques'}}
 
 | Style | What it looks like |
 |---|---|
-| `natural` | The default since 7.0: human proportions, elbows, knees and hands with fingers. |
+| `natural` | The default: human proportions, elbows, knees and hands with fingers. |
 | `redondo` | The one from versions 3 to 6. Use it to continue a series that already started that way. |
 | `bloques` | A cube body and head, like a block toy. |
 | `chibi` | A huge head, a small body. |
 | `estilizado` | Tall and slim, more realistic. |
 | `comic` | 3D cartoon: a huge head, big eyes and rosy cheeks (for comic-style stories with `onomatopeya`). |
-| `muneco` | A clay-like toy figure (7.4): big head, doll eyes and smooth skin. Ideal for stories. |
+| `muneco` | A clay-like toy figure: big head, doll eyes and smooth skin. Ideal for stories. |
 | `clasico` | The body from versions 2.x, unchanged. |
 
 Also: `altura` (0.6 to 1.5), `cuerpo` (`delgado`, `flaco`, `normal`, `robusto`, `gordo`,
@@ -102,7 +104,7 @@ atuendos: {
 
 And save it in your library for other projects (`npx morfeo plantillas guardar salvavidas`).
 
-### Roles: the grandfather, the grandmother, the child (4.8) {#roles-el-abuelo-la-abuela-el-nino-4-8}
+### Roles: the grandfather, the grandmother, the child {#roles-el-abuelo-la-abuela-el-nino-4-8}
 
 In family stories it is enough to name the role. `personaje: 'abuela'` (or `persona: 'abuela'`) already comes out as an
 older lady with a bun; `abuelo` with a mustache and receding hairline, `niño` as a boy:
@@ -138,12 +140,12 @@ persona: {piel: 'morena', ojos: 'almendrados', colorOjos: 'miel', cejas: 'poblad
   `maquillaje`.
 - `barba`: corta, completa, larga, candado, chivo, patillas, tres-dias, perilla, degradada, lenador, vikinga, balbo, mosca ·
   `bigote`: normal, grueso, manubrio, lapiz, herradura, dali, morsa, chevron, imperial, ralo · `colorBarba`.
-- Since 7.0: `rostro` (redondo, ovalado, alargado, cuadrado, corazon, diamante, ancho), `mejillas`, `menton`, `colorCejas`,
+- `rostro` (redondo, ovalado, alargado, cuadrado, corazon, diamante, ancho), `mejillas`, `menton`, `colorCejas`,
   `piercing` and `tatuajes` (`[{tipo: 'rosa', donde: 'antebrazo-der'}]`; long sleeves cover them).
 - Colors accept a name or a code: `colorPelo: 'pelirrojo'`, `colorOjos: 'miel'`, `colorLabios: '#B03A48'`.
 - There are more eyes, eyebrows, noses, lips, hairstyles and garments than fit here: `npx morfeo capacidades persona`.
 
-### Living expressions and tailored clothing (5.5) {#expresiones-vivas-y-confeccion-de-ropa-5-5}
+### Living expressions and tailored clothing {#expresiones-vivas-y-confeccion-de-ropa-5-5}
 
 <figure><img src="/img/v55-expresiones-ropa.jpg" alt="Facial expressions and 3D clothing tailoring in redondo, estilizado and bloques" loading="lazy" style="width:100%;border-radius:12px"><figcaption>Soft blinking, two-segment eyebrows, clenched teeth and clothing details on round, stylized and block characters</figcaption></figure>
 
@@ -236,11 +238,11 @@ perro, gato, caballo, unicornio, vaca, cerdo, oveja, conejo, oso, panda, león, 
 cebra, ratón, cocodrilo, tortuga, rana, dinosaurio, dragón, mono, pingüino, gallina, pato, águila, loro, pez, tiburón,
 delfín, ballena and cabra (or `chiva`: curved horns, a goatee and slit pupils). They walk, run, sit and jump. Land animals can wear wings; fish swim with their fins and birds already have their wings.
 
-Since 3.3 they have textured fur, scales or skin, a one-piece body (rump, waist and chest), legs with knees
+They have textured fur, scales or skin, a one-piece body (rump, waist and chest), legs with knees
 and claws; the whale is its own model (pleated belly, long fins, a tail that goes up and down, and its spout). When an
 animal is the protagonist, the camera frames it by size: a mouse up close, a whale from afar.
 
-On a figure, `ojos: '#FFD23F'` makes its eyes glow in the dark (4.8): `{animal: 'cabra', color: '#1E1B1A', ojos: '#FFD23F', ancla: 'corral-frente'}`.
+On a figure, `ojos: '#FFD23F'` makes its eyes glow in the dark: `{animal: 'cabra', color: '#1E1B1A', ojos: '#FFD23F', ancla: 'corral-frente'}`.
 
 ## Trades in action {#oficios-en-accion}
 

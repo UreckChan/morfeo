@@ -2,7 +2,9 @@
 description: 'Explainers in a low-poly 3D diorama with Morfeo: a model with a cutaway of the ground, traffic, X-rays, 3D labels and data cards.'
 ---
 
-# 3D model (diorama)
+# 3D diorama
+
+<Pide guia="maqueta" />
 
 Long explainers (90–130 s) inside **a single low-poly 3D model**: a floating island with a cutaway of the ground
 on show, and the camera cutting every 2–3 s between angles of the same world (wide, detail, ground level, inside).

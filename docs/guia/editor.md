@@ -2,7 +2,9 @@
 description: 'Morfeo estudio: edita tu video en el navegador. Cambia la música de fondo, mueve o reescribe textos, genera el audio y renderiza sin tocar el guion.'
 ---
 
-# Editar a mano en el estudio
+# Editar en el navegador
+
+<Pide guia="editor" />
 
 ```bash
 npx morfeo studio mi-video

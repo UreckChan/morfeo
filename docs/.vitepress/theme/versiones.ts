@@ -1,6 +1,7 @@
-// Historial de versiones publicadas en npm. Lo usan la portada (últimas) y la página de historial (todas).
-// Al publicar una versión: agrégala arriba y escribe su detalle en docs/historial.md con el ancla {#v0-x-y}.
-// Su inglés va en versiones-en.ts y docs/en/historial.md.
+// Versiones publicadas en npm. Las usan la portada (últimas), /historial (por generación) y /versiones/<n>.
+// Al publicar una versión: agrégala arriba y escribe su detalle al principio de docs/versiones/<generación>.md con el
+// ancla {#vX-Y-Z}. Su inglés va en versiones-en.ts y docs/en/versiones/<generación>.md. Si trae algo grande, súmalo a
+// los puntos de su generación en generaciones.ts.
 export type Version = {
 	v: string;
 	fecha: string; // AAAA-MM-DD (hora de México)
@@ -10,6 +11,13 @@ export type Version = {
 };
 
 export const VERSIONES: Version[] = [
+	{
+		v: '7.5.0',
+		fecha: '2026-12-23',
+		titulo: 'Lo que dice la voz, pasa: objetos que se hunden, se llenan o se parten, persecuciones y tus resultados de YouTube',
+		resumen: 'El objeto de la escena se derrite, se hunde, se llena de agua, se parte en dos o se derrumba en su palabra; «el perro persigue al ladrón» pone a los dos a correr; `morfeo resultados` lee lo que exporta YouTube Studio y dice qué retiene en tu canal; las voces de TikTok piden permiso antes de mandar tu texto a un tercero, y las caras de los personajes salen corregidas.',
+		tipo: 'menor',
+	},
 	{
 		v: '7.4.0',
 		fecha: '2026-12-23',
@@ -647,6 +655,10 @@ export const VERSIONES: Version[] = [
 	{v: '0.1.0', fecha: '2026-11-09', titulo: 'Primera versión', resumen: '10 estilos, motor de capas, voces, música, subtítulos, guiones con IA, personajes y 3D.', tipo: 'mayor'},
 ];
 
+/** La página donde está su detalle. */
+export const paginaDe = (v: string) => `/versiones/${v.split('.')[0]}`;
+/** `codigo` → <code>codigo</code> (los textos son nuestros, no del usuario). */
+export const conCodigo = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/`([^`]+)`/g, '<code>$1</code>');
 export const ancla = (v: string) => 'v' + v.replace(/\./g, '-');
 
 const MESES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];

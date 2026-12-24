@@ -4,6 +4,8 @@ description: 'Animation and camera in Morfeo: entrances, exits, curves, word-dri
 
 # Animation and camera
 
+<Pide guia="animacion" />
+
 This page lists what exists. When to use each thing (timing, curves, staggering, camera rhythm) is covered in the
 [`morfeo-animacion`](./skills) skill, which your AI reads on its own.
 
@@ -98,4 +100,8 @@ The background moves at half speed, which adds depth.
 
 ## Transitions {#transiciones}
 
-`transicion` per scene, or the style's own: `corte`, `fundido`, `deslizar` or `zoom`.
+`transicion` per scene, or the style's own: `corte`, `fundido`, `deslizar`, `zoom`, `barrido`, `empuje`, `mascara` or `destello`.
+
+### Curve and finish {#transiciones-y-acabado}
+
+In the theme: `movimiento: {curva: 'resorte' | 'seca' | 'suave'}` and `post: {tinte, luz, desenfoqueBordes}` for a cinematic finish.

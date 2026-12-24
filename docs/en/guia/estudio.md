@@ -2,7 +2,9 @@
 description: 'From topic to finished reel with Morfeo and your AI: your own style, research with sources, a preview of the hook, automatic review and a cover.'
 ---
 
-# From topic to finished reel
+# From topic to finished video
+
+<Pide guia="estudio" />
 
 Morfeo does the full cycle: it researches, writes, shows you the hook, renders, reviews itself and hands you the
 video with its cover and post text. You can do it with your AI (Claude Code or Codex) or by hand in the terminal.
@@ -81,15 +83,33 @@ npx morfeo hoja mi-video --zona
 - **Safe zone**: it warns if a text or fact ends up under the TikTok, Reels or Shorts buttons. `hoja --zona` paints
   those zones in red over the video's frames.
 - **Structure**: hook, pace, questions, ending and whatever is specific to the [formula](./historias).
+- **What is said is seen**: it warns you if the voice says a strong action («explota», «se hunde») and nothing shows it.
+- **Repeated stories**: it compares with your other scripts and warns you if two tell the same thing or open the same way.
 - **Backup hooks**: it suggests leaving three in `hooks` and warns if they repeat the main one's opening.
 - **“Slideshow” risk**: scenes with only the subtitle, pure text or no background. The way out is a
   [setting](./ambientes).
 - **Frames** (once the MP4 exists): nearly black or blocked frames (the camera right up against a screen, a wall or an
   object), flat backgrounds, stretches of more than 3 s where nothing moves, empty strips at the edges (the image doesn't fill
-  the frame), nearly empty shots where the important thing looks small (4.7) and white flashes at cuts between scenes, with the exact scene and second.
+  the frame), nearly empty shots where the important thing looks small and white flashes at cuts between scenes, with the exact scene and second.
 
 Your project includes `gustos.md`: write your channel's style rules there (“always a setting as the background”, “no
 emojis”) and the AI follows them in every video. How to give it your essence: [Your essence: tastes and settings](./esencia).
+
+## Reviewing the structure {#revisar-la-estructura}
+
+```bash
+npx morfeo revisar [id]   # hook and backup hooks, pace, questions, titles and ending
+npx morfeo hoja <id>      # PNG contact sheet in salida/<id>-hoja.png (--desde 8 --hasta 11)
+```
+
+The rules come from measuring short videos that perform well:
+- Nobody opens with a title or logo: the subject is there from the first frame and the voice starts immediately.
+- A hook in second person (“Imagine you…”, “What if your…?”) or with an impossible figure.
+- Something new on screen every 2–4 s (or a cut every 2.5–5 s).
+- A question before revealing the strongest fact.
+- Typical length: 30–65 s.
+
+`render` shows this advice while preparing (it doesn't stop anything); turn it off with `render: {consejos: false}` in the config.
 
 ## What it hands you {#lo-que-te-entrega}
 

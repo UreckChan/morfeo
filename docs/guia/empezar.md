@@ -2,7 +2,9 @@
 description: 'Instala Morfeo y crea tu primer proyecto de videos verticales animados: Node, Python, voces gratis y render en tu computadora.'
 ---
 
-# Instalación
+# Instalación con comandos
+
+<Pide guia="empezar" />
 
 Necesitas **Node.js 22 o más nuevo** ([nodejs.org](https://nodejs.org), versión LTS). Python también, pero el instalador
 te ayuda a conseguirlo.

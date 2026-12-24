@@ -4,6 +4,8 @@ description: 'Scripts with Claude in Morfeo: choose a formula, research every fa
 
 # AI scripts and images
 
+<Pide guia="ia" />
+
 Put your keys in your project's `.env` (copy `.env.example`):
 
 ```bash

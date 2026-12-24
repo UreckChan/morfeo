@@ -2,7 +2,9 @@
 description: 'First-person stories with Morfeo: a cast with one voice per character, people sitting in the minibus, the living room or by the campfire, your phone with chats, calls, photos and cameras, suspense lighting and music, monsters, and series the audience votes on.'
 ---
 
-# First-person stories
+# First person and suspense
+
+<Pide guia="primera-persona" />
 
 “You decide” stories are told through the eyes of whoever lives them: you're on the last minibus of the night,
 alone in your bed, or at the campfire with your friends. You see the people talking, you hold your phone, and the audience votes on what
@@ -44,7 +46,7 @@ export default {
 };
 ```
 
-### Over the shoulder (4.8) {#sobre-el-hombro-4-8}
+### Over the shoulder {#sobre-el-hombro-4-8}
 
 In places without first person (`cocina-rancho`, for example), `plano: 'quien'` puts the camera behind the shoulder of
 the listener and frames the speaker's face. When the speaker changes, the side changes: shot and reverse shot, as
@@ -127,15 +129,15 @@ ambiente: {nombre: 'campamento', figuras: [{monstruo: 'flaco', ancla: 'bosque'},
 
 - Monsters: `flaco`, `sinCara`, `sombra`, `cabezaAnimal`, `chupacabras`, `hombreLobo`, `nahual`, `gateando`
   (`chupacabrasCuatro` is the earlier four-legged one).
-- Standing creatures (4.9): `{erguido: 'cabra'}` puts the head and fur of any species on a two-legged,
+- Standing creatures: `{erguido: 'cabra'}` puts the head and fur of any species on a two-legged,
   hunched body with muscles, claws and animal legs (it isn't the animal recolored). `color` and `ojos` change it.
 - Animals: `perro`, `cuervo`, `venado`, `rata`, `buho`, `cabra`.
 - People: `{persona: {personaje: 'mateo', atuendo: 'policia'}, ancla: 'coche'}`.
 - Where: an `ancla` of the set (plus `desplazar`) or `pos`. `mira: 'tu'` looks at you.
-- **Nothing goes through anything** (4.9): if a figure lands inside a table, the person or someone seated, it moves aside
+- **Nothing goes through anything**: if a figure lands inside a table, the person or someone seated, it moves aside
   on the floor just enough. What you place on top of something (a goat at the window) doesn't collide with it. `choca: false` leaves it
   where you put it.
-- **What the voice says happens** (4.9): if the narration says the creature moved, threw or broke something, you see it on that
+- **What the voice says happens**: if the narration says the creature moved, threw or broke something, you see it on that
   word, with the impact and whatever falls:
 
   | The voice says | What you see |
@@ -178,19 +180,19 @@ shows:
 ## Suspense {#suspenso}
 
 - **Light** per scene: `luz: 'apagon'`, `'parpadeo'`, `'emergencia'` (pulsing red), `'linterna'` (just a circle of
-  light) or `'relampago'`. Each one has a sound. In a 3D place (4.9) they are real lights: they dim the set's lights or make them fail, the
+  light) or `'relampago'`. Each one has a sound. In a 3D place they are real lights: they dim the set's lights or make them fail, the
   flashlight comes from your hand and casts shadows, lightning strikes from the side every few seconds, and the emergency light spins red.
-- **Lighting** (4.9), on the setting or per scene: `iluminacion: 'terror'` (light from below and a cold moonlit rim),
+- **Lighting**, on the setting or per scene: `iluminacion: 'terror'` (light from below and a cold moonlit rim),
   `'dramatica'` (hard light from one side), `'contraluz'` (a rim-lit silhouette), `'noir'` (a single hard spotlight), `'calida'` or
   `'suave'`. It is arranged relative to what the camera is looking at, so every shot is well lit.
-- **Through the window** (4.9.2): the city you see is different in every video (skyscrapers, downtown, neighborhood, harbor or
+- **Through the window**: the city you see is different in every video (skyscrapers, downtown, neighborhood, harbor or
   hills, with windows lighting up, clouds and planes) and shows what the voice says from the word that names it:
   “un incendio” (a fire), “se fue la luz” (the power went out), “fuegos artificiales” (fireworks), “tormenta” (storm), “nieve” (snow), “un ovni” (a UFO), “una explosión” (an explosion),
   “helicóptero” (helicopter), “inundación” (flood), “un monstruo gigante” (a giant monster). Disasters (fire, explosion, helicopter, flood)
   only appear if the sentence says where they happen (“un incendio **en el edificio**”, in the building; “una explosión **en la ciudad**”, in the city): “el
-  juego explotó en ventas” (the game's sales exploded) doesn't set anything on fire (5.1). Whatever the voice brings lasts for that scene and calms down in the
+  juego explotó en ventas” (the game's sales exploded) doesn't set anything on fire. Whatever the voice brings lasts for that scene and calms down in the
   next, unless that one names it too. Keep it for several scenes with `ventana: 'apagon'` (or `false`).
-- **On the screens** (4.9.2): TVs, monitors, laptops and arcade machines each show their own program (games, a match,
+- **On the screens**: TVs, monitors, laptops and arcade machines each show their own program (games, a match,
   news, code, a spreadsheet, a video call…). If the voice talks about a game (“jugaba Tetris”, “el partido”,
   “Call of Duty”, “Mario Kart”), that type of game is shown. Set it with `programa: 'futbol'` (or `false`).
 - **Music:** `music: 'suspenso'` or `'terror'` (a low hum, a quickening heartbeat, strings at the end).

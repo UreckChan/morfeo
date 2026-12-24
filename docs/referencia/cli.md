@@ -4,6 +4,8 @@ description: 'Todos los comandos de Morfeo: nuevo, instalar, estilo, nuevo-video
 
 # Comandos
 
+<Pide guia="cli" />
+
 ```bash
 npx morfeo <comando> [opciones]
 ```
@@ -48,8 +50,9 @@ npx morfeo <comando> [opciones]
 | `render [id...]` | Genera los que faltan, o los que indiques. `--todos` regenera todos, `--gpu` usa la tarjeta de video, `--solo-fallidos` reintenta los que fallaron en el último lote, `--cambiados` rehace solo los videos cuyo guion o componentes cambiaron desde su último render, `--revisar` saca la hoja y revisa cada video al terminar, `--escenas 5-7` solo esas escenas (para corregir una toma) `--capitulo 2` solo ese capítulo, `--continuar` sigue un render cortado, `--2k` y `--4k` dan más píxeles, `--borrador` lo hace con la voz gratis de borrador. `--looks comic,pixel,neon` saca una variante por [look](../guia/looks) (también en `animatica`). `--nivel rapido\|normal\|detallado\|cine\|ultra` y `--niveles` ([niveles](../guia/looks#rapido-o-detallado)); `--muestras 8` las pasadas por cuadro del nivel `ultra`. Las escenas que no cambiaron salen de la caché (`MORFEO_SIN_CACHE=1` la apaga). |
 | `render … --modo <m>` | Solo en esa corrida: `cantidad` (Full HD a 30 fps, sin sombras ni postproceso), `balanceado` o `cine`. `--perfil <nombre>` usa uno de `perfiles` en `morfeo.config.mjs` |
 | `lote <archivo>` | Crea un guion por tema desde `.txt`, `.csv` (`titulo,gancho,cuerpo`), `.json` o `calendario.md`, variando estilo, color y voz. Lo que falte queda entre paréntesis. `--limite 5`, `--rotar-voces`, `--render` (solo los completos) |
+| `resultados <archivo>` | Lee el `.zip` o `.csv` que exporta YouTube Studio y dice qué retiene más en tu canal. Ver [Qué funciona en tu canal](../guia/publicar#resultados) |
 | `mcp-server` | Morfeo como herramientas para tu agente (Claude Code, Codex, Antigravity): buscar piezas, revisar guiones, ver láminas y hojas, renderizar escenas |
-| `revisar [id...]` | Revisa la estructura (gancho, ritmo, preguntas, rótulos, cierre), la voz, la zona segura, el riesgo de "diapositiva" y, si ya está el MP4, cuadros negros, tapados, lisos o quietos. `--sin-cuadros` salta lo último. Ver [Estructura](../guia/mundo#revisar-la-estructura) |
+| `revisar [id...]` | Revisa la estructura (gancho, ritmo, preguntas, rótulos, cierre), la voz, la zona segura, el riesgo de "diapositiva" y, si ya está el MP4, cuadros negros, tapados, lisos o quietos. `--sin-cuadros` salta lo último. Ver [Estructura](../guia/estudio#revisar-la-estructura) |
 | `hoja <id>` | Hoja de contacto PNG para revisar un video de un vistazo. `--desde 8 --hasta 11`, `--cols 5 --filas 3`, `--zona` (zonas que tapan las apps) |
 | `guion "tema"` | Claude escribe un video. `--formula serie` sigue una fórmula; `--investigar` busca cada dato con su fuente. Ver [Guiones](../guia/ia#guiones) |
 | `guion --desde f.txt` | Convierte tu guion en escenas (`--sin-ia`: una escena por frase) |

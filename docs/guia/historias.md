@@ -2,7 +2,9 @@
 description: 'Fórmulas de historia para videos virales (serie interactiva, biografía, construiste, mito…) con bases listas en Morfeo.'
 ---
 
-# Historias, series y fórmulas
+# Fórmulas de historia
+
+<Pide guia="historias" />
 
 Morfeo trae las **fórmulas de historia** medidas en videos de referencia, las **piezas** que cada una necesita
 (teléfono, llamada, votación, globo, cintillos, multitudes, objetos que se arman) y una **base lista** para empezar

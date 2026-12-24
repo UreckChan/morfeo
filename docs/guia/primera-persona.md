@@ -2,7 +2,9 @@
 description: 'Historias en primera persona con Morfeo: reparto con una voz por personaje, gente sentada en la combi, la sala o la fogata, tu teléfono con chats, llamadas, fotos y cámaras, luces y música de suspenso, monstruos y series en las que el público vota.'
 ---
 
-# Historias en primera persona
+# Primera persona y suspenso
+
+<Pide guia="primera-persona" />
 
 Las historias de «tú decides» se cuentan desde los ojos de quien las vive: vas en la última combi de la noche, estás
 solo en tu cama o en la fogata con tus amigos. Ves a la gente que habla, sostienes tu teléfono y el público vota qué
@@ -44,7 +46,7 @@ export default {
 };
 ```
 
-### Sobre el hombro (4.8)
+### Sobre el hombro {#sobre-el-hombro-4-8}
 
 En lugares sin primera persona (la `cocina-rancho`, por ejemplo), `plano: 'quien'` pone la cámara detrás del hombro de
 quien escucha y encuadra la cara de quien habla. Al cambiar de quien habla, cambia el lado: plano y contraplano, como
@@ -127,15 +129,15 @@ ambiente: {nombre: 'campamento', figuras: [{monstruo: 'flaco', ancla: 'bosque'},
 
 - Monstruos: `flaco`, `sinCara`, `sombra`, `cabezaAnimal`, `chupacabras`, `hombreLobo`, `nahual`, `gateando`
   (`chupacabrasCuatro` es el de cuatro patas de antes).
-- Criaturas de pie (4.9): `{erguido: 'cabra'}` pone la cabeza y el pelaje de cualquier especie en un cuerpo de dos
+- Criaturas de pie: `{erguido: 'cabra'}` pone la cabeza y el pelaje de cualquier especie en un cuerpo de dos
   patas, jorobado, con músculo, garras y patas de animal (no es el animal teñido). `color` y `ojos` lo cambian.
 - Animales: `perro`, `cuervo`, `venado`, `rata`, `buho`, `cabra`.
 - Personas: `{persona: {personaje: 'mateo', atuendo: 'policia'}, ancla: 'coche'}`.
 - Dónde: `ancla` del set (más `desplazar`) o `pos`. `mira: 'tu'` te ve.
-- **Nada se atraviesa** (4.9): si una figura cae dentro de una mesa, de la persona o de quien está sentado, se aparta
+- **Nada se atraviesa**: si una figura cae dentro de una mesa, de la persona o de quien está sentado, se aparta
   en el piso lo justo. Lo que pones encima de algo (una chiva en la ventana) no choca con eso. `choca: false` la deja
   donde la pusiste.
-- **Lo que dice la voz, pasa** (4.9): si la narración dice que la criatura movió, aventó o rompió algo, se ve en esa
+- **Lo que dice la voz, pasa**: si la narración dice que la criatura movió, aventó o rompió algo, se ve en esa
   palabra, con su golpe y lo que cae:
 
   | La voz dice | Qué se ve |
@@ -178,19 +180,19 @@ muestra:
 ## Suspenso
 
 - **Luz** por escena: `luz: 'apagon'`, `'parpadeo'`, `'emergencia'` (roja que late), `'linterna'` (solo un círculo de
-  luz) o `'relampago'`. Cada una suena. En un lugar 3D (4.9) son luces de verdad: bajan o hacen fallar las del set, la
+  luz) o `'relampago'`. Cada una suena. En un lugar 3D son luces de verdad: bajan o hacen fallar las del set, la
   linterna sale de tu mano y proyecta sombras, el relámpago ilumina de lado cada pocos segundos y la emergencia gira roja.
-- **Iluminación** (4.9), en el ambiente o por escena: `iluminacion: 'terror'` (luz de abajo y borde frío de luna),
+- **Iluminación**, en el ambiente o por escena: `iluminacion: 'terror'` (luz de abajo y borde frío de luna),
   `'dramatica'` (luz dura de un lado), `'contraluz'` (silueta con borde), `'noir'` (un solo foco duro), `'calida'` o
   `'suave'`. Se arma respecto a lo que mira la cámara, así que cada toma queda bien iluminada.
-- **Por la ventana** (4.9.2): la ciudad que se ve es distinta en cada video (rascacielos, centro, barrio, puerto o
+- **Por la ventana**: la ciudad que se ve es distinta en cada video (rascacielos, centro, barrio, puerto o
   montes, con ventanas que se prenden, nubes y aviones) y muestra lo que dice la voz desde la palabra que lo nombra:
   "un incendio", "se fue la luz", "fuegos artificiales", "tormenta", "nieve", "un ovni", "una explosión",
   "helicóptero", "inundación", "un monstruo gigante". Los desastres (incendio, explosión, helicóptero, inundación)
   solo salen si la frase dice dónde pasan ("un incendio **en el edificio**", "una explosión **en la ciudad**"): "el
-  juego explotó en ventas" no prende nada (5.1). Lo que trae la voz dura esa escena y vuelve a la calma en la
+  juego explotó en ventas" no prende nada. Lo que trae la voz dura esa escena y vuelve a la calma en la
   siguiente, salvo que también lo nombre. Fíjalo para varias escenas con `ventana: 'apagon'` (o `false`).
-- **En las pantallas** (4.9.2): teles, monitores, laptops y maquinitas muestran cada una su programa (juegos, partido,
+- **En las pantallas**: teles, monitores, laptops y maquinitas muestran cada una su programa (juegos, partido,
   noticias, código, hoja de cálculo, videollamada…). Si la voz habla de un juego ("jugaba Tetris", "el partido",
   "Call of Duty", "Mario Kart"), se ve ese tipo de juego. Fíjalo con `programa: 'futbol'` (o `false`).
 - **Música:** `music: 'suspenso'` o `'terror'` (zumbido grave, latido que acelera, cuerdas al final).

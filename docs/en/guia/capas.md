@@ -4,6 +4,8 @@ description: 'All Morfeo layers: text, figures, data cards, phone, call, vote, g
 
 # Layers
 
+<Pide guia="capas" />
+
 A layer is anything that appears on screen. They all share position and
 [animations](./animacion). Each type adds its own fields.
 

@@ -2,7 +2,9 @@
 description: 'Platform levels, powers, transformations and monsters in 3D and 2D with Morfeo: themes, traps, objects and examples to copy.'
 ---
 
-# Levels, powers and transformations
+# Levels, powers and monsters
+
+<Pide guia="niveles-y-poderes" />
 
 For stories about video games, heroes, magic or monsters. Everything exists in 3D and in 2D.
 

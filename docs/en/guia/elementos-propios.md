@@ -2,9 +2,11 @@
 description: '3D places, objects, 2D backgrounds and characters made to measure for each video, kept in a library that works in all your projects. Your AI creates them when Morfeo lacks what the video needs.'
 ---
 
-# Custom elements and library
+# Your own pieces and library
 
-The 109 places, the hundreds of objects, the 20 2D backgrounds and the characters that ship with Morfeo are **the base, not the limit**.
+<Pide guia="elementos-propios" />
+
+The 113 places, the hundreds of objects, the 20 2D backgrounds and the characters that ship with Morfeo are **the base, not the limit**.
 The videos that retain the most have a world made for their topic: the stadium built piece by piece, the prison
 in cutaway, the roundabout from above, the scale with each player's goals. When the topic calls for something the base
 doesn't have, your AI (Claude Code, Codex or another) **creates it** with the kit's pieces, checks it and **saves it in your
@@ -25,11 +27,11 @@ library**. Next time it already exists, in any project.
 | An illustrated background (hallway, map, a classroom in another country) | 2D set | `escenarios` | `fondo: {tipo: 'escenario', nombre}`, `fondos: 'auto'` |
 | Someone in the story (grandparent, child, monster) | 3D character | `personajes3d` | `persona: 'nombre'`, `gente: [{personaje}]` |
 | Your own chart or panel | layer | `componentes` | `{tipo: 'componente', nombre}` |
-| A profession or wardrobe (lifeguard, retro astronaut) | clothing recipe (3.0) | `atuendos` | `persona: {atuendo: 'nombre'}` |
-| A movement (bicycle kick, somersault) | action (3.0) | `animaciones` | `accion: 'nombre'` |
-| A title with another design (graffiti, blackboard) | title (3.0) | `rotulos` | `rotuloEstilo: 'nombre'` |
-| Clothing, accessory or body part (Viking helmet, tattoo, tail) | garment (3.0.2) | `prendas` | in its slot or `extras` |
-| An animal that isn't included (axolotl, griffin) | species (3.0.2) | `especies` | `persona: {especie}` |
+| A profession or wardrobe (lifeguard, retro astronaut) | clothing recipe | `atuendos` | `persona: {atuendo: 'nombre'}` |
+| A movement (bicycle kick, somersault) | action | `animaciones` | `accion: 'nombre'` |
+| A title with another design (graffiti, blackboard) | title | `rotulos` | `rotuloEstilo: 'nombre'` |
+| Clothing, accessory or body part (Viking helmet, tattoo, tail) | garment | `prendas` | in its slot or `extras` |
+| An animal that isn't included (axolotl, griffin) | species | `especies` | `persona: {especie}` |
 
 ```js
 // morfeo.config.mjs

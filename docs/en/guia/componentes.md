@@ -2,7 +2,9 @@
 description: 'Custom React components for Morfeo: tailor-made scenes in 2D (SVG) or 3D (Three.js) that react to the voice.'
 ---
 
-# Custom components
+# React components
+
+<Pide guia="componentes" />
 
 When something doesn't fit into layers, write it in React. In `morfeo.config.mjs`:
 

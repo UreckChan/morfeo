@@ -2,7 +2,9 @@
 description: 'Series, HUD and characters in Morfeo: persistent counters, characters with poses, and chapters.'
 ---
 
-# Series, HUD and characters
+# Series in episodes
+
+<Pide guia="series" />
 
 Everything you need for series with a character and chapters (“Day 30”, “what does Neto do? Comment!”) and for interactive
 stories. It looks best with the `serie` style, but works in any of them.

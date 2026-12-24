@@ -4,6 +4,8 @@ description: 'Que se vea pasar lo que dice la voz: partidos en vivo en cualquier
 
 # Que se vea pasar
 
+<Pide guia="en-accion" />
+
 Cuando la voz dice "gol", se tiene que ver el gol. Cuando dice "el chef prepara la comida", se tiene que ver al chef
 cocinando. Morfeo lo pone solo: lee lo que dice cada escena y arma la acción para que caiga justo en esa palabra.
 
@@ -64,7 +66,7 @@ jugadas: {
 },
 ```
 
-### Cómo se graba un partido (7.4) {#como-se-graba-un-partido}
+### Cómo se graba un partido {#como-se-graba-un-partido}
 
 En las escenas sin `jugada` el partido sigue en vivo y la cámara persigue a quien lleva la bola. Alterna las vistas para que dos escenas seguidas no se parezcan:
 
@@ -238,14 +240,3 @@ Para videos que el espectador juega con el video en pausa (como los de "solo el 
   palabra; `unidad`; `menosGana: true` para tiempos (gana el menor).
 - `stats`: la tarjeta con barras que se llenan (`titulo`, `stats: [{nombre, valor, color}]`, `max`, que vale 100 si
   no lo pones).
-
-## Piezas nuevas
-
-- `pila_dinero`: una moneda que se duplica hasta torres de fajos, con billetes cayendo (`ritmo`, `max`).
-- `mano`: mano abierta; con `rayos: true` la piel se vuelve transparente y los huesos brillan; `cerrar: 'bucle'` la
-  abre y la cierra; `resaltar` (un dedo, 0 a 4, o `'muneca'`).
-
-```js
-{say: 'Si ahorras un peso que se duplica cada día…', ambiente: 'estudio', objeto: 'pila_dinero'}
-{say: 'Así se ven los huesos de tu mano.', ambiente: 'estudio', objeto: {forma: 'mano', opciones: {rayos: true}}}
-```

@@ -2,7 +2,9 @@
 description: 'Series, HUD y personajes en Morfeo: contadores que persisten, personajes con poses y capítulos.'
 ---
 
-# Series, HUD y personajes
+# Series por capítulos
+
+<Pide guia="series" />
 
 Todo lo que necesitas para series con personaje y capítulos ("Día 30", "¿qué hace Neto? ¡comenta!") y para historias
 interactivas. Se ve mejor con el estilo `serie`, pero funciona en cualquiera.

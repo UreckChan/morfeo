@@ -2,7 +2,9 @@
 description: 'Publish every day with Morfeo: a topic calendar that never repeats, multi-part series, and a carousel with a thread taken from each video.'
 ---
 
-# Publishing every day
+# Many videos and results
+
+<Pide guia="publicar" />
 
 Making a video is already fast; the hard part is knowing what to make tomorrow and getting more out of each one. Three commands
 help with that.
@@ -51,3 +53,31 @@ From the rendered video it takes:
   `--formato 9:16` for TikTok's photo mode or Stories.
 - **A thread** in `salida/<título> (hilo).txt`: the hook, the rest of the script in numbered posts of up to 270 characters
   (1/5, 2/5…), the ending and the sources. Ready for X or Threads.
+
+## A batch from a list {#lote}
+
+```bash
+npx morfeo lote temas.csv
+npx morfeo lote temas.csv --render
+```
+
+It reads a `.txt` (one topic per line), a `.csv` with `titulo,gancho,cuerpo`, a `.json` or your `calendario.md`, and creates one
+script per topic, varying style, color and voice. Whatever is missing stays in parentheses for you or your AI to write;
+`--render` only makes the complete ones.
+
+Treat them as drafts: YouTube reviews the whole channel, and many nearly identical videos count against it. `npx morfeo revisar`
+warns you if two of them tell the same story or open the same way.
+
+## What works on your channel {#resultados}
+
+```bash
+npx morfeo resultados "Contenido.zip"
+```
+
+1. In YouTube Studio, go to **Analytics → Advanced mode → Content**.
+2. Add the **Average percentage viewed** metric.
+3. Download the file (`.zip` or `.csv`) and pass it to the command.
+
+Morfeo matches each video with its script by title and tells you which hooks, lengths, formulas, places and styles hold viewers
+best. It saves this in `resultados.json`, and `morfeo ideas` and `morfeo guion` use it from there. Everything happens on your
+computer: it doesn't connect to your account.

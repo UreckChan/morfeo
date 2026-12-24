@@ -1,8 +1,43 @@
 ---
-description: 'Textos en Morfeo 3.0: 50 tipografías que se bajan solas, 15 rótulos nuevos, rótulos propios, subtítulos nuevos, grado de color, dirección de arte por video y paisajes nuevos.'
+description: 'Textos en Morfeo: rótulos, subtítulos, 50 tipografías que se bajan solas, grado de color y cómo hacer que cada video se vea distinto.'
 ---
 
-# Textos, color y variedad
+# Textos y color
+
+<Pide guia="textos" />
+
+## Texto en dos niveles
+
+- **Subtítulo** chico arriba (tipo `seleccion` en documental, ilustrado, historia y mesa). `claves: ['palabra']` en la
+  escena elige la palabra resaltada.
+- **Rótulo**: 2–4 palabras grandes que resumen el momento: `rotulo: '¿CUÁNTO *SUBIÓ*?'`, `rotuloEn: 'palabra'`.
+- **Serie**: `serie: 'MI SERIE · PARTE 5'` en el video pone una pastilla fija arriba.
+- **Cabecera**: `cabecera: 'El control *más vendido* de la historia'` en el video deja el título-gancho fijo
+  arriba todo el video, con la palabra entre asteriscos en caja de color (`{texto, color, tam, y}` para ajustarla;
+  `cabecera: false` en una escena la quita ahí; no sale en el cierre).
+
+### Estilos de rótulo
+
+| `rotuloEstilo` | Cómo se ve | Opciones |
+|---|---|---|
+| `normal` / `contorno` | Grande al centro; con contorno, blanco con borde oscuro | `rotuloInclinar` |
+| `pastilla` | Caja oscura inclinada: "¡CUIDADO!" | `rotuloInclinar` |
+| `sello` | Sello de goma inclinado con tinta gastada que cae de golpe (y suena): "¡SIN LUZ!" | `rotuloColor` (rojo por defecto), `rotuloInclinar`, `rotuloY` |
+| `paso` | Titular arriba a la izquierda con la clave en color e insignia numerada | `rotuloPaso: 3`, `rotuloColor` |
+| `pixel` | Letra de videojuego en una caja de color; las letras salen una por una | `rotuloColor: 'verde'` (bien) o `'rojo'` (mal) |
+| `placa` | Placa de fecha de documental: marco dorado, fondo oscuro y letras de oro con un brillo que las cruza al entrar. `' / '` parte renglones: `'13 DE AGOSTO / DE 1971'` | `rotuloPie` (texto chico abajo), `rotuloColor` (el dorado), `rotuloY` |
+
+`rotuloColor` acepta `rojo`, `verde`, `azul`, `amarillo`, `naranja`, `gris`, `negro`, `morado` o cualquier color CSS.
+
+```js
+{say: 'Y el portón se fue rodando por la calle.', rotulo: '¡SE FUE RODANDO!', rotuloEstilo: 'sello', rotuloEn: 'rodando'}
+{say: 'Primero, un sensor bajo el pavimento.', rotulo: 'UN *SENSOR* BAJO TIERRA', rotuloEstilo: 'paso', rotuloPaso: 1}
+{say: 'Diez años después, duerme mejor.', rotulo: 'RESULTADO', rotuloEstilo: 'pixel', rotuloColor: 'verde'}
+{say: 'Todo empezó en mil ochocientos noventa y ocho.', show: 'Todo empezó en 1898.', rotulo: '1898', rotuloEstilo: 'placa', rotuloPie: 'LA HABANA'}
+```
+
+Con subtítulo `palabra` o `pop`, `tema: {subtitulos: {coloresClave: ['#FF3B30', '#FF9F0A', '#FFD60A', '#34C759']}}`
+pinta cada palabra clave del siguiente color de la lista.
 
 ## Tipografías
 
@@ -30,9 +65,9 @@ estilos: {mio: {base: 'documental', fuentes: {titulo: 'Bebas Neue', texto: 'Nuni
 
 Una letra tuya: `fuentes: {'MiLetra': './fuentes/MiLetra.ttf'}` en el config.
 
-## Rótulos nuevos
+## Más rótulos {#rotulos-nuevos}
 
-<figure><img src="/img/rotulos-3.jpg" alt="Los 15 rótulos nuevos" loading="lazy" style="width:100%;border-radius:12px"><figcaption>Los 15 rótulos de 3.0, cada uno con otra tipografía</figcaption></figure>
+<figure><img src="/img/rotulos-3.jpg" alt="15 estilos de rótulo" loading="lazy" style="width:100%;border-radius:12px"><figcaption>15 de los rótulos, cada uno con otra tipografía</figcaption></figure>
 
 `rotuloEstilo`: `tarjeta` (cifra grande con subtítulo), `etiqueta` (pastilla de color), `cinta` (de precaución),
 `neon`, `sticker`, `marcador` (resaltador), `periodico` (primera plana), `cine` (franjas negras), `maquina` (letra por
@@ -40,7 +75,7 @@ letra), `glitch`, `comic`, `precio`, `recuadro`, `degradado` y `subrayado`. Todo
 `rotuloColor2`, `rotuloY`, `rotuloTam` y `rotuloFuente`; `tarjeta`, `etiqueta`, `periodico` y `cine` llevan segunda
 línea con `rotuloPie`.
 
-Desde 3.3 también: `kicker` (etiqueta chica «• ASÍ» con `rotuloPie` y título grande arriba a la izquierda, como en
+También: `kicker` (etiqueta chica «• ASÍ» con `rotuloPie` y título grande arriba a la izquierda, como en
 las reseñas de tecnología) y `onomatopeya` («¡PLAF!», «¡POP!»: letras que caen una tras otra, líneas de acción, golpe
 de cámara y sonido). Cada rótulo trae su sonido (un sello golpea, una máquina teclea).
 
@@ -54,7 +89,7 @@ rotulos: {grafiti: './rotulos/Grafiti.tsx'},
 {say: '…', rotulo: 'Barrio', rotuloEstilo: 'grafiti'}
 ```
 
-## Subtítulos nuevos
+## Más subtítulos {#subtitulos-nuevos}
 
 En el `tema` del estilo (`subtitulos: {tipo}`): `cine` (abajo, en franja oscura), `llenado` (cada palabra se llena de
 color al decirla), `resaltador` (un marcador pasa detrás), `neon` y `maquina`.
@@ -69,68 +104,3 @@ color al decirla), `resaltador` (un marcador pasa detrás), `neon` y `maquina`.
   en el video o en una escena. Sin decir, Morfeo elige uno por video; `direccion: false` lo apaga.
 - **Aviso**: `npx morfeo revisar <id>` (y `render`) te dice si un video se parece demasiado a los últimos que hiciste
   (mismo lugar, estilo de personaje, rótulos y color) y qué cambiar.
-
-## Paisajes
-
-<figure><img src="/img/paisajes-3.jpg" alt="Los 14 paisajes" loading="lazy" style="width:60%;border-radius:12px"><figcaption>Los 14 paisajes: los de antes con más detalle y los nuevos cañón, volcán, río, pradera, selva y cascada</figcaption></figure>
-
-Terreno con relieve fractal y crestas, roca en las pendientes, nieve con borde irregular, cielo en degradado con sol,
-agua turquesa en la orilla y azul en lo hondo, y rocas, arbustos, pasto y flores que cambian de lugar en cada video.
-Nuevos: `canon`, `volcan`, `rio`, `pradera`, `selva` y `cascada` (también los elige `ambiente: 'auto'`).
-
-## 2D con acabado
-
-Los estilos 2D llevan luz suave y viñeta, y algunos papel o grano (`acabado: 'luz' | 'papel' | 'grano' | 'ninguno'`).
-Las caricaturas tienen sombra y brillo como en animación.
-
-## Objetos nuevos, usados o rotos
-
-```js
-{say: 'Así quedó la tele.', objeto: {forma: 'tele', estado: 'roto'}}
-{say: 'Y el celular se cayó.', objeto: {forma: 'celular', romper: {en: 'cayó', tipo: 'estrellar'}}}
-```
-
-Estados: `nuevo`, `usado`, `gastado`, `sucio`, `oxidado`, `quemado`, `maltratado`, `roto`, `destrozado`. Golpes:
-`estrellar`, `romper`, `aplastar`, `choque`, `explotar`, `caer`, `quemar` (con pedazos, chispas, humo y su sonido).
-Sirve con cualquier objeto: piezas de Morfeo, modelos de la biblioteca, tus piezas y, en tus mundos, envolviendo lo que
-sea con `<Desgaste>` (un coche que choca, una pantalla que se estrella).
-
-## Por dentro
-
-<figure><img src="/img/adentro-3.jpg" alt="Objetos abiertos con una pieza resaltada" loading="lazy" style="width:100%;border-radius:12px"><figcaption>Cartucho, consola, control, celular, tele, carro, casa, un reloj con piezas propias y un cohete que se despieza</figcaption></figure>
-
-Cuando la voz dice qué hay dentro de algo, el objeto se abre y la pieza que se nombra brilla, se acerca y lleva su
-etiqueta:
-
-```js
-{say: 'Dentro de cada cartucho va una pila de reloj.', objeto: {forma: 'cartucho'}}   // se abre solo
-{say: 'El motor del carro.', objeto: {forma: 'carro', adentro: {resaltar: 'motor'}}}
-{say: 'La soldadura del chip.', objeto: {forma: 'consola', adentro: {modo: 'rayos', resaltar: 'soldadura'}}}
-```
-
-Si la voz dice "dentro", "adentro" o "componentes", se abre solo y resalta la pieza que nombra (`adentro: false` lo
-apaga). Modos: `abrir` (la carcasa se levanta; por defecto), `rayos` (queda transparente) y `despiece` (las piezas se
-separan). También: `en` (cuándo se abre), `resaltarEn` (por defecto, cuando la voz nombra la pieza), `etiqueta`
-(texto o `false`) y `color`.
-
-| Objeto | Piezas |
-|---|---|
-| `cartucho` | placa, juego (chip), memoria (la partida), pila, controlador, reloj, contactos, capacitor |
-| `consola` | placa, procesador, grafica, soldadura, disipador, ventilador, fuente, disco, lector, memoria |
-| `control` | placa, procesador, palancas, botones, vibracion, pilas, gatillos |
-| `celular`, `tableta` | bateria, placa, procesador, memoria, camara, bocina, conector, vibracion |
-| `tele`, `monitor` | panel, luces (LED), placa, procesador, fuente, bocinas |
-| `carro` | motor, bateria, radiador, transmision, flecha, tanque, escape, frenos, amortiguadores, llantas, asientos, volante, chasis |
-| `casa` | cimientos, castillos, varillas, muros (ladrillos), losa, tuberia, cables, piso |
-
-Acepta sinónimos ("batería", "ladrillos", "cableado"). Cualquier otro objeto se despieza solo, o arma su interior con
-las piezas 3D de Morfeo:
-
-```js
-objeto: {forma: 'reloj', adentro: {
-	piezas: [{nombre: 'engrane', forma: 'engrane', pos: [0, 0, 0], escala: 0.35}, {nombre: 'resorte', forma: 'resorte', pos: [0.4, -0.3, 0], escala: 0.2}],
-	resaltar: 'engrane',
-}}
-```
-
-Funciona igual en las capas `modelo`.

@@ -4,6 +4,8 @@ description: 'Seeing what the voice says happen: live matches in any sport (12 v
 
 # Seeing it happen
 
+<Pide guia="en-accion" />
+
 When the voice says “goal”, you have to see the goal. When it says “the chef prepares the food”, you have to see the chef
 cooking. Morfeo does it on its own: it reads what each scene says and sets up the action so it lands right on that word.
 
@@ -64,7 +66,7 @@ jugadas: {
 },
 ```
 
-### How a match is filmed (7.4) {#como-se-graba-un-partido}
+### How a match is filmed {#como-se-graba-un-partido}
 
 In scenes without `jugada` the match goes on live and the camera follows whoever has the ball. Alternate the views so two scenes in a row don't look alike:
 
@@ -238,14 +240,3 @@ For videos the viewer plays with the video paused (like the “only 3% can find 
   word; `unidad`; `menosGana: true` for times (the lowest wins).
 - `stats`: the card with bars that fill up (`titulo`, `stats: [{nombre, valor, color}]`, `max`, which is 100 if
   you don't set it).
-
-## New pieces {#piezas-nuevas}
-
-- `pila_dinero`: a coin that doubles until it becomes towers of cash, with falling bills (`ritmo`, `max`).
-- `mano`: an open hand; with `rayos: true` the skin turns transparent and the bones glow; `cerrar: 'bucle'`
-  opens and closes it; `resaltar` (a finger, 0 to 4, or `'muneca'`).
-
-```js
-{say: 'Si ahorras un peso que se duplica cada día…', ambiente: 'estudio', objeto: 'pila_dinero'}
-{say: 'Así se ven los huesos de tu mano.', ambiente: 'estudio', objeto: {forma: 'mano', opciones: {rayos: true}}}
-```

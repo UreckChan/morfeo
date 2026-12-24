@@ -4,6 +4,8 @@ description: 'All Morfeo commands: nuevo, instalar, estilo, nuevo-video, guion, 
 
 # Commands
 
+<Pide guia="cli" />
+
 ```bash
 npx morfeo <comando> [opciones]
 ```
@@ -48,8 +50,9 @@ npx morfeo <comando> [opciones]
 | `render [id...]` | Generates the missing ones, or the ones you name. `--todos` regenerates them all, `--gpu` uses the graphics card, `--solo-fallidos` retries the ones that failed in the last batch, `--cambiados` redoes only the videos whose script or components changed since their last render, `--revisar` outputs the sheet and reviews each video when done, `--escenas 5-7` only those scenes (to fix a shot), `--capitulo 2` only that chapter, `--continuar` resumes an interrupted render, `--2k` and `--4k` give more pixels, `--borrador` does it with the free draft voice. `--looks comic,pixel,neon` outputs one variant per [look](../guia/looks) (also in `animatica`). `--nivel rapido\|normal\|detallado\|cine\|ultra` and `--niveles` ([levels](../guia/looks#rapido-o-detallado)); `--muestras 8` the passes per frame at the `ultra` level. Scenes that didn't change come from the cache (`MORFEO_SIN_CACHE=1` turns it off). |
 | `render … --modo <m>` | For that run only: `cantidad` (Full HD at 30 fps, no shadows or post-processing), `balanceado` or `cine`. `--perfil <nombre>` uses one of the `perfiles` in `morfeo.config.mjs` |
 | `lote <archivo>` | Creates one script per topic from `.txt`, `.csv` (`titulo,gancho,cuerpo`), `.json` or `calendario.md`, varying style, color and voice. Whatever is missing is left in parentheses. `--limite 5`, `--rotar-voces`, `--render` (only the complete ones) |
+| `resultados <archivo>` | Reads the `.zip` or `.csv` that YouTube Studio exports and tells you what holds viewers best on your channel. See [What works on your channel](../guia/publicar#resultados) |
 | `mcp-server` | Morfeo as tools for your agent (Claude Code, Codex, Antigravity): search pieces, review scripts, view sheets, render scenes |
-| `revisar [id...]` | Reviews the structure (hook, pace, questions, titles, ending), the voice, the safe zone, the “slideshow” risk and, if the MP4 exists, black, blocked, flat or still frames. `--sin-cuadros` skips the latter. See [Structure](../guia/mundo#revisar-la-estructura) |
+| `revisar [id...]` | Reviews the structure (hook, pace, questions, titles, ending), the voice, the safe zone, the “slideshow” risk and, if the MP4 exists, black, blocked, flat or still frames. `--sin-cuadros` skips the latter. See [Structure](../guia/estudio#revisar-la-estructura) |
 | `hoja <id>` | PNG contact sheet to review a video at a glance. `--desde 8 --hasta 11`, `--cols 5 --filas 3`, `--zona` (areas covered by the apps) |
 | `guion "tema"` | Claude writes a video. `--formula serie` follows a formula; `--investigar` looks up each fact with its source. See [Scripts](../guia/ia#guiones) |
 | `guion --desde f.txt` | Turns your script into scenes (`--sin-ia`: one scene per sentence) |

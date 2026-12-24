@@ -2,7 +2,9 @@
 description: 'Niveles de plataformas, poderes, transformaciones y monstruos en 3D y 2D con Morfeo: temas, trampas, objetos y ejemplos para copiar.'
 ---
 
-# Niveles, poderes y transformaciones
+# Niveles, poderes y monstruos
+
+<Pide guia="niveles-y-poderes" />
 
 Para historias de videojuegos, héroes, magia o monstruos. Todo existe en 3D y en 2D.
 

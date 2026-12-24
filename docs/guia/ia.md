@@ -4,6 +4,8 @@ description: 'Guiones con Claude en Morfeo: elige una fórmula, investiga cada d
 
 # Guiones e imágenes con IA
 
+<Pide guia="ia" />
+
 Pon tus claves en el `.env` de tu proyecto (copia `.env.example`):
 
 ```bash

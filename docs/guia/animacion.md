@@ -4,6 +4,8 @@ description: 'Animaciones y cámara en Morfeo: entradas, salidas, curvas, movimi
 
 # Animación y cámara
 
+<Pide guia="animacion" />
+
 Esta página lista lo que existe. Cuándo usar cada cosa (tiempos, curvas, escalonado, ritmo de cámara) está en la
 skill [`morfeo-animacion`](./skills), que tu IA lee sola.
 
@@ -98,4 +100,8 @@ El fondo se mueve a la mitad de velocidad, lo que da profundidad.
 
 ## Transiciones
 
-`transicion` por escena, o la del estilo: `corte`, `fundido`, `deslizar` o `zoom`.
+`transicion` por escena, o la del estilo: `corte`, `fundido`, `deslizar`, `zoom`, `barrido`, `empuje`, `mascara` o `destello`.
+
+### Curva y acabado {#transiciones-y-acabado}
+
+En el tema: `movimiento: {curva: 'resorte' | 'seca' | 'suave'}` y `post: {tinte, luz, desenfoqueBordes}` para un acabado de cine.

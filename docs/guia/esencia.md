@@ -2,7 +2,9 @@
 description: 'Dale tu esencia a los videos de Morfeo: gustos.md con tus reglas, tu estilo, tus voces, tu ritmo y tus formatos, para que cada canal suene y se vea distinto.'
 ---
 
-# Tu esencia: gustos y configuración
+# La esencia de tu canal
+
+<Pide guia="esencia" />
 
 Morfeo trae guías de oficio para tu IA ([skills](./skills)), pero dos canales hechos con Morfeo no tienen por qué
 parecerse. Lo que hace tuyos los videos vive en tres lugares de tu proyecto:

@@ -2,7 +2,9 @@
 description: 'Publicar todos los días con Morfeo: calendario de temas que no se repiten, series de varias partes y un carrusel con hilo sacados de cada video.'
 ---
 
-# Publicar todos los días
+# Muchos videos y resultados
+
+<Pide guia="publicar" />
 
 Hacer un video ya es rápido; lo difícil es saber qué hacer mañana y sacarle más provecho a cada uno. Tres comandos
 ayudan con eso.
@@ -51,3 +53,31 @@ Del video ya renderizado saca:
   `--formato 9:16` para el modo foto de TikTok o Stories.
 - **Hilo** en `salida/<título> (hilo).txt`: el gancho, el resto del guion en publicaciones de hasta 270 caracteres
   numeradas (1/5, 2/5…), el cierre y las fuentes. Listo para X o Threads.
+
+## Un lote desde una lista {#lote}
+
+```bash
+npx morfeo lote temas.csv
+npx morfeo lote temas.csv --render
+```
+
+Lee un `.txt` (un tema por renglón), un `.csv` con `titulo,gancho,cuerpo`, un `.json` o tu `calendario.md` y crea un guion por
+tema, variando estilo, color y voz. Lo que falte queda entre paréntesis para que lo escribas tú o tu IA; `--render` solo hace
+los que están completos.
+
+Tómalos como borradores: YouTube revisa el canal completo, y muchos videos casi iguales le restan. `npx morfeo revisar` avisa si
+dos cuentan la misma historia o abren igual.
+
+## Qué funciona en tu canal {#resultados}
+
+```bash
+npx morfeo resultados "Contenido.zip"
+```
+
+1. En YouTube Studio entra a **Analytics → Modo avanzado → Contenido**.
+2. Agrega la métrica **Porcentaje promedio visto**.
+3. Descarga el archivo (`.zip` o `.csv`) y pásaselo al comando.
+
+Morfeo une cada video con su guion por el título y te dice qué ganchos, duraciones, fórmulas, lugares y estilos retienen más. Lo
+guarda en `resultados.json`, y desde ahí lo usan `morfeo ideas` y `morfeo guion`. Todo pasa en tu computadora: no se conecta a
+tu cuenta.

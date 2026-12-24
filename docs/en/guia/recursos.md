@@ -4,6 +4,8 @@ description: '2D and 3D objects without drawing: type "tubería" (pipe) or "pizz
 
 # 2D and 3D objects
 
+<Pide guia="recursos" />
+
 You don't need to draw anything to illustrate a video. Use, in this order:
 
 1. **Library resources**: thousands of 2D and 3D objects found by word, in Spanish.
@@ -126,7 +128,7 @@ and `esfera` (these five form piles with `cantidad` and `crecer`).
 
 ### 251 life-size pieces {#_251-piezas-a-tamano-real}
 
-Since 7.0 there is a catalog made in code, each piece with its 3D and 2D version and its real-life size:
+There is a catalog made in code, each piece with its 3D and 2D version and its real-life size:
 
 | Theme | Examples |
 |---|---|
@@ -170,3 +172,26 @@ For videos about plumbing, building work or “how it works inside”:
 | `suelo` | `capas: [[color, alto], ...]`: ground cutaway (grass, soil, rock) |
 
 For complete Blender scenes, see [3D](./3d).
+
+## Money and hand {#piezas-nuevas}
+
+- `pila_dinero`: a coin that doubles until it becomes towers of cash, with falling bills (`ritmo`, `max`).
+- `mano`: an open hand; with `rayos: true` the skin turns transparent and the bones glow; `cerrar: 'bucle'`
+  opens and closes it; `resaltar` (a finger, 0 to 4, or `'muneca'`).
+
+```js
+{say: 'Si ahorras un peso que se duplica cada día…', ambiente: 'estudio', objeto: 'pila_dinero'}
+{say: 'Así se ven los huesos de tu mano.', ambiente: 'estudio', objeto: {forma: 'mano', opciones: {rayos: true}}}
+```
+
+## Worn or broken objects {#objetos-nuevos-usados-o-rotos}
+
+```js
+{say: 'Así quedó la tele.', objeto: {forma: 'tele', estado: 'roto'}}
+{say: 'Y el celular se cayó.', objeto: {forma: 'celular', romper: {en: 'cayó', tipo: 'estrellar'}}}
+```
+
+States: `nuevo`, `usado`, `gastado`, `sucio`, `oxidado`, `quemado`, `maltratado`, `roto`, `destrozado`. Hits:
+`estrellar`, `romper`, `aplastar`, `choque`, `explotar`, `caer`, `quemar` (with fragments, sparks, smoke and their sound).
+It works with any object: Morfeo's pieces, library models, your own pieces and, in your worlds, by wrapping anything
+in `<Desgaste>` (a car that crashes, a screen that shatters).
