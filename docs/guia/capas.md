@@ -22,6 +22,37 @@ El lienzo mide **1080 × 1920**. `x` e `y` son el centro de la capa (por defecto
 Las apps tapan arriba (~200 px), abajo (~370 px) y la columna derecha (~160 px). Deja ahí solo lo que puede taparse.
 :::
 
+## Una escena dibujada completa: `escena2d` {#escena2d}
+
+Una sola capa llena la pantalla con una escena en 2D: el lugar con sus muebles, quién sale, qué hace y en qué palabra. No hace
+falta programar nada.
+
+```js
+{say: 'De pronto la consola se prendió sola.', capas: [{
+  tipo: 'escena2d', lugar: 'sala', noche: true, cosas: ['lampara', 'tele'],
+  personajes: [
+    {quien: 'consola', antes: 'duerme', gesto: 'susto', hace: 'salta', en: 'prendió'},
+    {quien: 'nina', gesto: 'risa'},
+  ],
+  globo: {de: 2, texto: '¿Qué?', en: 'sola'},
+}]}
+```
+
+<figure><img src="/img/escena2d.jpg" alt="Cuatro tomas de un video hecho con la capa escena2d" loading="lazy" style="border-radius:12px"><figcaption>Tomas del video que crea <code>morfeo nuevo-video mi-video --look 2d</code></figcaption></figure>
+
+| Campo | Opciones |
+|---|---|
+| `lugar` | `sala`, `cuarto`, `cocina`, `escuela`, `oficina`, `tienda`, `campo`, `parque`, `calle`, `playa`, `espacio`, `escenario`, `rayos` |
+| `personajes` | De 1 a 4. `quien`: `nino`, `nina`, `mama`, `papa`, `abuela`, `abuelo`, `caja`, `consola`, `control`, `tele`, `celular`, `computadora`, `foco`, `libro`, `moneda`, `pelota`, `planeta`, `corazon`, `estrella`, `taza`, `casa`, `coche`, `fantasma`, `robot` |
+| `hace` | `salta`, `camina`, `corre`, `baila`, `tiembla`, `celebra`, `senala`, `cae`, `crece`, `entra`, `huye`, `quieto` |
+| `gesto`, `antes` | `feliz`, `risa`, `susto`, `pena`, `enojo`, `duerme`. `antes` es la cara que tiene hasta que llega su palabra |
+| `en` | La palabra de la voz (o el segundo) en que actúa |
+| `cosas` | Muebles y detalles: `lampara`, `sillon`, `mesa`, `planta`, `librero`, `cama`, `refri`, `ventana`, `reloj`, `pizarron`… |
+| `cartel`, `globo` | Un letrero grande, o lo que dice un personaje (`de: 2` = el segundo) |
+| `noche`, `muro`, `patron`, `rayos`, `efecto`, `camara` | De noche, color y dibujo de la pared, rayos de fondo, `impacto` o `confeti`, y cómo se mueve la cámara |
+
+La lista completa: `npx morfeo capacidades escena2d`.
+
 ## Imagen y video
 
 | Tipo | Campos |

@@ -22,6 +22,37 @@ The canvas measures **1080 × 1920**. `x` and `y` are the center of the layer (b
 The apps cover the top (~200 px), the bottom (~370 px) and the right column (~160 px). Only leave there what can be covered.
 :::
 
+## A complete drawn scene: `escena2d` {#escena2d}
+
+A single layer fills the screen with a 2D scene: the place with its furniture, who appears, what they do and on which word. No
+coding needed.
+
+```js
+{say: 'De pronto la consola se prendió sola.', capas: [{
+  tipo: 'escena2d', lugar: 'sala', noche: true, cosas: ['lampara', 'tele'],
+  personajes: [
+    {quien: 'consola', antes: 'duerme', gesto: 'susto', hace: 'salta', en: 'prendió'},
+    {quien: 'nina', gesto: 'risa'},
+  ],
+  globo: {de: 2, texto: '¿Qué?', en: 'sola'},
+}]}
+```
+
+<figure><img src="/img/escena2d.jpg" alt="Four shots from a video made with the escena2d layer" loading="lazy" style="border-radius:12px"><figcaption>Shots from the video that <code>morfeo nuevo-video my-video --look 2d</code> creates</figcaption></figure>
+
+| Field | Options |
+|---|---|
+| `lugar` (place) | `sala`, `cuarto`, `cocina`, `escuela`, `oficina`, `tienda`, `campo`, `parque`, `calle`, `playa`, `espacio`, `escenario`, `rayos` |
+| `personajes` (characters) | From 1 to 4. `quien` (who): `nino`, `nina`, `mama`, `papa`, `abuela`, `abuelo`, `caja`, `consola`, `control`, `tele`, `celular`, `computadora`, `foco`, `libro`, `moneda`, `pelota`, `planeta`, `corazon`, `estrella`, `taza`, `casa`, `coche`, `fantasma`, `robot` |
+| `hace` (what they do) | `salta`, `camina`, `corre`, `baila`, `tiembla`, `celebra`, `senala`, `cae`, `crece`, `entra`, `huye`, `quieto` |
+| `gesto`, `antes` (face) | `feliz`, `risa`, `susto`, `pena`, `enojo`, `duerme`. `antes` is the face they have until their word arrives |
+| `en` | The spoken word (or the second) when they act |
+| `cosas` (things) | Furniture and details: `lampara`, `sillon`, `mesa`, `planta`, `librero`, `cama`, `refri`, `ventana`, `reloj`, `pizarron`… |
+| `cartel`, `globo` | A big sign, or what a character says (`de: 2` = the second one) |
+| `noche`, `muro`, `patron`, `rayos`, `efecto`, `camara` | Night, wall color and pattern, background rays, `impacto` or `confeti`, and how the camera moves |
+
+The full list: `npx morfeo capacidades escena2d`.
+
 ## Image and video {#imagen-y-video}
 
 | Type | Fields |

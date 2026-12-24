@@ -281,6 +281,8 @@ body measurements it receives).
 
 ## In 2D {#en-2d}
 
+For a complete drawn shot, with a place and several characters that act, use the [`escena2d`](./capas#escena2d) layer.
+
 The cartoon uses the same recipes and pieces:
 
 ```js

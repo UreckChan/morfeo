@@ -50,7 +50,8 @@ npx morfeo plantilla nueva lugar faro
 ```
 
 It creates the file, registers it in `morfeo.config.mjs` and leaves it working: you swap the drawing for your story's. The types
-are `escena`, `lugar`, `pieza`, `sistema`, `escenario`, `pantalla`, `rotulo`, `prenda`, `personaje`, `especie` and `atuendo`.
+are `escena`, `lugar`, `pieza`, `sistema`, `escenario`, `pantalla`, `rotulo`, `prenda`, `personaje`, `especie`, `atuendo` and `animacion` (a body
+movement: `plantilla nueva animacion saludo`, then `persona: {accion: 'saludo'}`).
 
 | Scene base | For |
 |---|---|
@@ -59,8 +60,9 @@ are `escena`, `lugar`, `pieza`, `sistema`, `escenario`, `pantalla`, `rotulo`, `p
 | `corte` | A place seen from the inside, room by room |
 | `libre` | Starting almost blank |
 
-Scenes use the finishing kit in `morfeo/kit`: `EscenaPulida` (a background with light and depth), `PanelPulido`,
-`TextoAjustado` (the video's typeface, never spilling out of its box), `BloqueVolumen` and `Figura2D`.
+Scenes use the drawings in `morfeo/kit`: `EscenaViva` with a place (`Sala2D`, `Campo2D`, `Rayos2D`), who acts (`Gente2D`, and
+`Vivo2D`, which gives any drawing a face, arms and legs), furniture (`Lampara2D`, `Mesa2D`, `Tele2D`…), `Cartel2D` and
+`Globo2D`. If you don’t need a new drawing, the [`escena2d`](./capas#escena2d) layer builds the shot without code.
 
 ### Check it before using it {#revisala-antes-de-usarla}
 

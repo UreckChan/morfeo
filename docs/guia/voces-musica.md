@@ -24,7 +24,7 @@ El nombre indica el idioma (1.ª letra) y el género (2.ª letra): `e` español,
 | Campo del video | Para qué |
 |---|---|
 | `speed` | Velocidad de la voz (1.2 por defecto) |
-| `lang` | Idioma de pronunciación: `es`, `en-us`, `en-gb`, `fr-fr`, `it`, `pt-br`, `ja`, `cmn` o `hi` |
+| `lang` | Idioma de pronunciación: `es`, `en-us`, `en-gb`, `fr-fr`, `it`, `pt-br`, `ja`, `cmn` o `hi`. Un guion en inglés se detecta solo |
 
 Define alias para no repetir mezclas, en `morfeo.config.mjs`:
 

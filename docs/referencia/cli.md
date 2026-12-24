@@ -15,7 +15,7 @@ npx morfeo <comando> [opciones]
 | `nuevo <carpeta>` | Crea un proyecto con videos de ejemplo |
 | `nuevo-video <id>` | Crea un video desde una base que ya renderiza. `--formato horizontal --formula como-funciona` empieza un [largo por capítulos](../guia/largos). `--look 2d`, `3d`, `serie`, `mito`, `escalada`, `biografia` o `construiste` (o `--formula`) |
 | `ideas "tema"` / `ideas <id>` | Qué herramientas le sirven a cada escena, primero las que no has usado hace poco, y una escena a la medida |
-| `capacidades [familia]` | Todo lo que puedes usar, por intención; con una familia, el detalle con ejemplos. `capacidades buscar "…"`, `capacidades ver balanza museo` (imagen de cómo se ven), `--formato horizontal`, `--json` |
+| `capacidades [familia]` | Todo lo que puedes usar, por intención; con una familia, el detalle con ejemplos. `capacidades video` (voz, música, formato, marca, series y publicar), `capacidades buscar "…"`, `capacidades ver balanza museo` (imagen de cómo se ven), `--formato horizontal`, `--json` |
 | `sistemas [id]` | Lo que se puede explicar [por dentro](../guia/como-funciona); con un id, sus partes, pasos, fallas y fuentes |
 | `shorts <id>` | Shorts verticales de un [video largo](../guia/largos#shorts-del-mismo-video). `--proponer` busca tramos que se entienden solos |
 | `unir a b c --nombre x` | Junta shorts en un largo horizontal, un capítulo por cada uno |

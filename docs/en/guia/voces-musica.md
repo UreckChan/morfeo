@@ -24,7 +24,7 @@ The name shows the language (1st letter) and the gender (2nd letter): `e` Spanis
 | Video field | What for |
 |---|---|
 | `speed` | Voice speed (1.2 by default) |
-| `lang` | Pronunciation language: `es`, `en-us`, `en-gb`, `fr-fr`, `it`, `pt-br`, `ja`, `cmn` or `hi` |
+| `lang` | Pronunciation language: `es`, `en-us`, `en-gb`, `fr-fr`, `it`, `pt-br`, `ja`, `cmn` or `hi`. A script in English is detected on its own |
 
 Define aliases so you don't repeat mixes, in `morfeo.config.mjs`:
 

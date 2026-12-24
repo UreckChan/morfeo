@@ -50,7 +50,8 @@ npx morfeo plantilla nueva lugar faro
 ```
 
 Crea el archivo, lo registra en `morfeo.config.mjs` y lo deja funcionando: cambias el dibujo por el de tu historia. Los tipos
-son `escena`, `lugar`, `pieza`, `sistema`, `escenario`, `pantalla`, `rotulo`, `prenda`, `personaje`, `especie` y `atuendo`.
+son `escena`, `lugar`, `pieza`, `sistema`, `escenario`, `pantalla`, `rotulo`, `prenda`, `personaje`, `especie`, `atuendo` y `animacion` (un
+movimiento del cuerpo: `plantilla nueva animacion saludo` y luego `persona: {accion: 'saludo'}`).
 
 | Base de escena | Para |
 |---|---|
@@ -59,8 +60,9 @@ son `escena`, `lugar`, `pieza`, `sistema`, `escenario`, `pantalla`, `rotulo`, `p
 | `corte` | Un lugar visto por dentro, cuarto por cuarto |
 | `libre` | Empezar casi en blanco |
 
-Las escenas usan el kit de acabado de `morfeo/kit`: `EscenaPulida` (fondo con luz y profundidad), `PanelPulido`,
-`TextoAjustado` (la letra del video, sin salirse de su caja), `BloqueVolumen` y `Figura2D`.
+Las escenas usan los dibujos de `morfeo/kit`: `EscenaViva` con un lugar (`Sala2D`, `Campo2D`, `Rayos2D`), quién actúa
+(`Gente2D`, y `Vivo2D`, que le pone cara, brazos y piernas a cualquier dibujo), muebles (`Lampara2D`, `Mesa2D`, `Tele2D`…),
+`Cartel2D` y `Globo2D`. Si no necesitas un dibujo nuevo, la capa [`escena2d`](./capas#escena2d) arma la toma sin código.
 
 ### Revísala antes de usarla
 

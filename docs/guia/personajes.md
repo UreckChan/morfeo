@@ -281,6 +281,8 @@ medidas del cuerpo recibe).
 
 ## En 2D
 
+Para una toma dibujada completa, con lugar y varios personajes que actúan, usa la capa [`escena2d`](./capas#escena2d).
+
 La caricatura usa las mismas recetas y piezas:
 
 ```js

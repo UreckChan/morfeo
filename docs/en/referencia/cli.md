@@ -15,7 +15,7 @@ npx morfeo <comando> [opciones]
 | `nuevo <carpeta>` | Creates a project with sample videos |
 | `nuevo-video <id>` | Creates a video from a base that already renders. `--formato horizontal --formula como-funciona` starts a [long one in chapters](../guia/largos). `--look 2d`, `3d`, `serie`, `mito`, `escalada`, `biografia` or `construiste` (or `--formula`) |
 | `ideas "tema"` / `ideas <id>` | Which tools suit each scene, starting with the ones you haven't used recently, plus one made-to-measure scene |
-| `capacidades [familia]` | Everything you can use, by intent; with a family, the details with examples. `capacidades buscar "…"`, `capacidades ver balanza museo` (an image of how they look), `--formato horizontal`, `--json` |
+| `capacidades [familia]` | Everything you can use, by intent; with a family, the details with examples. `capacidades video` (voice, music, format, brand, series and publishing), `capacidades buscar "…"`, `capacidades ver balanza museo` (an image of how they look), `--formato horizontal`, `--json` |
 | `sistemas [id]` | What can be explained [from the inside](../guia/como-funciona); with an id, its parts, steps, faults and sources |
 | `shorts <id>` | Vertical shorts from a [long video](../guia/largos#shorts-del-mismo-video). `--proponer` looks for sections that make sense on their own |
 | `unir a b c --nombre x` | Joins shorts into a long horizontal video, one chapter for each |

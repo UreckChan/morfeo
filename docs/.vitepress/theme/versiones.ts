@@ -12,6 +12,13 @@ export type Version = {
 
 export const VERSIONES: Version[] = [
 	{
+		v: '7.6.0',
+		fecha: '2026-12-24',
+		titulo: 'Escenas 2D completas sin programar, colores fieles en cada look y todo más fácil de encontrar para tu IA',
+		resumen: 'La capa `escena2d` arma una toma dibujada entera: lugar con muebles, gente y objetos con cara que actúan, letrero y globo de voz. Las bases 2D se rehicieron con esos dibujos, los looks ya no cambian el tono de la piel, el neón brilla, y `capacidades video` enseña cómo cambiar voz, música, formato o marca.',
+		tipo: 'menor',
+	},
+	{
 		v: '7.5.0',
 		fecha: '2026-12-23',
 		titulo: 'Lo que dice la voz, pasa: objetos que se hunden, se llenan o se parten, persecuciones y tus resultados de YouTube',
