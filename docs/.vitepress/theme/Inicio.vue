@@ -15,7 +15,7 @@ const actual = VERSIONES[0].v;
 const b = (p: string) => withBase(p);
 const modalDonar = ref(false);
 
-const L = (x: {es: string; en: string}) => (ingles() ? x.en : x.es);
+const L = <T,>(x: {es: T; en: T}): T => (ingles() ? x.en : x.es);
 
 // Prompt animado en la portada (muestra cómo se pide cualquier video con una frase)
 const PROMPTS = tx([
@@ -61,17 +61,19 @@ async function copiar() {
 	} catch {}
 }
 
-// video de presentación: capítulos que saltan a cada parte
+// video de presentación, uno por idioma (mismo anuncio, otra voz y otros textos): capítulos que saltan a cada parte
+const VIDEO = L({es: '/clips/que-es-morfeo-es', en: '/clips/que-es-morfeo-en'});
 const presentacion = ref<HTMLVideoElement | null>(null);
 const tiempo = ref(0);
 const CAPITULOS = tx([
-	{t: 0, titulo: 'Escribes una frase'},
-	{t: 9.45, titulo: 'Plastilina, pixel o dibujado'},
-	{t: 14.9, titulo: 'Lugares y disfraces'},
-	{t: 23.45, titulo: 'Lo que dice la voz, pasa'},
-	{t: 34.3, titulo: 'Tu IA crea lo que no existe'},
-	{t: 39.05, titulo: 'Vertical, horizontal y con tu voz'},
-	{t: 47.05, titulo: 'Gratis, y los videos son tuyos'},
+	{t: L({es: 0, en: 0}), titulo: 'Escribes una frase'},
+	{t: L({es: 5.1, en: 5.66}), titulo: 'Tu IA hace el trabajo'},
+	{t: L({es: 8.18, en: 8.94}), titulo: 'Eliges el estilo'},
+	{t: L({es: 12.2, en: 13.94}), titulo: 'Lugares y personajes'},
+	{t: L({es: 18.34, en: 20.07}), titulo: 'Lo que dices, pasa'},
+	{t: L({es: 21.57, en: 23.9}), titulo: 'Si no existe, se crea'},
+	{t: L({es: 24.26, en: 27.29}), titulo: 'Voz, música y formatos'},
+	{t: L({es: 30.44, en: 33.57}), titulo: 'Gratis, y los videos son tuyos'},
 ]);
 const mmss = (t: number) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
 const capituloActual = () => {
@@ -333,10 +335,10 @@ onBeforeUnmount(() => {
 		<section class="bloque presentacion">
 			<div class="presentacion-par">
 				<div class="tel tel-video">
-					<video ref="presentacion" class="con-sonido" :src="b('/clips/que-es-morfeo.mp4')" :poster="b('/clips/que-es-morfeo.jpg')" controls playsinline preload="none" @timeupdate="tiempo = ($event.target as HTMLVideoElement).currentTime" />
+					<video ref="presentacion" class="con-sonido" :src="b(VIDEO + '.mp4')" :poster="b(VIDEO + '.jpg')" controls playsinline preload="none" @timeupdate="tiempo = ($event.target as HTMLVideoElement).currentTime" />
 				</div>
 				<div class="presentacion-texto">
-					<p class="ceja">{{ t('En 53 segundos') }}</p>
+					<p class="ceja">{{ t('En menos de un minuto') }}</p>
 					<h2>{{ t('Qué es Morfeo y qué hace por ti') }}</h2>
 					<p class="presentacion-bajada">{{ t('Un programa gratuito que convierte tu idea en un video animado, con imagen, voz, música y textos. Este video también lo hizo Morfeo.') }}</p>
 					<ol class="capitulos">
