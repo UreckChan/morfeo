@@ -67,13 +67,13 @@ const presentacion = ref<HTMLVideoElement | null>(null);
 const tiempo = ref(0);
 const CAPITULOS = tx([
 	{t: L({es: 0, en: 0}), titulo: 'Escribes una frase'},
-	{t: L({es: 5.1, en: 5.66}), titulo: 'Tu IA hace el trabajo'},
-	{t: L({es: 8.18, en: 8.94}), titulo: 'Eliges el estilo'},
-	{t: L({es: 12.2, en: 13.94}), titulo: 'Lugares y personajes'},
-	{t: L({es: 18.34, en: 20.07}), titulo: 'Lo que dices, pasa'},
-	{t: L({es: 21.57, en: 23.9}), titulo: 'Si no existe, se crea'},
-	{t: L({es: 24.26, en: 27.29}), titulo: 'Voz, música y formatos'},
-	{t: L({es: 30.44, en: 33.57}), titulo: 'Gratis, y los videos son tuyos'},
+	{t: L({es: 6.36, en: 6.77}), titulo: 'Tu IA hace el trabajo'},
+	{t: L({es: 10.04, en: 10.25}), titulo: 'Eliges el estilo'},
+	{t: L({es: 15.97, en: 16.45}), titulo: 'Lugares y personajes'},
+	{t: L({es: 22.23, en: 22.8}), titulo: 'Lo que dices, pasa'},
+	{t: L({es: 27.42, en: 27.85}), titulo: 'Si no existe, se crea'},
+	{t: L({es: 31.48, en: 32.42}), titulo: 'Voz, música y formatos'},
+	{t: L({es: 38.43, en: 39.21}), titulo: 'Gratis, y los videos son tuyos'},
 ]);
 const mmss = (t: number) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
 const capituloActual = () => {
