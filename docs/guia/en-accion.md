@@ -75,6 +75,7 @@ En las escenas sin `jugada` el partido sigue en vivo y la cámara persigue a qui
 | `partido` | Cerca de quien trae la jugada |
 | `general` | La jugada con el estadio alrededor |
 | `tribuna`, `duela`, `home`, `fondo`, `riel`… | Otro ángulo cercano, según el lugar |
+| `persona`, `balon` | De cerca y sin jugada, aunque la voz diga «gol» (en tenis, `pelota`) |
 
 - Pide el momento fuerte con `jugada` (`{tipo: 'penal', en: 'penal', equipo: 'local'}`): se ve justo cuando lo dice la voz y el marcador sube solo.
 - No pongas otro marcador encima: `partido` ya trae el suyo, arriba.

@@ -12,6 +12,13 @@ export type Version = {
 
 export const VERSIONES: Version[] = [
 	{
+		v: '7.6.2',
+		fecha: '2026-12-26',
+		titulo: 'El árbitro y el balón vuelven a verse de cerca en las canchas',
+		resumen: 'Si pides ver de cerca a una persona o el balón, eso se ve, aunque la voz diga «gol». El balón ya no desaparece en futbol, básquet, voleibol y tenis, y cada persona juega con el balón que trae en la mano.',
+		tipo: 'arreglo',
+	},
+	{
 		v: '7.6.1',
 		fecha: '2026-12-26',
 		titulo: 'Clips fluidos dentro de tus videos, subtítulos de una palabra completos y archivos cambiados que sí se notan',

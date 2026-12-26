@@ -75,6 +75,7 @@ In scenes without `jugada` the match goes on live and the camera follows whoever
 | `partido` | Close to whoever has the play |
 | `general` | The play with the stadium around it |
 | `tribuna`, `duela`, `home`, `fondo`, `riel`… | Another close angle, depending on the place |
+| `persona`, `balon` | Close-up of the person or the ball with no play, even if the voice says «gol» (in tennis, `pelota`) |
 
 - Ask for the big moment with `jugada` (`{tipo: 'penal', en: 'penal', equipo: 'local'}`): it happens exactly when the voice says it, and the score goes up on its own.
 - Don't add another scoreboard on top: `partido` already brings its own.
