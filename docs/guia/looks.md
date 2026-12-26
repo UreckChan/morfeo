@@ -118,7 +118,7 @@ cielo físico de los otros niveles. Probado en Mac (Metal); en Windows y Linux a
 
 ### Volver a renderizar es casi gratis
 
-Cada escena terminada se guarda en `.morfeo/cache-escenas/`. Si cambias el texto, el rótulo o la toma de una escena,
+Cada escena terminada se guarda en `.morfeo/cache-escenas/`. Si cambias el texto, el rótulo, la toma o un clip de una escena,
 el siguiente render solo vuelve a dibujar esa escena y sus vecinas, y las une al cuadro exacto con las demás. Sin
 cambios, el video sale en segundos. Se apaga con `MORFEO_SIN_CACHE=1`.
 

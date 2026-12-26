@@ -158,7 +158,7 @@ qué tanto se parece:
 | `subtitulos` | `tipo` (`karaoke`, `bloque`, `palabra`, `pop`, `ninguno`), `y`, `tam`, `color`, `pendiente`, `resalte`, `fondo`, `maxPalabras` |
 | `transicion` | `'corte'`, `'fundido'`, `'deslizar'` o `'zoom'` |
 | `marca` | `'esquina'` (avatar y nombre arriba a la izquierda) o `'ninguna'` |
-| `zoomLento` | Acercamiento suave de cada escena (`1` = sin movimiento) |
+| `zoomLento` | Acercamiento suave de cada escena (`1` o `0` = sin movimiento) |
 
 <style>
 .estilos img { width: 120px; min-width: 120px; border-radius: 8px; }

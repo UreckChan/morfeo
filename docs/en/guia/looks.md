@@ -118,7 +118,7 @@ physical sky as at the other levels. Tested on Mac (Metal); not yet tested on Wi
 
 ### Rendering again is almost free {#volver-a-renderizar-es-casi-gratis}
 
-Each finished scene is saved in `.morfeo/cache-escenas/`. If you change a scene's text, title or shot,
+Each finished scene is saved in `.morfeo/cache-escenas/`. If you change a scene's text, title, shot or clip,
 the next render only redraws that scene and its neighbors, and joins them to the rest at the exact frame. Without
 changes, the video comes out in seconds. Turn it off with `MORFEO_SIN_CACHE=1`.
 

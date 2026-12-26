@@ -158,7 +158,7 @@ how close it is:
 | `subtitulos` | `tipo` (`karaoke`, `bloque`, `palabra`, `pop`, `ninguno`), `y`, `tam`, `color`, `pendiente`, `resalte`, `fondo`, `maxPalabras` |
 | `transicion` | `'corte'`, `'fundido'`, `'deslizar'` or `'zoom'` |
 | `marca` | `'esquina'` (avatar and name at the top left) or `'ninguna'` |
-| `zoomLento` | A gentle push-in on each scene (`1` = no movement) |
+| `zoomLento` | A gentle push-in on each scene (`1` or `0` = no movement) |
 
 <style>
 .estilos img { width: 120px; min-width: 120px; border-radius: 8px; }

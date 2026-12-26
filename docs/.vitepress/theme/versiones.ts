@@ -12,6 +12,13 @@ export type Version = {
 
 export const VERSIONES: Version[] = [
 	{
+		v: '7.6.1',
+		fecha: '2026-12-26',
+		titulo: 'Clips fluidos dentro de tus videos, subtítulos de una palabra completos y archivos cambiados que sí se notan',
+		resumen: 'Los clips pesados ya no repiten cuadros ni enseñan uno de otra toma, el clip de fondo y el del teléfono empiezan con su escena, los subtítulos `palabra` muestran todas las palabras, y si cambias un clip o una imagen por otro con el mismo nombre, sus escenas se vuelven a dibujar.',
+		tipo: 'arreglo',
+	},
+	{
 		v: '7.6.0',
 		fecha: '2026-12-24',
 		titulo: 'Escenas 2D completas sin programar, colores fieles en cada look y todo más fácil de encontrar para tu IA',
